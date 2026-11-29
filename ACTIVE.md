@@ -22,7 +22,7 @@ All open Phase 2B verification work, including claimed and in-progress tasks.
 | [Task 420][t420] | Benchmark transaction reads | Benchmark | 2B | YY | [#1433][pr1433] |
 | [Task 449][t449] | Test multi-wallet SQL isolation | Test | 2B | YY | — |
 | [Task 471][t471] | Benchmark ListUnspent across backends | Benchmark | 2B | YY | [#1448][pr1448] (merged setup), [#1433][pr1433] (open ListUnspent measurement) |
-| [Task 472][t472] | Test isolated wallet rescans | Test | 2B | YY | — |
+| [Task 472][t472] | Test isolated wallet rescans | Test | 2B | YY | [#1552][pr1552] |
 | [Task 490][t490] | Benchmark GetUtxo | Benchmark | 2B | YY | [#1433][pr1433] |
 | [Task 491][t491] | Benchmark GetAccount with balances | Benchmark | 2B | YY | [#1433][pr1433] |
 | [Task 492][t492] | Benchmark ListAccounts with balances | Benchmark | 2B | YY | [#1433][pr1433] |
@@ -70,3 +70,4 @@ Parked claims from Phase 3, Phase 4, and Hardening.
 [pr1468]: https://github.com/btcsuite/btcwallet/pull/1468
 [t385]: tasks/385-unsafe-signer-key-extraction.md
 [pr1521]: https://github.com/btcsuite/btcwallet/pull/1521
+[pr1552]: https://github.com/btcsuite/btcwallet/pull/1552
