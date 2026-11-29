@@ -62,7 +62,6 @@ that structural exclusion explicitly.
 
 - [Task 382](382-vault-account-derivation.md): move account derivation into the
   Vault.
-- [Task 384](384-vault-safe-signing.md): route safe signing through the Vault.
 - [Task 385](385-unsafe-signer-key-extraction.md): isolate UnsafeSigner key
   extraction.
 
