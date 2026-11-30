@@ -11,10 +11,13 @@ Dependencies: **[Task 331][t331], [Task 415][t415], [Task 423][t423],
 ## Rationale
 
 [Issue #1250][issue1250] requires multi-Wallet SQL isolation. The
-[existing two-Wallet scenario][source] proves transfer and coin isolation.
-Extend it to cover public account and address views and durable isolation
-after a fresh Manager reopens the same database. [Task 423][t423] retains
-the required live delivery boundary.
+[existing two-Wallet scenario][source] proves transfer and coin isolation but
+uses a runtime `kvdb` skip and does not assert disjoint account/address views
+or fresh-Manager reopen isolation. Extend it to cover public account and
+address views, durable isolation across accounts, addresses, transactions,
+spends, and UTXOs after a fresh Manager reopens the same database, and
+registration-time `kvdb` exclusion. [Task 423][t423] retains the required live
+delivery boundary.
 
 ## Details
 

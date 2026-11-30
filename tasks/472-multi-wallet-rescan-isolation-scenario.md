@@ -17,6 +17,9 @@ receive, spend, and reopen isolation. At `sql-wallet` revision `48e7f4b`,
 [Rescan][source] only acknowledges asynchronous transfer and `Info` reports
 live readiness; neither proves a historical scan is in flight. Task 423's
 live fanout is required so Wallets do not compete for source notifications.
+Draft [PR #1552][pr1552] adds asynchronous targeted account rescans and
+single-syncer unit tests as related production work; it does not deliver this
+task's two-Wallet SQLite and PostgreSQL integration scenario.
 
 ## Details
 
@@ -76,4 +79,5 @@ spend/reopen matrix, cross-process claim, or new coordination architecture.
 [t428]: ../archive/tasks/428-controller-sync-info-itests.md
 [t449]: 449-multi-wallet-sql-isolation-scenario.md
 [t423]: ../archive/tasks/423-manager-chain-source-cutover.md
+[pr1552]: https://github.com/btcsuite/btcwallet/pull/1552
 [source]: https://github.com/btcsuite/btcwallet/blob/48e7f4b7e0f3808b5022fd817d12c6a4361bb9c1/wallet/controller.go#L643
