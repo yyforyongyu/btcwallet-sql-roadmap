@@ -27,13 +27,10 @@ remains the only authority for live state.
 Use these terms precisely:
 
 - **Active** means current-focus work listed under ACTIVE's `Active Tasks`.
-  Include every open Phase 1 and 2A task, including stacked work with open hard
-  dependencies. Active does not mean merge-ready. Put every open Phase 2B task
-  under `Upcoming Phase 2 Tasks`, including claimed and in-progress work;
-  a claim or implementation start does not promote it. List every remaining
-  open Phase 3, Phase 4, and Hardening task—including parked claims—under
-  `Remaining Later-Phase Tasks`. QUEUE's start gates still apply, including
-  Hardening's gate.
+  Include every open task in Phases 1, 2A, 2B, and 4, including stacked work
+  with open hard dependencies. List every open Phase 3 and Hardening task
+  under `Remaining Later-Phase Tasks`, including parked claims. QUEUE's
+  start gates still apply.
 - **Claimed** records the intended owner. A task may be claimed before its
   dependencies finish and therefore may be claimed without being active.
 - **In progress** means implementation has started. Represent it with both a
@@ -68,14 +65,11 @@ task per PR and merge the stack bottom-up; a dependent PR must not merge before
 all of its hard dependencies. Stacking needs no special approval and does not
 require the prerequisite contract to be frozen.
 
-Refresh ACTIVE's three task lists whenever a claim, task phase, or task status
-changes. List every open Phase 1 and 2A task in `Active Tasks`, every open
-Phase 2B task in `Upcoming Phase 2 Tasks`, and every remaining open Phase 3,
-Phase 4, and Hardening task—including parked claims—in `Remaining Later-Phase
-Tasks`. Every open numbered task appears in ACTIVE exactly once. Preserve
-claimants and PRs, and sort each list by QUEUE phase/track then task number.
-No task appears in more than one list. Keep section descriptions to one
-sentence; dependency details stay in QUEUE and task files, not ACTIVE.
+Refresh ACTIVE's task lists whenever a claim, task phase, or task status
+changes. Include every open numbered task exactly once. Preserve claimants
+and PRs, and sort each list by QUEUE phase/track then task number. Keep
+section descriptions to one sentence. QUEUE and the task files own
+dependency details.
 
 ## Task types and priority
 
@@ -133,10 +127,9 @@ changes, verify fresh creation and unchanged reopen on both SQL backends using
 the existing loader, and prove that lnd compiles against the maintained Wallet.
 Keep the existing SQL file organization; consolidation is not a merge gate.
 The pre-claim gap check precedes lnd's compile cutover. Full lnd runtime and
-itest parity remain Task 470's separate merge gate. Phases 1 and 2A are the
-active focus; Phase 2B verification remains upcoming work and may advance in
-parallel as dependencies permit. Phase 3 migration and Phase 4 optional
-improvements may overlap them.
+itest parity remain Task 470's separate merge gate. Phases 1, 2A, 2B, and 4
+are active. Both Phase 2 tracks may advance in parallel as dependencies
+permit. Phase 3 migration may overlap them.
 Hardening starts only after both 2A and 2B finish. Integration and migration
 retain their concrete fixes and behavioral gates, not blanket test-task or
 benchmark completion.

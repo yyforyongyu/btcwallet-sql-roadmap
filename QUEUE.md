@@ -8,10 +8,10 @@ Task files own scope and dependencies; [ACTIVE.md](ACTIVE.md) owns claims and
 PRs. Tables show open dependencies only. See [AGENTS.md](AGENTS.md) for task
 completion and ad hoc accounting.
 
-Phases 1 and 2A are the active focus; Phase 2B verification is tracked as
-upcoming work. The completion goal includes both Phase 2 tracks, which
-may advance in parallel as dependencies allow. Phase 3 and 4 work starts only
-if already underway or owner-approved; neither waits for all of Phase 2.
+Phases 1, 2A, 2B, and 4 are the active focus. The completion goal includes
+both Phase 2 tracks, which may advance in parallel as dependencies allow.
+Phase 3 and 4 work may proceed during Phase 2 if already underway or
+approved by its owner.
 Hardening starts only after 2A and 2B finish. Placement changes no task scope,
 dependency, claim, or PR.
 

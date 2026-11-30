@@ -5,18 +5,12 @@ them here. Dependencies set merge order; stacked PRs are encouraged.
 
 ## Active Tasks
 
-All open Phase 1 and 2A work, including stacked tasks with open dependencies.
+All open tasks in Phases 1, 2A, 2B, and 4 appear here, including stacked work
+with open dependencies.
 
 | Task | Description | Type | Phase / track | Claimant | PR |
 | --- | --- | --- | --- | --- | --- |
 | [Task 470][t470] | Complete lnd Wallet runtime parity | Gap fix | 2A | YY | Preparation [lnd #11652][lnd11652], [#11653][lnd11653], [#11654][lnd11654] → runtime parity [yyforyongyu/lnd #82][lnd82] |
-
-## Upcoming Phase 2 Tasks
-
-All open Phase 2B verification work, including claimed and in-progress tasks.
-
-| Task | Description | Type | Phase / track | Claimant | PR |
-| --- | --- | --- | --- | --- | --- |
 | [Task 417][t417] | Benchmark startup synchronization | Benchmark | 2B | YY | [#1455][pr1455] |
 | [Task 419][t419] | Benchmark address reads | Benchmark | 2B | YY | [#1433][pr1433] |
 | [Task 420][t420] | Benchmark transaction reads | Benchmark | 2B | YY | [#1433][pr1433] |
@@ -26,11 +20,15 @@ All open Phase 2B verification work, including claimed and in-progress tasks.
 | [Task 490][t490] | Benchmark GetUtxo | Benchmark | 2B | YY | [#1433][pr1433] |
 | [Task 491][t491] | Benchmark GetAccount with balances | Benchmark | 2B | YY | [#1433][pr1433] |
 | [Task 492][t492] | Benchmark ListAccounts with balances | Benchmark | 2B | YY | [#1433][pr1433] |
+| [Task 397][t397] | Define semantic-account recovery targets | Design | 4 | YY | — |
+| [Task 398][t398] | Accept semantic account recovery targets | Gap fix | 4 | YY | — |
+| [Task 411][t411] | Refuse stored unconfirmed children of terminal parents at SQL activation | Bug fix | 4 | — | — |
+| [Task 426][t426] | Validate persisted transaction output aggregates | Bug fix | 4 | — | — |
+| [Task 493][t493] | Distinguish unknown transaction fees from known zero fees | Feature | 4 | — | — |
 
 ## Remaining Later-Phase Tasks
 
-All remaining open Phase 3, Phase 4, and Hardening tasks, including parked
-claims.
+All open Phase 3 and Hardening tasks appear here, including parked claims.
 
 | Task | Description | Type | Phase / track | Claimant | PR |
 | --- | --- | --- | --- | --- | --- |
@@ -45,11 +43,6 @@ claims.
 | [Task 476][t476] | Read legacy SQL walletdb sources | Migration | 3 | — | — |
 | [Task 477][t477] | Import a legacy snapshot into PostgreSQL | Migration | 3 | — | — |
 | [Task 485][t485] | Convert legacy SQL wallets through Manager | Migration | 3 | — | — |
-| [Task 397][t397] | Define semantic-account recovery targets | Design | 4 | YY | — |
-| [Task 398][t398] | Accept semantic account recovery targets | Gap fix | 4 | YY | — |
-| [Task 411][t411] | Refuse stored unconfirmed children of terminal parents at SQL activation | Bug fix | 4 | — | — |
-| [Task 426][t426] | Validate persisted transaction output aggregates | Bug fix | 4 | — | — |
-| [Task 493][t493] | Distinguish unknown transaction fees from known zero fees | Feature | 4 | — | — |
 | [Task 382][t382] | Move account derivation into the Vault | Refactor | Hardening | — | — |
 | [Task 385][t385] | Isolate UnsafeSigner key extraction | Refactor | Hardening | Gustavo | — |
 | [Task 457][t457] | Fence process-local Managers | Feature | Hardening | YY | — |
