@@ -1,8 +1,8 @@
 # Task delivery phases
 
 The numbered roadmap contains **164 tasks**: **29 open**, **109 done**,
-**24 superseded**, and **2 deferred**. With **162 ad hoc tasks**, that is
-**326 tracked tasks** and **271 completed** overall.
+**24 superseded**, and **2 deferred**. With **163 ad hoc tasks**, that is
+**327 tracked tasks** and **272 completed** overall.
 
 Task files own scope and dependencies; [ACTIVE.md](ACTIVE.md) owns claims and
 PRs. Tables show open dependencies only. See [AGENTS.md](AGENTS.md) for task
@@ -186,7 +186,7 @@ delivery grouping. These tasks have no current delivery phase.
 
 ## Done · 109
 
-**271 completed: 109 numbered tasks and 162 ad hoc PRs.** Each closing PR counts
+**272 completed: 109 numbered tasks and 163 ad hoc PRs.** Each closing PR counts
 once. Ad hoc entries have no task file or retrospective phase; they record
 additional delivered work, not progress against a numbered phase gate.
 
@@ -448,6 +448,7 @@ numbered roadmap; old archived task references add no separate completion.
 | [#1454](https://github.com/btcsuite/btcwallet/pull/1454) | kvdb: support exact root-derived accounts | yyforyongyu | 2026-11-05 |
 | [#1456](https://github.com/btcsuite/btcwallet/pull/1456) | multi: fix short kvdb leases and report invalid lease parameters | Abdulkbk | 2026-11-26 |
 | [#1465](https://github.com/btcsuite/btcwallet/pull/1465) | wallet: fix publication retry history | yyforyongyu | 2026-11-24 |
+| [#1469](https://github.com/btcsuite/btcwallet/pull/1469) | kvdb: complete native backend compatibility | yyforyongyu | 2026-11-30 |
 | [#1474](https://github.com/btcsuite/btcwallet/pull/1474) | wallet: fix 32-bit transaction indices | yyforyongyu | 2026-11-06 |
 | [#1475](https://github.com/btcsuite/btcwallet/pull/1475) | db: preserve labels on unmined replay | yyforyongyu | 2026-11-07 |
 | [#1476](https://github.com/btcsuite/btcwallet/pull/1476) | wallet+db: align automatic credit policy | yyforyongyu | 2026-11-12 |
