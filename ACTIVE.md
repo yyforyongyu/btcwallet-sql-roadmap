@@ -5,8 +5,8 @@ them here. Dependencies set merge order; stacked PRs are encouraged.
 
 ## Active Tasks
 
-All open tasks in Phases 1, 2A, 2B, and 4 appear here, including stacked work
-with open dependencies.
+All open tasks in Phases 1, 2A, 2B, and 4 and the Hardening track appear here,
+including stacked work with open dependencies.
 
 | Task | Description | Type | Phase / track | Claimant | PR |
 | --- | --- | --- | --- | --- | --- |
@@ -25,10 +25,14 @@ with open dependencies.
 | [Task 411][t411] | Refuse stored unconfirmed children of terminal parents at SQL activation | Bug fix | 4 | — | — |
 | [Task 426][t426] | Validate persisted transaction output aggregates | Bug fix | 4 | — | — |
 | [Task 493][t493] | Distinguish unknown transaction fees from known zero fees | Feature | 4 | — | — |
+| [Task 382][t382] | Move account derivation into the Vault | Refactor | Hardening | — | — |
+| [Task 385][t385] | Isolate UnsafeSigner key extraction | Refactor | Hardening | Gustavo | — |
+| [Task 457][t457] | Fence process-local Managers | Feature | Hardening | YY | — |
+| [Task 460][t460] | Make sequential account allocation invalid-child safe | Bug fix | Hardening | — | — |
 
 ## Remaining Later-Phase Tasks
 
-All open Phase 3 and Hardening tasks appear here, including parked claims.
+All open Phase 3 tasks appear here, including parked claims.
 
 | Task | Description | Type | Phase / track | Claimant | PR |
 | --- | --- | --- | --- | --- | --- |
@@ -43,10 +47,6 @@ All open Phase 3 and Hardening tasks appear here, including parked claims.
 | [Task 476][t476] | Read legacy SQL walletdb sources | Migration | 3 | — | — |
 | [Task 477][t477] | Import a legacy snapshot into PostgreSQL | Migration | 3 | — | — |
 | [Task 485][t485] | Convert legacy SQL wallets through Manager | Migration | 3 | — | — |
-| [Task 382][t382] | Move account derivation into the Vault | Refactor | Hardening | — | — |
-| [Task 385][t385] | Isolate UnsafeSigner key extraction | Refactor | Hardening | Gustavo | — |
-| [Task 457][t457] | Fence process-local Managers | Feature | Hardening | YY | — |
-| [Task 460][t460] | Make sequential account allocation invalid-child safe | Bug fix | Hardening | — | — |
 
 [t329]: tasks/329-atomic-wallet-account-creation.md
 [t335]: tasks/335-kvdb-to-sql-migration.md

@@ -64,12 +64,12 @@ compile-proof milestone by explicit acceptance on 2026-11-02;
 Later-phase work follows [QUEUE](QUEUE.md)'s current-focus rule. Relevant fixes
 and passing behavioral evidence gate enabling each affected runtime path.
 
-Phases 1, 2A, 2B, and 4 are listed under `Active Tasks`. The completion
-goal includes both Phase 2 tracks, which may advance in parallel as
-dependencies allow. Phase 3 migration and Phase 4 improvements may overlap
-those tracks. Hardening starts only after both 2A and 2B finish. Modern
-kvdb stays supported for the current and next release. Task 353's retirement
-is deferred. [QUEUE.md](QUEUE.md) owns placement and gates.
+The `Active Tasks` list covers Phases 1, 2A, 2B, and 4 and the Hardening
+track. The completion goal includes both Phase 2 tracks, which may advance
+in parallel as dependencies allow. Phase 3 migration and Phase 4 improvements
+may overlap those tracks. Hardening starts only after both 2A and 2B finish.
+Modern kvdb stays supported for the current and next release. Task 353's
+retirement is deferred. [QUEUE.md](QUEUE.md) owns placement and gates.
 
 ## Scope
 
