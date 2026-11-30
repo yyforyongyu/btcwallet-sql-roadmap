@@ -26,7 +26,7 @@ including stacked work with open dependencies.
 | [Task 426][t426] | Validate persisted transaction output aggregates | Bug fix | 4 | — | — |
 | [Task 493][t493] | Distinguish unknown transaction fees from known zero fees | Feature | 4 | — | — |
 | [Task 382][t382] | Move account derivation into the Vault | Refactor | Hardening | — | — |
-| [Task 385][t385] | Isolate UnsafeSigner key extraction | Refactor | Hardening | Gustavo | — |
+| [Task 385][t385] | Isolate UnsafeSigner key extraction | Refactor | Hardening | Gustavo | [#1558][pr1558] |
 | [Task 457][t457] | Fence process-local Managers | Feature | Hardening | YY | — |
 | [Task 460][t460] | Make sequential account allocation invalid-child safe | Bug fix | Hardening | — | — |
 
@@ -90,3 +90,4 @@ All open Phase 3 tasks appear here, including parked claims.
 [pr1448]: https://github.com/btcsuite/btcwallet/pull/1448
 [pr1455]: https://github.com/btcsuite/btcwallet/pull/1455
 [pr1552]: https://github.com/btcsuite/btcwallet/pull/1552
+[pr1558]: https://github.com/btcsuite/btcwallet/pull/1558
