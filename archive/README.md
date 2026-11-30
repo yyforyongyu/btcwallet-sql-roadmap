@@ -19,7 +19,6 @@ specifications.
   decision. Reactivate Task 353 rather than allocating a replacement number.
 
 ## History
-- [Task 470](tasks/470-lnd-wallet-port.md) completed on 2026-11-30.
 - [Task 384](tasks/384-vault-safe-signing.md) completed on 2026-11-29.
 - [Task 423](tasks/423-manager-chain-source-cutover.md) completed on 2026-11-26.
 - [Task 440](tasks/440-psbt-signing-finalization-itests.md) completed on 2026-11-26.

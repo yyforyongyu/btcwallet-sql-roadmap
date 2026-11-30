@@ -12,6 +12,7 @@ They do not consume task numbers or require task files.
 
 ## Consumer adoption
 
+- [Task 470](470-lnd-wallet-port.md): complete lnd Wallet runtime parity.
 
 ## Creation, Manager, and storage
 

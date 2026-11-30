@@ -9,6 +9,7 @@ All open Phase 1 and 2A work, including stacked tasks with open dependencies.
 
 | Task | Description | Type | Phase / track | Claimant | PR |
 | --- | --- | --- | --- | --- | --- |
+| [Task 470][t470] | Complete lnd Wallet runtime parity | Gap fix | 2A | YY | Preparation [lnd #11652][lnd11652], [#11653][lnd11653], [#11654][lnd11654] → runtime parity [yyforyongyu/lnd #82][lnd82] |
 
 ## Upcoming Phase 2 Tasks
 
@@ -73,6 +74,7 @@ claims.
 [t449]: tasks/449-multi-wallet-sql-isolation-scenario.md
 [t457]: tasks/457-process-local-manager-lease.md
 [t460]: tasks/460-sequential-account-invalid-children.md
+[t470]: tasks/470-lnd-wallet-port.md
 [t471]: tasks/471-three-backend-list-unspent-benchmark.md
 [t472]: tasks/472-multi-wallet-rescan-isolation-scenario.md
 [t473]: tasks/473-extract-legacy-address-script-state.md
