@@ -1,8 +1,8 @@
 # Task delivery phases
 
-The numbered roadmap contains **165 tasks**: **30 open**, **109 done**,
+The numbered roadmap contains **165 tasks**: **29 open**, **110 done**,
 **24 superseded**, and **2 deferred**. With **163 ad hoc tasks**, that is
-**328 tracked tasks** and **272 completed** overall.
+**328 tracked tasks** and **273 completed** overall.
 
 Task files own scope and dependencies; [ACTIVE.md](ACTIVE.md) owns claims and
 PRs. Tables show open dependencies only. See [AGENTS.md](AGENTS.md) for task
@@ -59,7 +59,6 @@ Task 454's isolation policy; a separate integrity ADR is not a gate.
 
 | Task | Status | Component | Type | Outcome | Open dependencies |
 | --- | --- | --- | --- | --- | --- |
-| [Task 470][t470] | open | lnd Wallet integration | Gap fix | Complete lnd Wallet runtime parity | — |
 
 ## Phase 2B — verification · 9 open
 
@@ -187,9 +186,9 @@ delivery grouping. These tasks have no current delivery phase.
 | [Task 338][t338] | 2A | Controller | Bug fix | Latch accepted passphrase results | Accepted caller-cancelable observation replaces unconditional waiting; [Task 488][t488] owns input buffers and [Task 489][t489] owns shutdown context; [PR #1421][pr1421] closed unmerged |
 | [Task 424][t424] | 2A | ADR 0006 transaction and UTXO integrity contract | Design | Define transaction and UTXO integrity ownership | Accepted decision eliminates the standalone ADR; ordering evidence and correction stay in [Task 410][t410], with isolation policy in [Task 454][t454]; PR #1343 closed unmerged |
 
-## Done · 109
+## Done · 110
 
-**272 completed: 109 numbered tasks and 163 ad hoc PRs.** Each closing PR counts
+**273 completed: 110 numbered tasks and 163 ad hoc PRs.** Each closing PR counts
 once. Ad hoc entries have no task file or retrospective phase; they record
 additional delivered work, not progress against a numbered phase gate.
 
@@ -298,6 +297,7 @@ passing compile checks and remaining runtime/merge limitations.
 | [Task 467][t467] | 1 | wallet public durable-mutation error identity | Gap fix | Define the indeterminate commit identity | [#1355][pr1355] |
 | [Task 468][t468] | 1 | AccountManager NoChainSync creation admission | Gap fix | Activate NoChainSync account creation | [#1369][pr1369] |
 | [Task 469][t469] | 2A | PsbtManager and Signer effective-key signing | Bug fix | Sign PSBT inputs with effective keys | [#1437][pr1437] |
+| [Task 470][t470] | 2A | lnd Wallet integration | Gap fix | Complete lnd Wallet runtime parity | [#1165][pr1165], [#1165][pr1165], [#1165][pr1165] |
 | [Task 475][t475] | 1 | Wallet transaction notifications | Gap fix | Deliver wallet transaction subscriptions | [#1426][pr1426] |
 | [Task 478][t478] | 1 | UtxoManager lease policy and stores | Gap fix | Retain spend-confirmation leases | [#1413][pr1413], [#1427][pr1427], [#1428][pr1428] |
 | [Task 479][t479] | 1 | AccountManager custody and Wallet results | Gap fix | Mix imported XPub and signing accounts | [#1411][pr1411] |
