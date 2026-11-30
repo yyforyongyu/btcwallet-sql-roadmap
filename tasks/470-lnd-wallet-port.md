@@ -28,10 +28,12 @@ does not prove those existing lnd behaviors.
 - Task 487's pinned compile evidence was accepted on 2026-11-02. Runtime parity
   now advances through upstream preparation PRs [lnd #11652][lnd11652] (etcd
   `kvdb` missed-seek cursor position), [lnd #11653][lnd11653] (read-only
-  SQLite/PostgreSQL root-bucket probe), and [lnd #11654][lnd11654]
-  (`grpc-gateway/v2` v2.29.0) plus [yyforyongyu/lnd #82][lnd82] targeting
-  `master` (superseding the earlier `#78`–`#77` stack). Keep the live stack in
-  [ACTIVE](../ACTIVE.md).
+  SQLite/PostgreSQL root-bucket probe), [lnd #11654][lnd11654]
+  (`grpc-gateway/v2` v2.29.0), [lnd #11657][lnd11657] (drain test sync and
+  extract startup sync), and [lnd #11658][lnd11658] (signet challenge
+  digest), all in lnd milestone v0.22.0, plus [yyforyongyu/lnd #82][lnd82]
+  targeting `master` (superseding the earlier `#78`–`#77` stack). Keep the
+  live stack in [ACTIVE](../ACTIVE.md).
 - Recheck the [lnd gap report][issue64] on the maintained `sql-wallet` pin
   (note that `#82` currently pins an unmerged `btcwallet` branch combining
   `#1469` with an older transport revision and `#1543`/`#1555`). SQL retained
@@ -165,3 +167,5 @@ task. No ADR is required.
 [lnd11652]: https://github.com/lightningnetwork/lnd/pull/11652
 [lnd11653]: https://github.com/lightningnetwork/lnd/pull/11653
 [lnd11654]: https://github.com/lightningnetwork/lnd/pull/11654
+[lnd11657]: https://github.com/lightningnetwork/lnd/pull/11657
+[lnd11658]: https://github.com/lightningnetwork/lnd/pull/11658
