@@ -30,9 +30,10 @@ Use these terms precisely:
   Include every open Phase 1 and 2A task, including stacked work with open hard
   dependencies. Active does not mean merge-ready. Put every open Phase 2B task
   under `Upcoming Phase 2 Tasks`, including claimed and in-progress work;
-  a claim or implementation start does not promote it. Park later-phase claims
-  under `Claimed Tasks`. QUEUE's start gates still apply, including Hardening's
-  gate.
+  a claim or implementation start does not promote it. List every remaining
+  open Phase 3, Phase 4, and Hardening task—including parked claims—under
+  `Remaining Later-Phase Tasks`. QUEUE's start gates still apply, including
+  Hardening's gate.
 - **Claimed** records the intended owner. A task may be claimed before its
   dependencies finish and therefore may be claimed without being active.
 - **In progress** means implementation has started. Represent it with both a
@@ -68,12 +69,13 @@ all of its hard dependencies. Stacking needs no special approval and does not
 require the prerequisite contract to be frozen.
 
 Refresh ACTIVE's three task lists whenever a claim, task phase, or task status
-changes. List every open Phase 1 and 2A task in `Active Tasks` and every open
-Phase 2B task exactly once in `Upcoming Phase 2 Tasks`. `Claimed Tasks` contains
-parked claims from Phase 3, Phase 4, and Hardening. Preserve claimants
-and PRs, and sort each list by QUEUE phase/track then task number. No task
-appears in more than one list. Keep section descriptions to one sentence;
-dependency details stay in QUEUE and task files, not ACTIVE.
+changes. List every open Phase 1 and 2A task in `Active Tasks`, every open
+Phase 2B task in `Upcoming Phase 2 Tasks`, and every remaining open Phase 3,
+Phase 4, and Hardening task—including parked claims—in `Remaining Later-Phase
+Tasks`. Every open numbered task appears in ACTIVE exactly once. Preserve
+claimants and PRs, and sort each list by QUEUE phase/track then task number.
+No task appears in more than one list. Keep section descriptions to one
+sentence; dependency details stay in QUEUE and task files, not ACTIVE.
 
 ## Task types and priority
 
@@ -384,8 +386,8 @@ met. Deferral reduces the open count, not the total, and adds no closing PR.
 For a numbered task, after the implementation PR merges, use the roadmap
 update workflow to:
 
-1. remove its row from [ACTIVE.md](ACTIVE.md) and refresh the remaining active
-   and parked claimed rows;
+1. remove its row from [ACTIVE.md](ACTIVE.md) and refresh the remaining open
+   task rows;
 2. move its task file under `archive/tasks/`;
 3. update links from remaining dependents to the archived task;
 4. update [archive/README.md](archive/README.md) and the active

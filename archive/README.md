@@ -84,8 +84,8 @@ specifications.
 - [Task 338](tasks/338-passphrase-result.md) was superseded on 2026-10-20.
   Caller cancellation may end observation after acceptance with an unknown
   mutation outcome; unconditional waiting is no longer required.
-  [Task 488](../tasks/488-passphrase-request-ownership.md) owns request buffers
-  and [Task 489](../tasks/489-passphrase-shutdown-context.md) owns shutdown
+  [Task 488](tasks/488-passphrase-request-ownership.md) owns request buffers
+  and [Task 489](tasks/489-passphrase-shutdown-context.md) owns shutdown
   context. PR #1421 closed unmerged; this adds no completion.
 
 - [Task 486](tasks/486-freeze-native-sql-schema.md) was superseded on
@@ -240,5 +240,5 @@ specifications.
 [split-rescan]: ../tasks/472-multi-wallet-rescan-isolation-scenario.md
 [split-address]: ../tasks/473-extract-legacy-address-script-state.md
 
-[t410]: ../tasks/410-transaction-graph-admission.md
-[t454]: ../tasks/454-postgres-transaction-isolation.md
+[t410]: tasks/410-transaction-graph-admission.md
+[t454]: tasks/454-postgres-transaction-isolation.md

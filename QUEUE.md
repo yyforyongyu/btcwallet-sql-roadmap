@@ -1,8 +1,8 @@
 # Task delivery phases
 
-The numbered roadmap contains **164 tasks**: **29 open**, **109 done**,
+The numbered roadmap contains **165 tasks**: **30 open**, **109 done**,
 **24 superseded**, and **2 deferred**. With **163 ad hoc tasks**, that is
-**327 tracked tasks** and **272 completed** overall.
+**328 tracked tasks** and **272 completed** overall.
 
 Task files own scope and dependencies; [ACTIVE.md](ACTIVE.md) owns claims and
 PRs. Tables show open dependencies only. See [AGENTS.md](AGENTS.md) for task
@@ -18,8 +18,10 @@ dependency, claim, or PR.
 Task 487's compile proof was accepted on 2026-11-02 at pinned lnd revision
 `568016a2bc51d3d43ba3e584522282fc7ded40db`. This task-specific completion
 decision does not claim that its Wallet PoC dependencies or lnd PR #77 have
-merged. Task 470 now owns the continuing adapter work in [lnd PR #77][lnd77],
-including accepted Wallet dependencies, runtime parity and its lnd-main merge
+merged. Task 470 now owns the continuing adapter work through upstream prep PRs
+[lnd #11652][lnd11652], [#11653][lnd11653], and [#11654][lnd11654] plus
+[yyforyongyu/lnd #82][lnd82] (superseding the earlier `#78`–`#77` stack),
+including accepted Wallet dependencies, runtime parity, and its lnd-main merge
 gate. Runtime tests do not gate the sql-wallet-to-master merge.
 
 ## Phase 1 — final SQL schema and lnd compilation · 0 open
@@ -47,7 +49,7 @@ stops the Manager; Neutrino fixes and cache optimization remain out of scope.
 | Task | Status | Component | Type | Outcome | Open dependencies |
 | --- | --- | --- | --- | --- | --- |
 
-## Phase 2A — bugs and gaps · 2 open
+## Phase 2A — bugs and gaps · 1 open
 
 Prioritize correctness failures that block normal supported operation,
 including Manager fan-out; then address the remaining known bugs and gaps.
@@ -59,7 +61,7 @@ Task 454's isolation policy; a separate integrity ADR is not a gate.
 | --- | --- | --- | --- | --- | --- |
 | [Task 470][t470] | open | lnd Wallet integration | Gap fix | Complete lnd Wallet runtime parity | — |
 
-## Phase 2B — verification · 11 open
+## Phase 2B — verification · 9 open
 
 Integration tests, scenarios, compatibility, and benchmarks run alongside 2A.
 Reuse existing component proofs; scenarios own distinct public handoffs.
@@ -75,9 +77,9 @@ concise records with profiles in btcwallet's `docs/developer/benchmark/`.
 | [Task 417][t417] | open | Manager lifecycle and Syncer benchmarks | Benchmark | Measure start-to-synced performance | — |
 | [Task 419][t419] | open | wallet AddressManager benchmarks | Benchmark | Measure address-read performance | — |
 | [Task 420][t420] | open | wallet TxReader benchmarks | Benchmark | Measure transaction-read performance | — |
-| [Task 449][t449] | open | multi-Wallet SQL integration scenario | Test | Cover multi-Wallet SQL isolation | 423 |
+| [Task 449][t449] | open | multi-Wallet SQL integration scenario | Test | Cover multi-Wallet SQL isolation | — |
 | [Task 471][t471] | open | wallet UtxoManager benchmarks | Benchmark | Measure SQL ListUnspent with kvdb baselines | — |
-| [Task 472][t472] | open | multi-Wallet SQL rescan integration scenario | Test | Isolate historical rescans from live Wallets | 423 |
+| [Task 472][t472] | open | multi-Wallet SQL rescan integration scenario | Test | Isolate historical rescans from live Wallets | — |
 | [Task 490][t490] | open | wallet UtxoManager benchmarks | Benchmark | Measure GetUtxo performance | — |
 | [Task 491][t491] | open | wallet AccountManager benchmarks | Benchmark | Measure GetAccount performance including balances | — |
 | [Task 492][t492] | open | wallet AccountManager benchmarks | Benchmark | Measure ListAccounts performance including balances | — |
@@ -103,7 +105,7 @@ Modern kvdb remains supported for the current and next release.
 | [Task 477][t477] | open | PostgreSQL migration importer | Migration | Import a legacy snapshot into PostgreSQL | 374 |
 | [Task 485][t485] | open | Manager.Create legacy conversion selection | Migration | Convert legacy SQL wallets through Manager | 376, 476, 477 |
 
-## Phase 4 — optional improvements · 4 open
+## Phase 4 — optional improvements · 5 open
 
 Additional capabilities, performance refactors, and defensive integrity work.
 Task types, scopes, and evidence requirements are unchanged.
@@ -112,10 +114,11 @@ Task types, scopes, and evidence requirements are unchanged.
 | --- | --- | --- | --- | --- | --- |
 | [Task 397][t397] | open | ADR 0004 targeted-recovery contract | Design | Define semantic-account recovery targets | — |
 | [Task 398][t398] | open | Controller and Syncer recovery account selection | Gap fix | Accept semantic account recovery targets | 397 |
-| [Task 411][t411] | open | Wallet-owned SQL transaction ingestion | Bug fix | Reject children of terminal transactions | — |
+| [Task 411][t411] | open | Wallet-owned SQL transaction ingestion | Bug fix | Refuse stored unconfirmed children of terminal parents at SQL activation | — |
 | [Task 426][t426] | open | Manager Wallet publication and SQL TxStore amount validation | Bug fix | Validate persisted transaction output aggregates | — |
+| [Task 493][t493] | open | TxReader public fee contract | Feature | Distinguish unknown transaction fees from known zero fees | — |
 
-## Hardening — Signer, Vault, and defensive edges · 5 open
+## Hardening — Signer, Vault, and defensive edges · 4 open
 
 Start only after both 2A and 2B are complete. Existing signing bugs remain in
 the core backlog. This category holds later Signer/Vault restructuring and
@@ -124,7 +127,7 @@ optional duplicate-Manager and rare derivation-edge protection.
 | Task | Status | Component | Type | Outcome | Open dependencies |
 | --- | --- | --- | --- | --- | --- |
 | [Task 382][t382] | open | AccountManager and account-derivation Vault operation | Refactor | Move account derivation into the Vault | — |
-| [Task 385][t385] | open | UnsafeSigner raw private-key boundary | Refactor | Isolate UnsafeSigner key extraction | 384 |
+| [Task 385][t385] | open | UnsafeSigner raw private-key boundary | Refactor | Isolate UnsafeSigner key extraction | — |
 | [Task 457][t457] | open | Manager Start and process-local database ownership | Feature | Enforce one process-local Manager per database | — |
 | [Task 460][t460] | open | AccountManager sequential creation and SQL AccountStore cursor | Bug fix | Make sequential account allocation invalid-child safe | — |
 
@@ -485,7 +488,7 @@ numbered roadmap; old archived task references add no separate completion.
 | [#1542](https://github.com/btcsuite/btcwallet/pull/1542) | multi: fix Go 1.27.3 golangci-lint failures on sql-wallet | yyforyongyu | 2026-11-27 |
 
 [t329]: tasks/329-atomic-wallet-account-creation.md
-[t330]: tasks/330-duplicate-wallet-create.md
+[t330]: archive/tasks/330-duplicate-wallet-create.md
 [t331]: archive/tasks/331-manager-wallet-lifecycle.md
 [t332]: archive/tasks/332-watch-only-script-policy.md
 [t333]: archive/tasks/333-postgres-manager-harness.md
@@ -505,13 +508,13 @@ numbered roadmap; old archived task references add no separate completion.
 [t347]: archive/tasks/347-psbt-signing-authorization.md
 [t348]: archive/tasks/348-watched-change-delivery.md
 [t349]: archive/tasks/349-transaction-invalidation.md
-[t350]: tasks/350-native-pgx-postgres.md
+[t350]: archive/tasks/350-native-pgx-postgres.md
 [t351]: archive/tasks/351-sql-utxo-integrity.md
 [t352]: archive/tasks/352-kvdb-combined-passphrase-rotation.md
 [t353]: archive/tasks/353-retire-modern-kvdb-backend.md
 [t354]: archive/tasks/354-vault-owned-secret-resolution.md
 [t355]: archive/tasks/355-transaction-size-accounting.md
-[t356]: tasks/356-defer-change-script-allocation.md
+[t356]: archive/tasks/356-defer-change-script-allocation.md
 [t357]: archive/tasks/357-transaction-amount-validation.md
 [t358]: tasks/358-contextual-manager-operations.md
 [t359]: archive/tasks/359-revalidate-database-identity-design.md
@@ -520,14 +523,14 @@ numbered roadmap; old archived task references add no separate completion.
 [t362]: archive/tasks/362-kvdb-definitive-passphrase-result.md
 [t363]: archive/tasks/363-recovery-scan-work-bound.md
 [t364]: archive/tasks/364-durable-watch-registration.md
-[t365]: tasks/365-validate-wallet-genesis-keys.md
+[t365]: archive/tasks/365-validate-wallet-genesis-keys.md
 [t366]: archive/tasks/366-reconcile-sql-genesis-commit.md
-[t367]: tasks/367-bound-sql-genesis-secrets.md
+[t367]: archive/tasks/367-bound-sql-genesis-secrets.md
 [t368]: archive/tasks/368-wallet-startup-shutdown.md
-[t369]: tasks/369-repeated-wallet-unlock.md
-[t370]: tasks/370-chain-source-delivery.md
+[t369]: archive/tasks/369-repeated-wallet-unlock.md
+[t370]: archive/tasks/370-chain-source-delivery.md
 [t371]: archive/tasks/371-canonical-chain-frontier.md
-[t372]: tasks/372-multi-wallet-rollback.md
+[t372]: archive/tasks/372-multi-wallet-rollback.md
 [t373]: tasks/373-extract-legacy-account-address-state.md
 [t374]: tasks/374-extract-legacy-transaction-sync-state.md
 [t375]: tasks/375-import-legacy-snapshot-sqlite.md
@@ -539,12 +542,12 @@ numbered roadmap; old archived task references add no separate completion.
 [t381]: archive/tasks/381-recovery-adapter-identity.md
 [t382]: tasks/382-vault-account-derivation.md
 [t383]: archive/tasks/383-vault-output-script-resolution.md
-[t384]: tasks/384-vault-safe-signing.md
+[t384]: archive/tasks/384-vault-safe-signing.md
 [t385]: tasks/385-unsafe-signer-key-extraction.md
 [t386]: archive/tasks/386-remove-raw-wallet-secret-seams.md
 [t387]: archive/tasks/387-account-creation-identity-adr.md
 [t388]: archive/tasks/388-runtime-account-xpub-collisions.md
-[t389]: tasks/389-runtime-account-commit-reconciliation.md
+[t389]: archive/tasks/389-runtime-account-commit-reconciliation.md
 [t390]: archive/tasks/390-custom-scope-account-creation.md
 [t391]: archive/tasks/391-path-bound-watch-only-xpub-accounts.md
 [t392]: archive/tasks/392-discovery-mode-account-creation.md
@@ -560,12 +563,12 @@ numbered roadmap; old archived task references add no separate completion.
 [t402]: archive/tasks/402-replay-live-watch-obligations.md
 [t403]: archive/tasks/403-raw-import-watch-obligations.md
 [t404]: archive/tasks/404-transaction-input-amounts.md
-[t405]: tasks/405-psbt-funding-lease-admission.md
-[t406]: tasks/406-psbt-funding-lease-release.md
-[t407]: tasks/407-psbt-finalization-authorization.md
+[t405]: archive/tasks/405-psbt-funding-lease-admission.md
+[t406]: archive/tasks/406-psbt-funding-lease-release.md
+[t407]: archive/tasks/407-psbt-finalization-authorization.md
 [t408]: archive/tasks/408-direct-transaction-change-watch.md
 [t409]: archive/tasks/409-transaction-input-graph.md
-[t410]: tasks/410-transaction-graph-admission.md
+[t410]: archive/tasks/410-transaction-graph-admission.md
 [t411]: tasks/411-terminal-parent-rejection.md
 [t412]: archive/tasks/412-transaction-invalidation.md
 [t413]: archive/tasks/413-utxo-spend-identity.md
@@ -578,38 +581,38 @@ numbered roadmap; old archived task references add no separate completion.
 [t420]: tasks/420-transaction-read-benchmark.md
 [t421]: archive/tasks/421-sql-passphrase-commit-reconciliation.md
 [t422]: archive/tasks/422-manager-load-cancellation.md
-[t423]: tasks/423-manager-chain-source-cutover.md
+[t423]: archive/tasks/423-manager-chain-source-cutover.md
 [t424]: archive/tasks/424-transaction-utxo-integrity-adr.md
 [t425]: archive/tasks/425-separate-transaction-authoring-wrappers.md
 [t426]: tasks/426-sql-transaction-output-aggregates.md
 [t427]: archive/tasks/427-controller-lifecycle-credential-itests.md
-[t428]: tasks/428-controller-sync-info-itests.md
+[t428]: archive/tasks/428-controller-sync-info-itests.md
 [t429]: archive/tasks/429-account-mutation-itests.md
 [t430]: archive/tasks/430-account-query-itests.md
 [t431]: archive/tasks/431-address-allocation-lookup-itests.md
-[t432]: tasks/432-address-import-script-itests.md
+[t432]: archive/tasks/432-address-import-script-itests.md
 [t433]: archive/tasks/433-wallet-sync-test-boundary.md
 [t434]: archive/tasks/434-transaction-creation-itests.md
 [t435]: archive/tasks/435-transaction-publication-itests.md
 [t436]: archive/tasks/436-transaction-read-itests.md
 [t437]: archive/tasks/437-transaction-label-itests.md
-[t438]: tasks/438-psbt-decoration-combination-itests.md
-[t439]: tasks/439-psbt-funding-itests.md
-[t440]: tasks/440-psbt-signing-finalization-itests.md
+[t438]: archive/tasks/438-psbt-decoration-combination-itests.md
+[t439]: archive/tasks/439-psbt-funding-itests.md
+[t440]: archive/tasks/440-psbt-signing-finalization-itests.md
 [t441]: archive/tasks/441-signer-derivation-ecdh-itests.md
 [t442]: archive/tasks/442-signer-signing-itests.md
 [t443]: archive/tasks/443-unsafe-signer-itests.md
-[t444]: tasks/444-wallet-receive-reload-scenario.md
-[t445]: tasks/445-account-signing-scenario.md
-[t446]: tasks/446-transaction-spend-publish-scenario.md
-[t447]: tasks/447-psbt-workflow-scenario.md
-[t448]: tasks/448-sync-rollback-scenario.md
+[t444]: archive/tasks/444-wallet-receive-reload-scenario.md
+[t445]: archive/tasks/445-account-signing-scenario.md
+[t446]: archive/tasks/446-transaction-spend-publish-scenario.md
+[t447]: archive/tasks/447-psbt-workflow-scenario.md
+[t448]: archive/tasks/448-sync-rollback-scenario.md
 [t449]: tasks/449-multi-wallet-sql-isolation-scenario.md
-[t450]: tasks/450-bitcoind-compatibility-scenario.md
-[t451]: tasks/451-chain-version-itest-matrix.md
+[t450]: archive/tasks/450-bitcoind-compatibility-scenario.md
+[t451]: archive/tasks/451-chain-version-itest-matrix.md
 [t452]: archive/tasks/452-key-only-recovery-derivation.md
 [t453]: archive/tasks/453-serialize-manager-wallet-publication.md
-[t454]: tasks/454-postgres-transaction-isolation.md
+[t454]: archive/tasks/454-postgres-transaction-isolation.md
 [t455]: archive/tasks/455-exact-wallet-sync-status.md
 [t456]: archive/tasks/456-manager-runtime-configuration.md
 [t457]: tasks/457-process-local-manager-lease.md
@@ -617,21 +620,44 @@ numbered roadmap; old archived task references add no separate completion.
 [t459]: archive/tasks/459-manager-startup-wallet-assembly.md
 [t460]: tasks/460-sequential-account-invalid-children.md
 [t461]: archive/tasks/461-address-batch-itests.md
-[t462]: tasks/462-account-mutation-error-itests.md
-[t463]: tasks/463-path-bound-utxo-identity-itests.md
-[t464]: tasks/464-no-chain-sync-account-query-itests.md
+[t462]: archive/tasks/462-account-mutation-error-itests.md
+[t463]: archive/tasks/463-path-bound-utxo-identity-itests.md
+[t464]: archive/tasks/464-no-chain-sync-account-query-itests.md
 [t465]: archive/tasks/465-new-address-result-itests.md
-[t466]: tasks/466-oldest-unused-address-itests.md
+[t466]: archive/tasks/466-oldest-unused-address-itests.md
 [t467]: archive/tasks/467-indeterminate-commit-identity.md
 [t468]: archive/tasks/468-activate-no-chain-sync-account-creation.md
-[t469]: tasks/469-sign-psbt-with-effective-keys.md
+[t469]: archive/tasks/469-sign-psbt-with-effective-keys.md
 [t470]: tasks/470-lnd-wallet-port.md
 [t471]: tasks/471-three-backend-list-unspent-benchmark.md
+[t472]: tasks/472-multi-wallet-rescan-isolation-scenario.md
+[t473]: tasks/473-extract-legacy-address-script-state.md
+[t474]: archive/tasks/474-authored-change-watch.md
+[t475]: archive/tasks/475-wallet-transaction-subscription.md
+[t476]: tasks/476-read-legacy-sql-walletdb-source.md
+[t477]: tasks/477-import-legacy-snapshot-postgres.md
+[t478]: archive/tasks/478-retain-spend-confirmation-leases.md
+[t479]: archive/tasks/479-mix-imported-xpub-accounts.md
+[t480]: archive/tasks/480-own-raw-imports-in-one-wallet.md
+[t481]: archive/tasks/481-persist-imported-account-address-schema.md
+[t482]: archive/tasks/482-fund-imported-inputs-without-origin.md
+[t483]: archive/tasks/483-preserve-labels-on-chain-replay.md
+[t484]: archive/tasks/484-align-authoring-confirmation-height.md
+[t485]: tasks/485-convert-legacy-sql-wallets-through-manager.md
+[t486]: archive/tasks/486-freeze-native-sql-schema.md
+[t487]: archive/tasks/487-compile-lnd-with-managed-wallet.md
+[t488]: archive/tasks/488-passphrase-request-ownership.md
+[t489]: archive/tasks/489-passphrase-shutdown-context.md
 [t490]: tasks/490-get-utxo-benchmark.md
 [t491]: tasks/491-get-account-benchmark.md
 [t492]: tasks/492-list-accounts-benchmark.md
-[t472]: tasks/472-multi-wallet-rescan-isolation-scenario.md
-[t473]: tasks/473-extract-legacy-address-script-state.md
+[t493]: tasks/493-distinguish-unknown-transaction-fees.md
+
+[lnd77]: https://github.com/yyforyongyu/lnd/pull/77
+[lnd82]: https://github.com/yyforyongyu/lnd/pull/82
+[lnd11652]: https://github.com/lightningnetwork/lnd/pull/11652
+[lnd11653]: https://github.com/lightningnetwork/lnd/pull/11653
+[lnd11654]: https://github.com/lightningnetwork/lnd/pull/11654
 
 [pr1303]: https://github.com/btcsuite/btcwallet/pull/1303
 [pr1307]: https://github.com/btcsuite/btcwallet/pull/1307
@@ -641,11 +667,13 @@ numbered roadmap; old archived task references add no separate completion.
 [pr1316]: https://github.com/btcsuite/btcwallet/pull/1316
 [pr1319]: https://github.com/btcsuite/btcwallet/pull/1319
 [pr1320]: https://github.com/btcsuite/btcwallet/pull/1320
+[pr1321]: https://github.com/btcsuite/btcwallet/pull/1321
 [pr1322]: https://github.com/btcsuite/btcwallet/pull/1322
 [pr1323]: https://github.com/btcsuite/btcwallet/pull/1323
 [pr1324]: https://github.com/btcsuite/btcwallet/pull/1324
 [pr1326]: https://github.com/btcsuite/btcwallet/pull/1326
 [pr1327]: https://github.com/btcsuite/btcwallet/pull/1327
+[pr1328]: https://github.com/btcsuite/btcwallet/pull/1328
 [pr1329]: https://github.com/btcsuite/btcwallet/pull/1329
 [pr1330]: https://github.com/btcsuite/btcwallet/pull/1330
 [pr1331]: https://github.com/btcsuite/btcwallet/pull/1331
@@ -665,50 +693,26 @@ numbered roadmap; old archived task references add no separate completion.
 [pr1353]: https://github.com/btcsuite/btcwallet/pull/1353
 [pr1354]: https://github.com/btcsuite/btcwallet/pull/1354
 [pr1355]: https://github.com/btcsuite/btcwallet/pull/1355
+[pr1356]: https://github.com/btcsuite/btcwallet/pull/1356
 [pr1357]: https://github.com/btcsuite/btcwallet/pull/1357
 [pr1358]: https://github.com/btcsuite/btcwallet/pull/1358
-[pr1356]: https://github.com/btcsuite/btcwallet/pull/1356
+[pr1359]: https://github.com/btcsuite/btcwallet/pull/1359
 [pr1363]: https://github.com/btcsuite/btcwallet/pull/1363
 [pr1365]: https://github.com/btcsuite/btcwallet/pull/1365
 [pr1366]: https://github.com/btcsuite/btcwallet/pull/1366
 [pr1367]: https://github.com/btcsuite/btcwallet/pull/1367
 [pr1368]: https://github.com/btcsuite/btcwallet/pull/1368
-[pr1328]: https://github.com/btcsuite/btcwallet/pull/1328
 [pr1369]: https://github.com/btcsuite/btcwallet/pull/1369
-[pr1359]: https://github.com/btcsuite/btcwallet/pull/1359
 [pr1371]: https://github.com/btcsuite/btcwallet/pull/1371
 [pr1372]: https://github.com/btcsuite/btcwallet/pull/1372
-[pr1388]: https://github.com/btcsuite/btcwallet/pull/1388
 [pr1374]: https://github.com/btcsuite/btcwallet/pull/1374
-
-[t474]: archive/tasks/474-authored-change-watch.md
-[pr1383]: https://github.com/btcsuite/btcwallet/pull/1383
-
-[t475]: tasks/475-wallet-transaction-subscription.md
-[t476]: tasks/476-read-legacy-sql-walletdb-source.md
-[t477]: tasks/477-import-legacy-snapshot-postgres.md
-[t478]: tasks/478-retain-spend-confirmation-leases.md
-[t479]: archive/tasks/479-mix-imported-xpub-accounts.md
-[t480]: archive/tasks/480-own-raw-imports-in-one-wallet.md
-[t481]: archive/tasks/481-persist-imported-account-address-schema.md
-[t482]: tasks/482-fund-imported-inputs-without-origin.md
-[t483]: tasks/483-preserve-labels-on-chain-replay.md
-[t484]: tasks/484-align-authoring-confirmation-height.md
-[t485]: tasks/485-convert-legacy-sql-wallets-through-manager.md
-
-[pr1384]: https://github.com/btcsuite/btcwallet/pull/1384
-[pr1389]: https://github.com/btcsuite/btcwallet/pull/1389
-
-[t486]: archive/tasks/486-freeze-native-sql-schema.md
-[t487]: archive/tasks/487-compile-lnd-with-managed-wallet.md
-[lnd77]: https://github.com/yyforyongyu/lnd/pull/77
-
-[t488]: tasks/488-passphrase-request-ownership.md
-[t489]: tasks/489-passphrase-shutdown-context.md
-
 [pr1379]: https://github.com/btcsuite/btcwallet/pull/1379
 [pr1380]: https://github.com/btcsuite/btcwallet/pull/1380
+[pr1383]: https://github.com/btcsuite/btcwallet/pull/1383
+[pr1384]: https://github.com/btcsuite/btcwallet/pull/1384
 [pr1386]: https://github.com/btcsuite/btcwallet/pull/1386
+[pr1388]: https://github.com/btcsuite/btcwallet/pull/1388
+[pr1389]: https://github.com/btcsuite/btcwallet/pull/1389
 [pr1392]: https://github.com/btcsuite/btcwallet/pull/1392
 [pr1393]: https://github.com/btcsuite/btcwallet/pull/1393
 [pr1394]: https://github.com/btcsuite/btcwallet/pull/1394
@@ -720,8 +724,56 @@ numbered roadmap; old archived task references add no separate completion.
 [pr1410]: https://github.com/btcsuite/btcwallet/pull/1410
 [pr1411]: https://github.com/btcsuite/btcwallet/pull/1411
 [pr1412]: https://github.com/btcsuite/btcwallet/pull/1412
+[pr1413]: https://github.com/btcsuite/btcwallet/pull/1413
+[pr1414]: https://github.com/btcsuite/btcwallet/pull/1414
+[pr1415]: https://github.com/btcsuite/btcwallet/pull/1415
+[pr1416]: https://github.com/btcsuite/btcwallet/pull/1416
+[pr1417]: https://github.com/btcsuite/btcwallet/pull/1417
 [pr1419]: https://github.com/btcsuite/btcwallet/pull/1419
 [pr1421]: https://github.com/btcsuite/btcwallet/pull/1421
+[pr1422]: https://github.com/btcsuite/btcwallet/pull/1422
+[pr1423]: https://github.com/btcsuite/btcwallet/pull/1423
+[pr1426]: https://github.com/btcsuite/btcwallet/pull/1426
+[pr1427]: https://github.com/btcsuite/btcwallet/pull/1427
+[pr1428]: https://github.com/btcsuite/btcwallet/pull/1428
+[pr1429]: https://github.com/btcsuite/btcwallet/pull/1429
+[pr1430]: https://github.com/btcsuite/btcwallet/pull/1430
+[pr1431]: https://github.com/btcsuite/btcwallet/pull/1431
+[pr1435]: https://github.com/btcsuite/btcwallet/pull/1435
+[pr1437]: https://github.com/btcsuite/btcwallet/pull/1437
+[pr1438]: https://github.com/btcsuite/btcwallet/pull/1438
+[pr1442]: https://github.com/btcsuite/btcwallet/pull/1442
+[pr1444]: https://github.com/btcsuite/btcwallet/pull/1444
+[pr1445]: https://github.com/btcsuite/btcwallet/pull/1445
+[pr1446]: https://github.com/btcsuite/btcwallet/pull/1446
+[pr1447]: https://github.com/btcsuite/btcwallet/pull/1447
+[pr1448]: https://github.com/btcsuite/btcwallet/pull/1448
+[pr1449]: https://github.com/btcsuite/btcwallet/pull/1449
+[pr1453]: https://github.com/btcsuite/btcwallet/pull/1453
+[pr1457]: https://github.com/btcsuite/btcwallet/pull/1457
+[pr1458]: https://github.com/btcsuite/btcwallet/pull/1458
+[pr1459]: https://github.com/btcsuite/btcwallet/pull/1459
+[pr1460]: https://github.com/btcsuite/btcwallet/pull/1460
+[pr1461]: https://github.com/btcsuite/btcwallet/pull/1461
+[pr1462]: https://github.com/btcsuite/btcwallet/pull/1462
+[pr1463]: https://github.com/btcsuite/btcwallet/pull/1463
+[pr1466]: https://github.com/btcsuite/btcwallet/pull/1466
+[pr1470]: https://github.com/btcsuite/btcwallet/pull/1470
+[pr1471]: https://github.com/btcsuite/btcwallet/pull/1471
+[pr1472]: https://github.com/btcsuite/btcwallet/pull/1472
+[pr1480]: https://github.com/btcsuite/btcwallet/pull/1480
+[pr1481]: https://github.com/btcsuite/btcwallet/pull/1481
 [pr1486]: https://github.com/btcsuite/btcwallet/pull/1486
 [pr1488]: https://github.com/btcsuite/btcwallet/pull/1488
-[pr1448]: https://github.com/btcsuite/btcwallet/pull/1448
+[pr1500]: https://github.com/btcsuite/btcwallet/pull/1500
+[pr1501]: https://github.com/btcsuite/btcwallet/pull/1501
+[pr1508]: https://github.com/btcsuite/btcwallet/pull/1508
+[pr1509]: https://github.com/btcsuite/btcwallet/pull/1509
+[pr1510]: https://github.com/btcsuite/btcwallet/pull/1510
+[pr1513]: https://github.com/btcsuite/btcwallet/pull/1513
+[pr1520]: https://github.com/btcsuite/btcwallet/pull/1520
+[pr1522]: https://github.com/btcsuite/btcwallet/pull/1522
+[pr1524]: https://github.com/btcsuite/btcwallet/pull/1524
+[pr1525]: https://github.com/btcsuite/btcwallet/pull/1525
+[pr1526]: https://github.com/btcsuite/btcwallet/pull/1526
+[pr1538]: https://github.com/btcsuite/btcwallet/pull/1538

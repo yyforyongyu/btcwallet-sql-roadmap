@@ -1,6 +1,6 @@
 # Open task catalog
 
-The next free task number is **493**.
+The next free task number is **494**.
 
 This is a link-only catalog. Each task file owns its scope and dependencies,
 [QUEUE.md](../QUEUE.md) owns delivery phases, and
@@ -34,22 +34,20 @@ They do not consume task numbers or require task files.
 
 ## Chain and synchronization
 
-  notification ownership.
-
 ## Transactions, UTXOs, and PSBTs
 
-- [Task 411](411-terminal-parent-rejection.md): reject children of terminal
-  transactions.
+- [Task 411](411-terminal-parent-rejection.md): refuse stored unconfirmed
+  children of terminal parents at SQL activation.
 - [Task 426](426-sql-transaction-output-aggregates.md): validate persisted
   transaction output aggregates.
+- [Task 493](493-distinguish-unknown-transaction-fees.md): distinguish unknown
+  transaction fees from known zero fees.
 
 ## Integration tests
 
 Shared public contracts run on kvdb, SQLite, and PostgreSQL. A task may exclude
 a backend only when that backend cannot represent the scenario, and must state
 that structural exclusion explicitly.
-
-  finalization contracts.
 
 ## Integration-test scenarios
 
