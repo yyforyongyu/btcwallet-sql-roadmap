@@ -12,10 +12,13 @@ The [SQL AccountManager][derive] captures encrypted root material and
 decrypts and derives inside the account-creation Store transaction.
 [ADR 0010][adr10] assigns that secret work to Vault.
 
-That path takes Store resources before Vault's lock, while passphrase rotation
-takes the Vault lock before Store access. Validate this source-level concern
-with a constrained connection pool; it is not yet a reproduced deadlock. A
-minimal demonstrated bug fix need not wait for this ownership refactor.
+That path takes a Store write transaction before Vault's lock, while passphrase
+rotation holds the Vault lock across Store access. Under default SQLite
+settings (`busy_timeout=5000`, no write retry), concurrent account creation and
+passphrase rotation can cause a bounded ~5s stall and a spurious rotation
+failure; PostgreSQL locks disjoint rows unless constrained to a one-connection
+pool, where a true deadlock occurs. A minimal fix need not wait for this
+ownership refactor.
 
 ## Details
 
@@ -32,8 +35,10 @@ minimal demonstrated bug fix need not wait for this ownership refactor.
   use. Return only ciphertext and public facts to SQL AccountManager.
 - Preserve atomic allocation and account creation under concurrent callers.
   Do not assume an existing short CAS or require a new allocation protocol.
-  Keep Store/Vault ordering deadlock-free and prevent passphrase rotation from
-  allowing an account encrypted with obsolete credentials to commit.
+  Keep Store/Vault ordering deadlock-free across concurrent account creation,
+  lock, and passphrase rotation. (Under [ADR 0010][adr10], passphrase rotation
+  re-wraps encryption keys without changing the private encryption key, so
+  account ciphertext does not become obsolete across rotation.)
 - Zero master, account, branch, serialization, and other task-owned temporary
   material on success, error, and panic. Apply the ADR's immutable-string rule.
 - Preserve lock, watch-only, invalid-child, fingerprint, and legacy behavior.
@@ -54,9 +59,15 @@ minimal demonstrated bug fix need not wait for this ownership refactor.
 
 ## Suggested fix
 
-Move the existing secret-use helper behind a narrow Vault operation. Preparation
-outside a write is an option only if credential and allocation atomicity remain
-intact. Choose the smallest safe boundary under Task 354; leave kvdb unchanged.
+Move the existing secret-use helper behind a narrow Vault operation under Task
+354 so SQL AccountManager receives only ciphertext and public facts; leave kvdb
+unchanged. To eliminate the Store/Vault lock-order inversion without adding a
+new mutex, leverage `Wallet.mainLoop` (which already serializes unlock, lock,
+and passphrase rotation on that Wallet): either stop holding the Vault mutex
+across Store calls during passphrase rotation (since rotation does not mutate
+unlocked key state), or handle account creation inline on `Wallet.mainLoop`
+alongside unlock, lock, and passphrase rotation. Preparation outside a write is
+also an option if allocation atomicity remains intact.
 
 ## Verification
 
@@ -67,8 +78,9 @@ intact. Choose the smallest safe boundary under Task 354; leave kvdb unchanged.
 - Spies prove SQL AccountManager never calls Store secret reads or raw `Decrypt`
   and receives no plaintext key material.
 - Concurrency tests cover Lock and combined passphrase rotation against account
-  creation with a one-connection SQL pool, without deadlock or obsolete-
-  credential commits. Concurrent creation preserves allocation and identity.
+  creation on SQLite and PostgreSQL (including a one-connection SQL pool),
+  without deadlock or spurious lock-timeout rotation failure. Concurrent
+  creation preserves allocation and identity.
 - Zeroing probes cover success, derivation/encryption error, commit failure,
   and panic. Remove only tests/mocks made obsolete by this consumer move.
 
@@ -78,7 +90,7 @@ intact. Choose the smallest safe boundary under Task 354; leave kvdb unchanged.
   one wallet-scoped Vault operation. Sequential, exact, and custom-scope
   callers use it; kvdb's existing implementation and behavior are unchanged.
 - SQL AccountManager receives ciphertext and public facts only; creation and
-  passphrase rotation retain their atomicity without a Store/Vault deadlock.
+  passphrase rotation remain atomic without Store/Vault lock-order inversion.
 - No exact/custom, genesis, validation, reconciliation, or PSBT behavior is
   included.
 
