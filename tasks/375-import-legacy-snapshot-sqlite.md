@@ -27,8 +27,9 @@ needs one migration-specific SQLite transaction.
 - Check that precondition inside the import transaction. Preserve compatible
   bootstrap chain facts and reject a conflict rather than overwrite them.
 - Insert every supported wallet, account, address, transaction, UTXO, lease,
-  block, and sync fact in one atomic migration operation. Validate all foreign
-  identities and current SQL invariants inside this boundary.
+  wallet-scoped block history (`wallet_blocks` per [PR #1527][pr1527]), and
+  sync fact in one atomic migration operation. Validate all foreign identities
+  and current SQL invariants inside this boundary.
 - Resolve SQL row IDs from normalized identities; never persist legacy bucket,
   synthetic-account, or adapter identifiers.
 - A definite failure leaves no imported wallet state. Return an ambiguous
@@ -68,3 +69,4 @@ speculative transaction-graph tasks.
 [t478]: ../archive/tasks/478-retain-spend-confirmation-leases.md
 [t480]: ../archive/tasks/480-own-raw-imports-in-one-wallet.md
 [t481]: ../archive/tasks/481-persist-imported-account-address-schema.md
+[pr1527]: https://github.com/btcsuite/btcwallet/pull/1527

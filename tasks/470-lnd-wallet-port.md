@@ -25,14 +25,20 @@ does not prove those existing lnd behaviors.
   Phase 1 requires compilation; this task's linked production gaps and lnd
   behavior tests gate its own merge. The pre-claim gap check is recorded in
   [QUEUE](../QUEUE.md).
-- Task 487's pinned compile evidence was accepted on 2026-11-02. Reuse
-  that adapter and verification evidence, then prove runtime parity on the
-  maintained Wallet dependency. Keep the live stack in [ACTIVE](../ACTIVE.md).
-- Recheck the [lnd gap report][issue64] on the maintained pin. SQL retained
-  inputs and admission checks now support the [ADR 0018][adr18] model,
-  and [PR #1496][pr1496] delivers serialized Manager chain processing.
-  Verify remaining transaction and publishing gaps through the consumer
-  before making them prerequisites.
+- Task 487's pinned compile evidence was accepted on 2026-11-02. Runtime parity
+  now advances through upstream preparation PRs [lnd #11652][lnd11652] (etcd
+  `kvdb` missed-seek cursor position), [lnd #11653][lnd11653] (read-only
+  SQLite/PostgreSQL root-bucket probe), and [lnd #11654][lnd11654]
+  (`grpc-gateway/v2` v2.29.0) plus [yyforyongyu/lnd #82][lnd82] targeting
+  `master` (superseding the earlier `#78`–`#77` stack). Keep the live stack in
+  [ACTIVE](../ACTIVE.md).
+- Recheck the [lnd gap report][issue64] on the maintained `sql-wallet` pin
+  (note that `#82` currently pins an unmerged `btcwallet` branch combining
+  `#1469` with an older transport revision and `#1543`/`#1555`). SQL retained
+  inputs and admission checks now support the [ADR 0018][adr18] model, and
+  [PR #1496][pr1496] delivers serialized Manager chain processing. Verify
+  startup, shutdown, and remaining transaction/publishing gaps through the
+  consumer on the maintained `sql-wallet` pin before merge.
 - [PR #1477][pr1477] provides additive replay of kvdb confirmed credits.
   Its earlier notification-ordering and retry work was withdrawn. Require
   a maintained-pin regression before adding any remaining ordering or
@@ -66,11 +72,14 @@ does not prove those existing lnd behaviors.
   exposed by the port as dependencies.
   Keep later prerequisites in their phases; fanout, benchmarks, and Vault
   hardening are not blanket gates.
-- Create all new lnd wallets on native SQL. Keep migration adoption separate
-  after [376][t376] and [485][t485]; preserve the bbolt source. Legacy SQL
-  walletdb is a migration source, not a maintained runtime. Deprecated etcd
-  walletdb is outside this port. The existing-wallet startup cutoff remains a
-  release decision, not an implicit result of this draft.
+- Create all new lnd wallets on native SQL. As an explicit task scope decision
+  aligned with [PR #1532][pr1532] (`ManagerConfig.OpenKVDB`),
+  [lnd #11652][lnd11652], [lnd #11653][lnd11653], and
+  [yyforyongyu/lnd #82][lnd82], preserve compatibility reopening for existing
+  pre-upgrade `bbolt`, legacy SQLite/PostgreSQL `walletdb`, and `etcd` wallets
+  through `OpenKVDB`. Keep legacy-to-native SQL migration adoption separate
+  after [376][t376] and [485][t485]; preserve the legacy source. The
+  existing-wallet startup cutoff remains a release decision.
 - Record further gaps found during implementation in their existing tasks;
   create new tasks only when no owner covers the missing outcome. Update this
   task's dependencies before proceeding on an affected path. Filing a required
@@ -151,3 +160,8 @@ task. No ADR is required.
 [adr18]: https://github.com/btcsuite/btcwallet/blob/70f5629b6f5a75b29582eac9251c804d61bd7b20/docs/developer/adr/0018-unconfirmed-transaction-candidates.md#L5
 [pr1496]: https://github.com/btcsuite/btcwallet/pull/1496
 [pr1477]: https://github.com/btcsuite/btcwallet/pull/1477
+[pr1532]: https://github.com/btcsuite/btcwallet/pull/1532
+[lnd82]: https://github.com/yyforyongyu/lnd/pull/82
+[lnd11652]: https://github.com/lightningnetwork/lnd/pull/11652
+[lnd11653]: https://github.com/lightningnetwork/lnd/pull/11653
+[lnd11654]: https://github.com/lightningnetwork/lnd/pull/11654

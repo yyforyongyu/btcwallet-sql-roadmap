@@ -22,7 +22,8 @@ and read when importing the snapshot.
   473's normalized address identities.
 - Extract raw transactions, block membership, status, labels, credits, debits,
   UTXOs, spends, supported conflict facts, active leases, birthday, sync tip,
-  and the block history required to interpret them.
+  and the wallet-scoped block history required to populate `wallet_blocks`
+  ([PR #1527][pr1527]) and interpret those records.
 - Decode each transaction, verify its identity, use checked monetary
   arithmetic, and derive the graph and balance facts required by the import.
 - Validate indexes and pointers that supply or contradict imported facts.
@@ -63,3 +64,4 @@ or destination mutation.
 [t473]: 473-extract-legacy-address-script-state.md
 [adr18]: https://github.com/btcsuite/btcwallet/blob/70f5629b6f5a75b29582eac9251c804d61bd7b20/docs/developer/adr/0018-unconfirmed-transaction-candidates.md#L5
 [pr1512]: https://github.com/btcsuite/btcwallet/pull/1512
+[pr1527]: https://github.com/btcsuite/btcwallet/pull/1527

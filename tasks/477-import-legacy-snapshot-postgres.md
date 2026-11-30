@@ -14,8 +14,9 @@ needs a native PostgreSQL destination without a second extraction pipeline.
 
 ## Details
 
-- Atomically import the common normalized snapshot into a wallet-empty native
-  PostgreSQL Manager database.
+- Atomically import the common normalized snapshot—including wallet-scoped
+  block history (`wallet_blocks` per [PR #1527][pr1527])—into a wallet-empty
+  native PostgreSQL Manager database.
 - Preserve supported wallet facts, reject wrong-network or occupied
   destinations, and report ambiguous commits without retry or overwrite.
 - Keep legacy source access and Manager.Create orchestration out of scope.
@@ -41,3 +42,4 @@ reports failure without falsely claiming rollback.
 [t478]: ../archive/tasks/478-retain-spend-confirmation-leases.md
 [t480]: ../archive/tasks/480-own-raw-imports-in-one-wallet.md
 [t481]: ../archive/tasks/481-persist-imported-account-address-schema.md
+[pr1527]: https://github.com/btcsuite/btcwallet/pull/1527

@@ -9,8 +9,10 @@ Dependencies: **[Task 374][t374]**.
 ## Rationale
 
 Existing conversion reads a bbolt source. Legacy SQLite and PostgreSQL
-walletdb wallets expose the same logical buckets but cannot be handed to the
-maintained Manager, and the SQL driver's Copy operation is unavailable.
+walletdb wallets expose the same logical buckets and can be reopened for
+compatibility through [PR #1532][pr1532]'s `ManagerConfig.OpenKVDB`, but
+converting them to native SQL still requires extracting a consistent, preserved
+snapshot because the SQL driver's `Copy` operation is unavailable.
 
 ## Details
 
@@ -38,3 +40,4 @@ Both legacy SQL source formats yield the complete normalized snapshot without
 mutating the user's original database.
 
 [t374]: 374-extract-legacy-transaction-sync-state.md
+[pr1532]: https://github.com/btcsuite/btcwallet/pull/1532
