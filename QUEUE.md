@@ -1,8 +1,8 @@
 # Task delivery phases
 
 The numbered roadmap contains **165 tasks**: **28 open**, **111 done**,
-**24 superseded**, and **2 deferred**. With **169 ad hoc tasks**, that is
-**334 tracked tasks** and **280 completed** overall.
+**24 superseded**, and **2 deferred**. With **170 ad hoc tasks**, that is
+**335 tracked tasks** and **281 completed** overall.
 
 Task files own scope and dependencies; [ACTIVE.md](ACTIVE.md) owns claims and
 PRs. Tables show open dependencies only. See [AGENTS.md](AGENTS.md) for task
@@ -190,7 +190,7 @@ delivery grouping. These tasks have no current delivery phase.
 
 ## Done · 111
 
-**280 completed: 111 numbered tasks and 169 ad hoc PRs.** Each closing PR counts
+**281 completed: 111 numbered tasks and 170 ad hoc PRs.** Each closing PR counts
 once. Ad hoc entries have no task file or retrospective phase; they record
 additional delivered work, not progress against a numbered phase gate.
 
@@ -494,6 +494,7 @@ numbered roadmap; old archived task references add no separate completion.
 | [#1546](https://github.com/btcsuite/btcwallet/pull/1546) | chain: stop ZMQ handlers cleanly on shutdown | yyforyongyu | 2026-12-01 |
 | [#1547](https://github.com/btcsuite/btcwallet/pull/1547) | chain: match P2PK and multisig outputs to P2PKH watches | yyforyongyu | 2026-12-01 |
 | [#1548](https://github.com/btcsuite/btcwallet/pull/1548) | wallet: verify parent hash on live next blocks | yyforyongyu | 2026-12-01 |
+| [#1555](https://github.com/btcsuite/btcwallet/pull/1555) | wallet: defer block tx notifications until synced | yyforyongyu | 2026-12-01 |
 | [#1559](https://github.com/btcsuite/btcwallet/pull/1559) | chain: pin start block in Neutrino NotifyReceived | yyforyongyu | 2026-12-01 |
 
 [t329]: tasks/329-atomic-wallet-account-creation.md
