@@ -1,8 +1,8 @@
 # Task delivery phases
 
-The numbered roadmap contains **165 tasks**: **29 open**, **110 done**,
+The numbered roadmap contains **165 tasks**: **28 open**, **111 done**,
 **24 superseded**, and **2 deferred**. With **169 ad hoc tasks**, that is
-**334 tracked tasks** and **279 completed** overall.
+**334 tracked tasks** and **280 completed** overall.
 
 Task files own scope and dependencies; [ACTIVE.md](ACTIVE.md) owns claims and
 PRs. Tables show open dependencies only. See [AGENTS.md](AGENTS.md) for task
@@ -129,7 +129,6 @@ optional duplicate-Manager and rare derivation-edge protection.
 
 | Task | Status | Component | Type | Outcome | Open dependencies |
 | --- | --- | --- | --- | --- | --- |
-| [Task 382][t382] | open | AccountManager and account-derivation Vault operation | Refactor | Move account derivation into the Vault | — |
 | [Task 457][t457] | open | Manager Start and process-local database ownership | Feature | Enforce one process-local Manager per database | — |
 | [Task 460][t460] | open | AccountManager sequential creation and SQL AccountStore cursor | Bug fix | Make sequential account allocation invalid-child safe | — |
 
@@ -189,9 +188,9 @@ delivery grouping. These tasks have no current delivery phase.
 | [Task 338][t338] | 2A | Controller | Bug fix | Latch accepted passphrase results | Accepted caller-cancelable observation replaces unconditional waiting; [Task 488][t488] owns input buffers and [Task 489][t489] owns shutdown context; [PR #1421][pr1421] closed unmerged |
 | [Task 424][t424] | 2A | ADR 0006 transaction and UTXO integrity contract | Design | Define transaction and UTXO integrity ownership | Accepted decision eliminates the standalone ADR; ordering evidence and correction stay in [Task 410][t410], with isolation policy in [Task 454][t454]; PR #1343 closed unmerged |
 
-## Done · 110
+## Done · 111
 
-**279 completed: 110 numbered tasks and 169 ad hoc PRs.** Each closing PR counts
+**280 completed: 111 numbered tasks and 169 ad hoc PRs.** Each closing PR counts
 once. Ad hoc entries have no task file or retrospective phase; they record
 additional delivered work, not progress against a numbered phase gate.
 
@@ -234,6 +233,7 @@ passing compile checks and remaining runtime/merge limitations.
 | [Task 378][t378] | 1 | AccountManager public error boundary | Bug fix | Translate AccountManager backend errors | [#1358][pr1358] |
 | [Task 379][t379] | 1 | Manager Load public error boundary | Bug fix | Translate Manager load not-found errors | [#1331][pr1331] |
 | [Task 380][t380] | 1 | AddressManager GetAddressInfo error boundary | Bug fix | Translate address lookup errors | [#1332][pr1332] |
+| [Task 382][t382] | Hardening | AccountManager and account-derivation Vault operation | Refactor | Move account derivation into the Vault | [#1560][pr1560] |
 | [Task 383][t383] | Hardening | AddressManager ScriptForOutput and script Vault operation | Refactor | Resolve output scripts through the Vault | [#1488][pr1488] |
 | [Task 384][t384] | Hardening | Signer and primitive key-use Vault operations | Refactor | Route safe signing through the Vault | [#1508][pr1508], [#1509][pr1509], [#1510][pr1510], [#1522][pr1522], [#1538][pr1538] |
 | [Task 385][t385] | Hardening | UnsafeSigner raw private-key boundary | Refactor | Isolate UnsafeSigner key extraction | [#1558][pr1558] |

@@ -58,7 +58,6 @@ that structural exclusion explicitly.
 
 ## Secrets and credentials
 
-- [Task 382](382-vault-account-derivation.md): move account derivation into the
   Vault.
   extraction.
 
