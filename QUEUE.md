@@ -1,8 +1,8 @@
 # Task delivery phases
 
 The numbered roadmap contains **165 tasks**: **30 open**, **109 done**,
-**24 superseded**, and **2 deferred**. With **164 ad hoc tasks**, that is
-**329 tracked tasks** and **273 completed** overall.
+**24 superseded**, and **2 deferred**. With **167 ad hoc tasks**, that is
+**332 tracked tasks** and **276 completed** overall.
 
 Task files own scope and dependencies; [ACTIVE.md](ACTIVE.md) owns claims and
 PRs. Tables show open dependencies only. See [AGENTS.md](AGENTS.md) for task
@@ -191,7 +191,7 @@ delivery grouping. These tasks have no current delivery phase.
 
 ## Done · 109
 
-**273 completed: 109 numbered tasks and 164 ad hoc PRs.** Each closing PR counts
+**276 completed: 109 numbered tasks and 167 ad hoc PRs.** Each closing PR counts
 once. Ad hoc entries have no task file or retrospective phase; they record
 additional delivered work, not progress against a numbered phase gate.
 
@@ -489,6 +489,9 @@ numbered roadmap; old archived task references add no separate completion.
 | [#1536](https://github.com/btcsuite/btcwallet/pull/1536) | chain: scope transaction watches to a subscription | yyforyongyu | 2026-11-26 |
 | [#1541](https://github.com/btcsuite/btcwallet/pull/1541) | chain: prepare scoped-only event clients | yyforyongyu | 2026-11-30 |
 | [#1542](https://github.com/btcsuite/btcwallet/pull/1542) | multi: fix Go 1.27.3 golangci-lint failures on sql-wallet | yyforyongyu | 2026-11-27 |
+| [#1543](https://github.com/btcsuite/btcwallet/pull/1543) | wallet: switch Wallets to per-Wallet SubscribeChainEvents | yyforyongyu | 2026-11-30 |
+| [#1548](https://github.com/btcsuite/btcwallet/pull/1548) | wallet: verify parent hash on live next blocks | yyforyongyu | 2026-12-01 |
+| [#1559](https://github.com/btcsuite/btcwallet/pull/1559) | chain: pin start block in Neutrino NotifyReceived | yyforyongyu | 2026-12-01 |
 
 [t329]: tasks/329-atomic-wallet-account-creation.md
 [t330]: archive/tasks/330-duplicate-wallet-create.md
