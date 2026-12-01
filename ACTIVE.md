@@ -10,7 +10,7 @@ including stacked work with open dependencies.
 
 | Task | Description | Type | Phase / track | Claimant | PR |
 | --- | --- | --- | --- | --- | --- |
-| [Task 470][t470] | Complete lnd Wallet runtime parity | Gap fix | 2A | YY | Preparation [lnd #11652][lnd11652], [#11653][lnd11653], [#11654][lnd11654], [#11657][lnd11657], [#11658][lnd11658] → runtime parity [yyforyongyu/lnd #82][lnd82] |
+| [Task 470][t470] | Complete lnd Wallet runtime parity | Gap fix | 2A | YY | Preparation [lnd #11652][lnd11652], [#11653][lnd11653], [#11654][lnd11654], [#11657][lnd11657], [#11658][lnd11658], [#11666][lnd11666], [#11667][lnd11667] → runtime parity [yyforyongyu/lnd #82][lnd82] |
 | [Task 417][t417] | Benchmark startup synchronization | Benchmark | 2B | YY | [#1455][pr1455] |
 | [Task 419][t419] | Benchmark address reads | Benchmark | 2B | YY | [#1433][pr1433] |
 | [Task 420][t420] | Benchmark transaction reads | Benchmark | 2B | YY | [#1433][pr1433] |
@@ -85,6 +85,8 @@ All open Phase 3 tasks appear here, including parked claims.
 [lnd11654]: https://github.com/lightningnetwork/lnd/pull/11654
 [lnd11657]: https://github.com/lightningnetwork/lnd/pull/11657
 [lnd11658]: https://github.com/lightningnetwork/lnd/pull/11658
+[lnd11666]: https://github.com/lightningnetwork/lnd/pull/11666
+[lnd11667]: https://github.com/lightningnetwork/lnd/pull/11667
 
 [pr1433]: https://github.com/btcsuite/btcwallet/pull/1433
 [pr1448]: https://github.com/btcsuite/btcwallet/pull/1448

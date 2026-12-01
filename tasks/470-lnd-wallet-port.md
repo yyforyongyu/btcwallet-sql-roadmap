@@ -30,8 +30,10 @@ does not prove those existing lnd behaviors.
   `kvdb` missed-seek cursor position), [lnd #11653][lnd11653] (read-only
   SQLite/PostgreSQL root-bucket probe), [lnd #11654][lnd11654]
   (`grpc-gateway/v2` v2.29.0), [lnd #11657][lnd11657] (drain test sync and
-  extract startup sync), and [lnd #11658][lnd11658] (signet challenge
-  digest), all in lnd milestone v0.22.0, plus [yyforyongyu/lnd #82][lnd82]
+  extract startup sync), [lnd #11658][lnd11658] (signet challenge digest),
+  [lnd #11666][lnd11666] (remove replaced RBF sweeps from the wallet), and
+  [lnd #11667][lnd11667] (hybrid BIP49 imports and compact signing), all in
+  lnd milestone v0.22.0, plus [yyforyongyu/lnd #82][lnd82]
   targeting `master` (superseding the earlier `#78`–`#77` stack). Keep the
   live stack in [ACTIVE](../ACTIVE.md).
 - Recheck the [lnd gap report][issue64] on the maintained `sql-wallet` pin
@@ -169,3 +171,5 @@ task. No ADR is required.
 [lnd11654]: https://github.com/lightningnetwork/lnd/pull/11654
 [lnd11657]: https://github.com/lightningnetwork/lnd/pull/11657
 [lnd11658]: https://github.com/lightningnetwork/lnd/pull/11658
+[lnd11666]: https://github.com/lightningnetwork/lnd/pull/11666
+[lnd11667]: https://github.com/lightningnetwork/lnd/pull/11667
