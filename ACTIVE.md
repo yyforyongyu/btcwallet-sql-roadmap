@@ -26,7 +26,6 @@ including stacked work with open dependencies.
 | [Task 426][t426] | Validate persisted transaction output aggregates | Bug fix | 4 | — | — |
 | [Task 493][t493] | Distinguish unknown transaction fees from known zero fees | Feature | 4 | — | — |
 | [Task 382][t382] | Move account derivation into the Vault | Refactor | Hardening | Gustavo | [#1560][pr1560] |
-| [Task 385][t385] | Isolate UnsafeSigner key extraction | Refactor | Hardening | Gustavo | [#1558][pr1558] |
 | [Task 457][t457] | Fence process-local Managers | Feature | Hardening | YY | — |
 | [Task 460][t460] | Make sequential account allocation invalid-child safe | Bug fix | Hardening | — | — |
 
@@ -56,7 +55,6 @@ All open Phase 3 tasks appear here, including parked claims.
 [t375]: tasks/375-import-legacy-snapshot-sqlite.md
 [t376]: tasks/376-orchestrate-legacy-conversion.md
 [t382]: tasks/382-vault-account-derivation.md
-[t385]: tasks/385-unsafe-signer-key-extraction.md
 [t397]: tasks/397-semantic-recovery-targets-adr.md
 [t398]: tasks/398-semantic-account-recovery-targets.md
 [t411]: tasks/411-terminal-parent-rejection.md
@@ -92,5 +90,4 @@ All open Phase 3 tasks appear here, including parked claims.
 [pr1448]: https://github.com/btcsuite/btcwallet/pull/1448
 [pr1455]: https://github.com/btcsuite/btcwallet/pull/1455
 [pr1552]: https://github.com/btcsuite/btcwallet/pull/1552
-[pr1558]: https://github.com/btcsuite/btcwallet/pull/1558
 [pr1560]: https://github.com/btcsuite/btcwallet/pull/1560
