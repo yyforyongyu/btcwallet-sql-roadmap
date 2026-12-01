@@ -121,7 +121,7 @@ Task types, scopes, and evidence requirements are unchanged.
 | [Task 426][t426] | open | Manager Wallet publication and SQL TxStore amount validation | Bug fix | Validate persisted transaction output aggregates | — |
 | [Task 493][t493] | open | TxReader public fee contract | Feature | Distinguish unknown transaction fees from known zero fees | — |
 
-## Hardening — Signer, Vault, and defensive edges · 4 open
+## Hardening — Signer, Vault, and defensive edges · 2 open
 
 Start only after both 2A and 2B are complete. Existing signing bugs remain in
 the core backlog. This category holds later Signer/Vault restructuring and
