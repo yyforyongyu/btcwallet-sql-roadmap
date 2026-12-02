@@ -14,7 +14,6 @@ including stacked work with open dependencies.
 | [Task 417][t417] | Benchmark startup synchronization | Benchmark | 2B | YY | [#1455][pr1455] |
 | [Task 419][t419] | Benchmark address reads | Benchmark | 2B | YY | [#1433][pr1433] |
 | [Task 420][t420] | Benchmark transaction reads | Benchmark | 2B | YY | [#1433][pr1433] |
-| [Task 449][t449] | Test multi-wallet SQL isolation | Test | 2B | YY | — |
 | [Task 471][t471] | Benchmark ListUnspent across backends | Benchmark | 2B | YY | [#1448][pr1448] (merged setup), [#1433][pr1433] (open ListUnspent measurement) |
 | [Task 472][t472] | Test isolated wallet rescans | Test | 2B | YY | — (related production draft: [#1552][pr1552]) |
 | [Task 490][t490] | Benchmark GetUtxo | Benchmark | 2B | YY | [#1433][pr1433] |
@@ -60,7 +59,6 @@ All open Phase 3 tasks appear here, including parked claims.
 [t419]: tasks/419-address-read-benchmark.md
 [t420]: tasks/420-transaction-read-benchmark.md
 [t426]: tasks/426-sql-transaction-output-aggregates.md
-[t449]: tasks/449-multi-wallet-sql-isolation-scenario.md
 [t457]: tasks/457-process-local-manager-lease.md
 [t460]: tasks/460-sequential-account-invalid-children.md
 [t470]: tasks/470-lnd-wallet-port.md

@@ -1,8 +1,8 @@
 # Task delivery phases
 
-The numbered roadmap contains **165 tasks**: **28 open**, **111 done**,
-**24 superseded**, and **2 deferred**. With **176 ad hoc tasks**, that is
-**341 tracked tasks** and **287 completed** overall.
+The numbered roadmap contains **165 tasks**: **27 open**, **112 done**,
+**24 superseded**, and **2 deferred**. With **178 ad hoc tasks**, that is
+**343 tracked tasks** and **290 completed** overall.
 
 Task files own scope and dependencies; [ACTIVE.md](ACTIVE.md) owns claims and
 PRs. Tables show open dependencies only. See [AGENTS.md](AGENTS.md) for task
@@ -64,7 +64,7 @@ Task 454's isolation policy; a separate integrity ADR is not a gate.
 | --- | --- | --- | --- | --- | --- |
 | [Task 470][t470] | open | lnd Wallet integration | Gap fix | Complete lnd Wallet runtime parity | — |
 
-## Phase 2B — verification · 9 open
+## Phase 2B — verification · 8 open
 
 Integration tests, scenarios, compatibility, and benchmarks run alongside 2A.
 Reuse existing component proofs; scenarios own distinct public handoffs.
@@ -80,7 +80,6 @@ concise records with profiles in btcwallet's `docs/developer/benchmark/`.
 | [Task 417][t417] | open | Manager lifecycle and Syncer benchmarks | Benchmark | Measure start-to-synced performance | — |
 | [Task 419][t419] | open | wallet AddressManager benchmarks | Benchmark | Measure address-read performance | — |
 | [Task 420][t420] | open | wallet TxReader benchmarks | Benchmark | Measure transaction-read performance | — |
-| [Task 449][t449] | open | multi-Wallet SQL integration scenario | Test | Cover multi-Wallet SQL isolation | — |
 | [Task 471][t471] | open | wallet UtxoManager benchmarks | Benchmark | Measure SQL ListUnspent with kvdb baselines | — |
 | [Task 472][t472] | open | multi-Wallet SQL rescan integration scenario | Test | Isolate historical rescans from live Wallets | — |
 | [Task 490][t490] | open | wallet UtxoManager benchmarks | Benchmark | Measure GetUtxo performance | — |
@@ -188,9 +187,9 @@ delivery grouping. These tasks have no current delivery phase.
 | [Task 338][t338] | 2A | Controller | Bug fix | Latch accepted passphrase results | Accepted caller-cancelable observation replaces unconditional waiting; [Task 488][t488] owns input buffers and [Task 489][t489] owns shutdown context; [PR #1421][pr1421] closed unmerged |
 | [Task 424][t424] | 2A | ADR 0006 transaction and UTXO integrity contract | Design | Define transaction and UTXO integrity ownership | Accepted decision eliminates the standalone ADR; ordering evidence and correction stay in [Task 410][t410], with isolation policy in [Task 454][t454]; PR #1343 closed unmerged |
 
-## Done · 111
+## Done · 112
 
-**287 completed: 111 numbered tasks and 176 ad hoc PRs.** Each closing PR counts
+**290 completed: 112 numbered tasks and 178 ad hoc PRs.** Each closing PR counts
 once. Ad hoc entries have no task file or retrospective phase; they record
 additional delivered work, not progress against a numbered phase gate.
 
@@ -283,6 +282,7 @@ passing compile checks and remaining runtime/merge limitations.
 | [Task 446][t446] | 2B | public transaction spend scenario | Test | Cover authored-spend publication and reload | [#1444][pr1444] |
 | [Task 447][t447] | 2B | public PSBT workflow scenario | Test | Cover the complete PSBT workflow | [#1524][pr1524] |
 | [Task 448][t448] | 2B | public Wallet reorganization scenario | Test | Cover synchronization and rollback | [#1458][pr1458] |
+| [Task 449][t449] | 2B | multi-Wallet SQL integration scenario | Test | Cover multi-Wallet SQL isolation | [#1564][pr1564] |
 | [Task 450][t450] | 2B | bitcoind compatibility integration scenario | Test | Compare public wallet state with bitcoind | [#1470][pr1470] |
 | [Task 451][t451] | 2B | integration-test CI matrix and chain daemon provisioning | Test | Run itests across supported chain releases | [#1500][pr1500] |
 | [Task 452][t452] | 1 | Syncer positive-lookahead account admission and enumeration | Gap fix | Exclude NoChainSync accounts from recovery | [#1368][pr1368] |
@@ -495,6 +495,7 @@ numbered roadmap; old archived task references add no separate completion.
 | [#1547](https://github.com/btcsuite/btcwallet/pull/1547) | chain: match P2PK and multisig outputs to P2PKH watches | yyforyongyu | 2026-12-01 |
 | [#1548](https://github.com/btcsuite/btcwallet/pull/1548) | wallet: verify parent hash on live next blocks | yyforyongyu | 2026-12-01 |
 | [#1551](https://github.com/btcsuite/btcwallet/pull/1551) | wallet: cover watches during catch-up | yyforyongyu | 2026-12-02 |
+| [#1554](https://github.com/btcsuite/btcwallet/pull/1554) | wallet: remove pendingDisconnect from syncer | yyforyongyu | 2026-12-02 |
 | [#1555](https://github.com/btcsuite/btcwallet/pull/1555) | wallet: defer block tx notifications until synced | yyforyongyu | 2026-12-01 |
 | [#1556](https://github.com/btcsuite/btcwallet/pull/1556) | wallet: detect invalid async account rescan tails | yyforyongyu | 2026-12-02 |
 | [#1557](https://github.com/btcsuite/btcwallet/pull/1557) | wallet: reconcile account rescan tail reorgs | yyforyongyu | 2026-12-02 |
@@ -502,6 +503,7 @@ numbered roadmap; old archived task references add no separate completion.
 | [#1561](https://github.com/btcsuite/btcwallet/pull/1561) | chain: isolate concurrent batch RPCs in btcd and bitcoind | yyforyongyu | 2026-12-01 |
 | [#1562](https://github.com/btcsuite/btcwallet/pull/1562) | wallet: keep syncer in persistent live mode | yyforyongyu | 2026-12-02 |
 | [#1563](https://github.com/btcsuite/btcwallet/pull/1563) | sql: bound pg spent-lease cleanup to spender | yyforyongyu | 2026-12-02 |
+| [#1565](https://github.com/btcsuite/btcwallet/pull/1565) | wallet: drop redundant account rescan completion check | yyforyongyu | 2026-12-02 |
 
 [t329]: tasks/329-atomic-wallet-account-creation.md
 [t330]: archive/tasks/330-duplicate-wallet-create.md
