@@ -1,8 +1,8 @@
 # Task delivery phases
 
 The numbered roadmap contains **165 tasks**: **28 open**, **111 done**,
-**24 superseded**, and **2 deferred**. With **174 ad hoc tasks**, that is
-**339 tracked tasks** and **285 completed** overall.
+**24 superseded**, and **2 deferred**. With **175 ad hoc tasks**, that is
+**340 tracked tasks** and **286 completed** overall.
 
 Task files own scope and dependencies; [ACTIVE.md](ACTIVE.md) owns claims and
 PRs. Tables show open dependencies only. See [AGENTS.md](AGENTS.md) for task
@@ -190,7 +190,7 @@ delivery grouping. These tasks have no current delivery phase.
 
 ## Done · 111
 
-**285 completed: 111 numbered tasks and 174 ad hoc PRs.** Each closing PR counts
+**286 completed: 111 numbered tasks and 175 ad hoc PRs.** Each closing PR counts
 once. Ad hoc entries have no task file or retrospective phase; they record
 additional delivered work, not progress against a numbered phase gate.
 
@@ -495,6 +495,7 @@ numbered roadmap; old archived task references add no separate completion.
 | [#1547](https://github.com/btcsuite/btcwallet/pull/1547) | chain: match P2PK and multisig outputs to P2PKH watches | yyforyongyu | 2026-12-01 |
 | [#1548](https://github.com/btcsuite/btcwallet/pull/1548) | wallet: verify parent hash on live next blocks | yyforyongyu | 2026-12-01 |
 | [#1555](https://github.com/btcsuite/btcwallet/pull/1555) | wallet: defer block tx notifications until synced | yyforyongyu | 2026-12-01 |
+| [#1556](https://github.com/btcsuite/btcwallet/pull/1556) | wallet: detect invalid async account rescan tails | yyforyongyu | 2026-12-02 |
 | [#1557](https://github.com/btcsuite/btcwallet/pull/1557) | wallet: reconcile account rescan tail reorgs | yyforyongyu | 2026-12-02 |
 | [#1559](https://github.com/btcsuite/btcwallet/pull/1559) | chain: pin start block in Neutrino NotifyReceived | yyforyongyu | 2026-12-01 |
 | [#1561](https://github.com/btcsuite/btcwallet/pull/1561) | chain: isolate concurrent batch RPCs in btcd and bitcoind | yyforyongyu | 2026-12-01 |
