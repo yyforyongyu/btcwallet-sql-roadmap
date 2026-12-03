@@ -76,5 +76,5 @@ existing workloads, with short records under `docs/developer/benchmark/`,
 CPU/memory profiles, preserved kvdb comparisons, and no production changes.
 
 [backend-rule]: ../AGENTS.md#scope-rules
-[t471]: 471-three-backend-list-unspent-benchmark.md
+[t471]: ../archive/tasks/471-three-backend-list-unspent-benchmark.md
 [pr1448]: https://github.com/btcsuite/btcwallet/pull/1448

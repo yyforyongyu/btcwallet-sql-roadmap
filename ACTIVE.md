@@ -12,13 +12,7 @@ including stacked work with open dependencies.
 | --- | --- | --- | --- | --- | --- |
 | [Task 470][t470] | Complete lnd Wallet runtime parity | Gap fix | 2A | YY | [#1568][pr1568] |
 | [Task 417][t417] | Benchmark startup synchronization | Benchmark | 2B | YY | [#1455][pr1455] |
-| [Task 419][t419] | Benchmark address reads | Benchmark | 2B | YY | [#1433][pr1433] |
-| [Task 420][t420] | Benchmark transaction reads | Benchmark | 2B | YY | [#1433][pr1433] |
-| [Task 471][t471] | Benchmark ListUnspent across backends | Benchmark | 2B | YY | [#1448][pr1448] (merged setup), [#1433][pr1433] (open ListUnspent measurement) |
 | [Task 472][t472] | Test isolated wallet rescans | Test | 2B | YY | — (related production draft: [#1552][pr1552]) |
-| [Task 490][t490] | Benchmark GetUtxo | Benchmark | 2B | YY | [#1433][pr1433] |
-| [Task 491][t491] | Benchmark GetAccount with balances | Benchmark | 2B | YY | [#1433][pr1433] |
-| [Task 492][t492] | Benchmark ListAccounts with balances | Benchmark | 2B | YY | [#1433][pr1433] |
 | [Task 397][t397] | Define semantic-account recovery targets | Design | 4 | YY | — |
 | [Task 398][t398] | Accept semantic account recovery targets | Gap fix | 4 | YY | — |
 | [Task 411][t411] | Refuse stored unconfirmed children of terminal parents at SQL activation | Bug fix | 4 | — | — |
@@ -56,21 +50,15 @@ All open Phase 3 tasks appear here, including parked claims.
 [t398]: tasks/398-semantic-account-recovery-targets.md
 [t411]: tasks/411-terminal-parent-rejection.md
 [t417]: tasks/417-start-to-synced-benchmark.md
-[t419]: tasks/419-address-read-benchmark.md
-[t420]: tasks/420-transaction-read-benchmark.md
 [t426]: tasks/426-sql-transaction-output-aggregates.md
 [t457]: tasks/457-process-local-manager-lease.md
 [t460]: tasks/460-sequential-account-invalid-children.md
 [t470]: tasks/470-lnd-wallet-port.md
-[t471]: tasks/471-three-backend-list-unspent-benchmark.md
 [t472]: tasks/472-multi-wallet-rescan-isolation-scenario.md
 [t473]: tasks/473-extract-legacy-address-script-state.md
 [t476]: tasks/476-read-legacy-sql-walletdb-source.md
 [t477]: tasks/477-import-legacy-snapshot-postgres.md
 [t485]: tasks/485-convert-legacy-sql-wallets-through-manager.md
-[t490]: tasks/490-get-utxo-benchmark.md
-[t491]: tasks/491-get-account-benchmark.md
-[t492]: tasks/492-list-accounts-benchmark.md
 [t493]: tasks/493-distinguish-unknown-transaction-fees.md
 
 [lnd82]: https://github.com/yyforyongyu/lnd/pull/82
@@ -82,8 +70,6 @@ All open Phase 3 tasks appear here, including parked claims.
 [lnd11666]: https://github.com/lightningnetwork/lnd/pull/11666
 [lnd11667]: https://github.com/lightningnetwork/lnd/pull/11667
 
-[pr1433]: https://github.com/btcsuite/btcwallet/pull/1433
-[pr1448]: https://github.com/btcsuite/btcwallet/pull/1448
 [pr1455]: https://github.com/btcsuite/btcwallet/pull/1455
 [pr1552]: https://github.com/btcsuite/btcwallet/pull/1552
 [pr1568]: https://github.com/btcsuite/btcwallet/pull/1568

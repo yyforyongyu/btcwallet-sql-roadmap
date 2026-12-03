@@ -19,6 +19,12 @@ specifications.
   decision. Reactivate Task 353 rather than allocating a replacement number.
 
 ## History
+- [Task 492](tasks/492-list-accounts-benchmark.md) completed on 2026-12-03.
+- [Task 491](tasks/491-get-account-benchmark.md) completed on 2026-12-03.
+- [Task 490](tasks/490-get-utxo-benchmark.md) completed on 2026-12-03.
+- [Task 471](tasks/471-three-backend-list-unspent-benchmark.md) completed on 2026-12-03.
+- [Task 420](tasks/420-transaction-read-benchmark.md) completed on 2026-12-03.
+- [Task 419](tasks/419-address-read-benchmark.md) completed on 2026-12-03.
 - [Task 449](tasks/449-multi-wallet-sql-isolation-scenario.md) completed on 2026-12-03.
 - [Task 382](tasks/382-vault-account-derivation.md) completed on 2026-12-02.
 - [Task 385](tasks/385-unsafe-signer-key-extraction.md) completed on 2026-12-02.

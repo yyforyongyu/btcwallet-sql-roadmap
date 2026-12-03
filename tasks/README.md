@@ -106,16 +106,10 @@ reporting or new reporting framework is required.
 
 - [Task 417](417-start-to-synced-benchmark.md): measure start-to-synced
   performance.
-- [Task 419](419-address-read-benchmark.md): measure address-read
   performance.
-- [Task 420](420-transaction-read-benchmark.md): measure transaction-read
   performance.
-- [Task 471](471-three-backend-list-unspent-benchmark.md): measure ListUnspent
   on SQL with existing kvdb baselines.
-- [Task 490](490-get-utxo-benchmark.md): measure GetUtxo performance.
-- [Task 491](491-get-account-benchmark.md): measure GetAccount performance,
   including balance retrieval.
-- [Task 492](492-list-accounts-benchmark.md): measure ListAccounts performance,
   including balances.
 
 [pr1448]: https://github.com/btcsuite/btcwallet/pull/1448

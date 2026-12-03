@@ -1,8 +1,8 @@
 # Task delivery phases
 
-The numbered roadmap contains **165 tasks**: **27 open**, **112 done**,
+The numbered roadmap contains **165 tasks**: **21 open**, **118 done**,
 **24 superseded**, and **2 deferred**. With **178 ad hoc tasks**, that is
-**343 tracked tasks** and **290 completed** overall.
+**343 tracked tasks** and **296 completed** overall.
 
 Task files own scope and dependencies; [ACTIVE.md](ACTIVE.md) owns claims and
 PRs. Tables show open dependencies only. See [AGENTS.md](AGENTS.md) for task
@@ -64,7 +64,7 @@ Task 454's isolation policy; a separate integrity ADR is not a gate.
 | --- | --- | --- | --- | --- | --- |
 | [Task 470][t470] | open | lnd Wallet integration | Gap fix | Complete lnd Wallet runtime parity | — |
 
-## Phase 2B — verification · 8 open
+## Phase 2B — verification · 2 open
 
 Integration tests, scenarios, compatibility, and benchmarks run alongside 2A.
 Reuse existing component proofs; scenarios own distinct public handoffs.
@@ -78,13 +78,7 @@ concise records with profiles in btcwallet's `docs/developer/benchmark/`.
 | Task | Status | Component | Type | Outcome | Open dependencies |
 | --- | --- | --- | --- | --- | --- |
 | [Task 417][t417] | open | Manager lifecycle and Syncer benchmarks | Benchmark | Measure start-to-synced performance | — |
-| [Task 419][t419] | open | wallet AddressManager benchmarks | Benchmark | Measure address-read performance | — |
-| [Task 420][t420] | open | wallet TxReader benchmarks | Benchmark | Measure transaction-read performance | — |
-| [Task 471][t471] | open | wallet UtxoManager benchmarks | Benchmark | Measure SQL ListUnspent with kvdb baselines | — |
 | [Task 472][t472] | open | multi-Wallet SQL rescan integration scenario | Test | Isolate historical rescans from live Wallets | — |
-| [Task 490][t490] | open | wallet UtxoManager benchmarks | Benchmark | Measure GetUtxo performance | — |
-| [Task 491][t491] | open | wallet AccountManager benchmarks | Benchmark | Measure GetAccount performance including balances | — |
-| [Task 492][t492] | open | wallet AccountManager benchmarks | Benchmark | Measure ListAccounts performance including balances | — |
 
 ## Phase 3 — legacy-to-native SQL migration · 11 open
 
@@ -187,9 +181,9 @@ delivery grouping. These tasks have no current delivery phase.
 | [Task 338][t338] | 2A | Controller | Bug fix | Latch accepted passphrase results | Accepted caller-cancelable observation replaces unconditional waiting; [Task 488][t488] owns input buffers and [Task 489][t489] owns shutdown context; [PR #1421][pr1421] closed unmerged |
 | [Task 424][t424] | 2A | ADR 0006 transaction and UTXO integrity contract | Design | Define transaction and UTXO integrity ownership | Accepted decision eliminates the standalone ADR; ordering evidence and correction stay in [Task 410][t410], with isolation policy in [Task 454][t454]; PR #1343 closed unmerged |
 
-## Done · 112
+## Done · 118
 
-**290 completed: 112 numbered tasks and 178 ad hoc PRs.** Each closing PR counts
+**296 completed: 118 numbered tasks and 178 ad hoc PRs.** Each closing PR counts
 once. Ad hoc entries have no task file or retrospective phase; they record
 additional delivered work, not progress against a numbered phase gate.
 
@@ -257,6 +251,8 @@ passing compile checks and remaining runtime/merge limitations.
 | [Task 410][t410] | 2A | Wallet-owned SQL transaction mutation ordering | Bug fix | Coordinate transaction graph mutations | [#1442][pr1442] |
 | [Task 412][t412] | 1 | TxWriter transaction invalidation | Gap fix | Expose transaction invalidation on TxWriter | [#1388][pr1388] |
 | [Task 415][t415] | 1 | UtxoManager integration tests | Test | Cover public UTXO contracts end to end | [#1307][pr1307] |
+| [Task 419][t419] | 2B | wallet AddressManager benchmarks | Benchmark | Measure address-read performance | [#1433][pr1433] |
+| [Task 420][t420] | 2B | wallet TxReader benchmarks | Benchmark | Measure transaction-read performance | [#1433][pr1433] |
 | [Task 421][t421] | 2 | WalletVault and SQL wallet-secret persistence | Bug fix | Reconcile SQL passphrase commits | [#1341][pr1341] |
 | [Task 423][t423] | 2A | SQL Manager chain source and dispatcher wiring | Refactor | Cut over Manager chain notification ownership | [#1520][pr1520], [#1526][pr1526] |
 | [Task 425][t425] | 2 | Wallet transaction-authoring wrapper boundary | Refactor | Isolate shared transaction authoring from wrapper watch and lease effects | [#1327][pr1327] |
@@ -301,6 +297,7 @@ passing compile checks and remaining runtime/merge limitations.
 | [Task 467][t467] | 1 | wallet public durable-mutation error identity | Gap fix | Define the indeterminate commit identity | [#1355][pr1355] |
 | [Task 468][t468] | 1 | AccountManager NoChainSync creation admission | Gap fix | Activate NoChainSync account creation | [#1369][pr1369] |
 | [Task 469][t469] | 2A | PsbtManager and Signer effective-key signing | Bug fix | Sign PSBT inputs with effective keys | [#1437][pr1437] |
+| [Task 471][t471] | 2B | wallet UtxoManager benchmarks | Benchmark | Measure SQL ListUnspent with kvdb baselines | [#1433][pr1433], [#1448][pr1448] |
 | [Task 475][t475] | 1 | Wallet transaction notifications | Gap fix | Deliver wallet transaction subscriptions | [#1426][pr1426] |
 | [Task 478][t478] | 1 | UtxoManager lease policy and stores | Gap fix | Retain spend-confirmation leases | [#1413][pr1413], [#1427][pr1427], [#1428][pr1428] |
 | [Task 479][t479] | 1 | AccountManager custody and Wallet results | Gap fix | Mix imported XPub and signing accounts | [#1411][pr1411] |
@@ -313,6 +310,9 @@ passing compile checks and remaining runtime/merge limitations.
 | [Task 487][t487] | 1 | lnd Wallet dependency and adapter build | Gap fix | Prove lnd compiles with the maintained Wallet APIs | Compile proof accepted 2026-11-02; [lnd #77][lnd77] remains open under Task 470 |
 | [Task 488][t488] | 2A | Controller.ChangePassphrase request ownership | Bug fix | Own passphrase request buffers through completion | [#1429][pr1429] |
 | [Task 489][t489] | 2A | Controller.ChangePassphrase accepted-operation context | Bug fix | Drain accepted passphrase rotation during shutdown | [#1430][pr1430] |
+| [Task 490][t490] | 2B | wallet UtxoManager benchmarks | Benchmark | Measure GetUtxo performance | [#1433][pr1433] |
+| [Task 491][t491] | 2B | wallet AccountManager benchmarks | Benchmark | Measure GetAccount performance including balances | [#1433][pr1433] |
+| [Task 492][t492] | 2B | wallet AccountManager benchmarks | Benchmark | Measure ListAccounts performance including balances | [#1433][pr1433] |
 
 ### Ad hoc PRs
 

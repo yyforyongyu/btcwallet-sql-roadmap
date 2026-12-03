@@ -200,5 +200,5 @@ framework.
 [t420]: 420-transaction-read-benchmark.md
 [t490]: 490-get-utxo-benchmark.md
 [t491]: 491-get-account-benchmark.md
-[t492]: 492-list-accounts-benchmark.md
+[t492]: ../archive/tasks/492-list-accounts-benchmark.md
 [pr1448]: https://github.com/btcsuite/btcwallet/pull/1448
