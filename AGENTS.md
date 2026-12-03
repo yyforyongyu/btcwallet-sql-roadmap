@@ -163,13 +163,15 @@ Check QUEUE and ACTIVE for an existing numbered-task PR mapping before adding
 an ad hoc entry. If it has one, complete that numbered task through the normal
 workflow instead. Otherwise record one ad hoc row, including for a separately
 merged follow-up to earlier work. A task or PR reference in historical notes
-is not an additional counted task. Never count one PR as multiple tasks or
-credit it in both the numbered and ad hoc lists.
+is not an additional counted task. Never count one PR as multiple ad hoc
+rows or credit it in both the numbered and ad hoc lists.
 
 A numbered task takes at most one PR. When several PRs delivered one task, the
 lowest-numbered PR merged into `sql-wallet` is its closing PR, and every other
 PR merged into `sql-wallet` for that task is an ad hoc row. A PR merged into a
 helper branch stays on the task's row as related context and is not counted.
+The reverse is allowed: one PR may close several numbered tasks, as #1433
+closed Tasks 419, 420, 471, 490, 491, and 492.
 
 Add eligible PRs directly to the ad hoc table under QUEUE's existing `Done`
 section, with the PR link, short outcome, author, and UTC merge date. The PR
