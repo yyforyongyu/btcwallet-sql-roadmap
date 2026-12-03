@@ -1,8 +1,8 @@
 # Task delivery phases
 
 The numbered roadmap contains **165 tasks**: **21 open**, **118 done**,
-**24 superseded**, and **2 deferred**. With **178 ad hoc tasks**, that is
-**343 tracked tasks** and **296 completed** overall.
+**24 superseded**, and **2 deferred**. With **182 ad hoc tasks**, that is
+**347 tracked tasks** and **300 completed** overall.
 
 Task files own scope and dependencies; [ACTIVE.md](ACTIVE.md) owns claims and
 PRs. Tables show open dependencies only. See [AGENTS.md](AGENTS.md) for task
@@ -183,7 +183,7 @@ delivery grouping. These tasks have no current delivery phase.
 
 ## Done · 118
 
-**296 completed: 118 numbered tasks and 178 ad hoc PRs.** Each closing PR counts
+**300 completed: 118 numbered tasks and 182 ad hoc PRs.** Each closing PR counts
 once. Ad hoc entries have no task file or retrospective phase; they record
 additional delivered work, not progress against a numbered phase gate.
 
@@ -495,6 +495,7 @@ numbered roadmap; old archived task references add no separate completion.
 | [#1547](https://github.com/btcsuite/btcwallet/pull/1547) | chain: match P2PK and multisig outputs to P2PKH watches | yyforyongyu | 2026-12-01 |
 | [#1548](https://github.com/btcsuite/btcwallet/pull/1548) | wallet: verify parent hash on live next blocks | yyforyongyu | 2026-12-01 |
 | [#1551](https://github.com/btcsuite/btcwallet/pull/1551) | wallet: cover watches during catch-up | yyforyongyu | 2026-12-02 |
+| [#1553](https://github.com/btcsuite/btcwallet/pull/1553) | wallet: stop individual Wallet via Manager on fatal subscription loss | yyforyongyu | 2026-12-03 |
 | [#1554](https://github.com/btcsuite/btcwallet/pull/1554) | wallet: remove pendingDisconnect from syncer | yyforyongyu | 2026-12-02 |
 | [#1555](https://github.com/btcsuite/btcwallet/pull/1555) | wallet: defer block tx notifications until synced | yyforyongyu | 2026-12-01 |
 | [#1556](https://github.com/btcsuite/btcwallet/pull/1556) | wallet: detect invalid async account rescan tails | yyforyongyu | 2026-12-02 |
@@ -504,6 +505,9 @@ numbered roadmap; old archived task references add no separate completion.
 | [#1562](https://github.com/btcsuite/btcwallet/pull/1562) | wallet: keep syncer in persistent live mode | yyforyongyu | 2026-12-02 |
 | [#1563](https://github.com/btcsuite/btcwallet/pull/1563) | sql: bound pg spent-lease cleanup to spender | yyforyongyu | 2026-12-02 |
 | [#1565](https://github.com/btcsuite/btcwallet/pull/1565) | wallet: drop redundant account rescan completion check | yyforyongyu | 2026-12-02 |
+| [#1570](https://github.com/btcsuite/btcwallet/pull/1570) | pg: disable JIT on wallet connections | GustavoStingelin | 2026-12-03 |
+| [#1571](https://github.com/btcsuite/btcwallet/pull/1571) | sqlite: prepare generated statements at startup | GustavoStingelin | 2026-12-03 |
+| [#1574](https://github.com/btcsuite/btcwallet/pull/1574) | db/kvdb: unify exact-script owner ranking and read-locked custody | yyforyongyu | 2026-12-03 |
 
 [t329]: tasks/329-atomic-wallet-account-creation.md
 [t330]: archive/tasks/330-duplicate-wallet-create.md
