@@ -11,7 +11,6 @@ including stacked work with open dependencies.
 | Task | Description | Type | Phase / track | Claimant | PR |
 | --- | --- | --- | --- | --- | --- |
 | [Task 417][t417] | Benchmark startup synchronization | Benchmark | 2B | YY | [#1455][pr1455] |
-| [Task 472][t472] | Test isolated wallet rescans | Test | 2B | YY | — (related production draft: [#1552][pr1552]) |
 | [Task 397][t397] | Define semantic-account recovery targets | Design | 4 | YY | — |
 | [Task 398][t398] | Accept semantic account recovery targets | Gap fix | 4 | YY | — |
 | [Task 411][t411] | Refuse stored unconfirmed children of terminal parents at SQL activation | Bug fix | 4 | — | — |
@@ -52,7 +51,6 @@ All open Phase 3 tasks appear here, including parked claims.
 [t426]: tasks/426-sql-transaction-output-aggregates.md
 [t457]: tasks/457-process-local-manager-lease.md
 [t460]: tasks/460-sequential-account-invalid-children.md
-[t472]: tasks/472-multi-wallet-rescan-isolation-scenario.md
 [t473]: tasks/473-extract-legacy-address-script-state.md
 [t476]: tasks/476-read-legacy-sql-walletdb-source.md
 [t477]: tasks/477-import-legacy-snapshot-postgres.md

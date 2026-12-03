@@ -51,7 +51,6 @@ that structural exclusion explicitly.
 ## Integration-test scenarios
 
   isolation.
-- [Task 472](472-multi-wallet-rescan-isolation-scenario.md): isolate historical
   rescans from live Wallets.
 
 ## Secrets and credentials
