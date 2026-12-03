@@ -10,7 +10,6 @@ including stacked work with open dependencies.
 
 | Task | Description | Type | Phase / track | Claimant | PR |
 | --- | --- | --- | --- | --- | --- |
-| [Task 470][t470] | Complete lnd Wallet runtime parity | Gap fix | 2A | YY | [#1568][pr1568] |
 | [Task 417][t417] | Benchmark startup synchronization | Benchmark | 2B | YY | [#1455][pr1455] |
 | [Task 472][t472] | Test isolated wallet rescans | Test | 2B | YY | — (related production draft: [#1552][pr1552]) |
 | [Task 397][t397] | Define semantic-account recovery targets | Design | 4 | YY | — |
@@ -53,7 +52,6 @@ All open Phase 3 tasks appear here, including parked claims.
 [t426]: tasks/426-sql-transaction-output-aggregates.md
 [t457]: tasks/457-process-local-manager-lease.md
 [t460]: tasks/460-sequential-account-invalid-children.md
-[t470]: tasks/470-lnd-wallet-port.md
 [t472]: tasks/472-multi-wallet-rescan-isolation-scenario.md
 [t473]: tasks/473-extract-legacy-address-script-state.md
 [t476]: tasks/476-read-legacy-sql-walletdb-source.md
@@ -72,4 +70,3 @@ All open Phase 3 tasks appear here, including parked claims.
 
 [pr1455]: https://github.com/btcsuite/btcwallet/pull/1455
 [pr1552]: https://github.com/btcsuite/btcwallet/pull/1552
-[pr1568]: https://github.com/btcsuite/btcwallet/pull/1568

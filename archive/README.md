@@ -19,6 +19,7 @@ specifications.
   decision. Reactivate Task 353 rather than allocating a replacement number.
 
 ## History
+- [Task 470](tasks/470-lnd-wallet-port.md) completed on 2026-12-04.
 - [Task 492](tasks/492-list-accounts-benchmark.md) completed on 2026-12-03.
 - [Task 491](tasks/491-get-account-benchmark.md) completed on 2026-12-03.
 - [Task 490](tasks/490-get-utxo-benchmark.md) completed on 2026-12-03.
