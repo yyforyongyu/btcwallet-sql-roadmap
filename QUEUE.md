@@ -1,8 +1,8 @@
 # Task delivery phases
 
 The numbered roadmap contains **165 tasks**: **19 open**, **120 done**,
-**24 superseded**, and **2 deferred**. With **183 ad hoc tasks**, that is
-**348 tracked tasks** and **303 completed** overall.
+**24 superseded**, and **2 deferred**. With **193 ad hoc tasks**, that is
+**358 tracked tasks** and **313 completed** overall.
 
 Task files own scope and dependencies; [ACTIVE.md](ACTIVE.md) owns claims and
 PRs. Tables show open dependencies only. See [AGENTS.md](AGENTS.md) for task
@@ -181,7 +181,7 @@ delivery grouping. These tasks have no current delivery phase.
 
 ## Done · 120
 
-**303 completed: 120 numbered tasks and 183 ad hoc PRs.** Each closing PR counts
+**313 completed: 120 numbered tasks and 193 ad hoc PRs.** Each closing PR counts
 once. Ad hoc entries have no task file or retrospective phase; they record
 additional delivered work, not progress against a numbered phase gate.
 
@@ -226,7 +226,7 @@ passing compile checks and remaining runtime/merge limitations.
 | [Task 380][t380] | 1 | AddressManager GetAddressInfo error boundary | Bug fix | Translate address lookup errors | [#1332][pr1332] |
 | [Task 382][t382] | Hardening | AccountManager and account-derivation Vault operation | Refactor | Move account derivation into the Vault | [#1560][pr1560] |
 | [Task 383][t383] | Hardening | AddressManager ScriptForOutput and script Vault operation | Refactor | Resolve output scripts through the Vault | [#1488][pr1488] |
-| [Task 384][t384] | Hardening | Signer and primitive key-use Vault operations | Refactor | Route safe signing through the Vault | [#1508][pr1508], [#1509][pr1509], [#1510][pr1510], [#1522][pr1522], [#1538][pr1538] |
+| [Task 384][t384] | Hardening | Signer and primitive key-use Vault operations | Refactor | Route safe signing through the Vault | [#1509][pr1509] (related [#1508][pr1508]) |
 | [Task 385][t385] | Hardening | UnsafeSigner raw private-key boundary | Refactor | Isolate UnsafeSigner key extraction | [#1558][pr1558] |
 | [Task 387][t387] | 1 | ADR 0012 and ADR 0013 account-creation contract | Design | Define account identity and chain-sync policy | [#1342][pr1342] |
 | [Task 388][t388] | 1 | AccountStore account-creation admission | Bug fix | Reject colliding runtime account XPub identities | [#1394][pr1394] |
@@ -243,7 +243,7 @@ passing compile checks and remaining runtime/merge limitations.
 | [Task 402][t402] | 1 | Wallet synchronization and live-watch readiness | Gap fix | Establish live watches from persisted Wallet data | [#1380][pr1380] |
 | [Task 403][t403] | 1 | AddressManager SQL raw-import mutation | Bug fix | Register raw imports before public success | [#1410][pr1410] |
 | [Task 404][t404] | 2 | TxCreator and PsbtManager input-source adapters | Bug fix | Validate Wallet transaction input amounts | [#1357][pr1357] |
-| [Task 405][t405] | 2A | PsbtManager and UTXO Store funding admission | Gap fix | Reserve PSBT funding inputs atomically | [#1431][pr1431], [#1438][pr1438] |
+| [Task 405][t405] | 2A | PsbtManager and UTXO Store funding admission | Gap fix | Reserve PSBT funding inputs atomically | [#1431][pr1431] |
 | [Task 406][t406] | 2A | PsbtManager private failure cleanup and UTXO Store | Gap fix | Clean up failed PSBT funding leases | [#1462][pr1462] |
 | [Task 407][t407] | 2A | PsbtManager FinalizePsbt | Bug fix | Authorize PSBT auto-finalization | [#1513][pr1513] |
 | [Task 410][t410] | 2A | Wallet-owned SQL transaction mutation ordering | Bug fix | Coordinate transaction graph mutations | [#1442][pr1442] |
@@ -252,7 +252,7 @@ passing compile checks and remaining runtime/merge limitations.
 | [Task 419][t419] | 2B | wallet AddressManager benchmarks | Benchmark | Measure address-read performance | [#1433][pr1433] |
 | [Task 420][t420] | 2B | wallet TxReader benchmarks | Benchmark | Measure transaction-read performance | [#1433][pr1433] |
 | [Task 421][t421] | 2 | WalletVault and SQL wallet-secret persistence | Bug fix | Reconcile SQL passphrase commits | [#1341][pr1341] |
-| [Task 423][t423] | 2A | SQL Manager chain source and dispatcher wiring | Refactor | Cut over Manager chain notification ownership | [#1520][pr1520], [#1526][pr1526] |
+| [Task 423][t423] | 2A | SQL Manager chain source and dispatcher wiring | Refactor | Cut over Manager chain notification ownership | [#1520][pr1520] |
 | [Task 425][t425] | 2 | Wallet transaction-authoring wrapper boundary | Refactor | Isolate shared transaction authoring from wrapper watch and lease effects | [#1327][pr1327] |
 | [Task 427][t427] | 1 | Controller credential integration tests | Test | Cover remaining Controller credential contracts | [#1349][pr1349] |
 | [Task 428][t428] | 2B | Controller Resync and Rescan integration tests | Test | Cover Controller resync and rescan contracts | [#1463][pr1463] |
@@ -267,7 +267,7 @@ passing compile checks and remaining runtime/merge limitations.
 | [Task 437][t437] | 1 | TxWriter integration tests | Test | Cover transaction label contracts | [#1347][pr1347] |
 | [Task 438][t438] | 2B | PsbtManager packet integration tests | Test | Cover PSBT decoration and combination contracts | [#1480][pr1480] |
 | [Task 439][t439] | 2B | PsbtManager funding integration tests | Test | Cover PSBT funding contracts | [#1472][pr1472] |
-| [Task 440][t440] | 2B | PsbtManager signing integration tests | Test | Cover PSBT signing and finalization contracts | [#1481][pr1481], [#1525][pr1525] |
+| [Task 440][t440] | 2B | PsbtManager signing integration tests | Test | Cover PSBT signing and finalization contracts | [#1481][pr1481] |
 | [Task 441][t441] | 1 | Signer derivation integration tests | Test | Cover public derivation and ECDH contracts | [#1374][pr1374] |
 | [Task 442][t442] | 1 | Signer signature integration tests | Test | Cover public signing contracts | [#1384][pr1384] |
 | [Task 443][t443] | 1 | UnsafeSigner integration tests | Test | Cover UnsafeSigner extraction contracts | [#1383][pr1383] |
@@ -296,10 +296,10 @@ passing compile checks and remaining runtime/merge limitations.
 | [Task 468][t468] | 1 | AccountManager NoChainSync creation admission | Gap fix | Activate NoChainSync account creation | [#1369][pr1369] |
 | [Task 469][t469] | 2A | PsbtManager and Signer effective-key signing | Bug fix | Sign PSBT inputs with effective keys | [#1437][pr1437] |
 | [Task 470][t470] | 2A | lnd Wallet integration | Gap fix | Complete lnd Wallet runtime parity | [#1568][pr1568] |
-| [Task 471][t471] | 2B | wallet UtxoManager benchmarks | Benchmark | Measure SQL ListUnspent with kvdb baselines | [#1433][pr1433], [#1448][pr1448] |
+| [Task 471][t471] | 2B | wallet UtxoManager benchmarks | Benchmark | Measure SQL ListUnspent with kvdb baselines | [#1433][pr1433] |
 | [Task 472][t472] | 2B | multi-Wallet SQL rescan integration scenario | Test | Isolate historical rescans from live Wallets | [#1566][pr1566] |
 | [Task 475][t475] | 1 | Wallet transaction notifications | Gap fix | Deliver wallet transaction subscriptions | [#1426][pr1426] |
-| [Task 478][t478] | 1 | UtxoManager lease policy and stores | Gap fix | Retain spend-confirmation leases | [#1413][pr1413], [#1427][pr1427], [#1428][pr1428] |
+| [Task 478][t478] | 1 | UtxoManager lease policy and stores | Gap fix | Retain spend-confirmation leases | [#1413][pr1413] |
 | [Task 479][t479] | 1 | AccountManager custody and Wallet results | Gap fix | Mix imported XPub and signing accounts | [#1411][pr1411] |
 | [Task 480][t480] | 1 | AddressManager raw imports and SQL address ownership | Gap fix | Own raw imports in one signing wallet | [#1412][pr1412] |
 | [Task 481][t481] | 1 | AccountManager and SQL account address schema | Bug fix | Preserve imported account address schema | [#1409][pr1409] |
@@ -449,7 +449,11 @@ numbered roadmap; old archived task references add no separate completion.
 | [#1420](https://github.com/btcsuite/btcwallet/pull/1420) | ci: speed up the lint job | GustavoStingelin | 2026-10-18 |
 | [#1424](https://github.com/btcsuite/btcwallet/pull/1424) | multi: fix reorg ancestry and miner isolation | yyforyongyu | 2026-10-20 |
 | [#1425](https://github.com/btcsuite/btcwallet/pull/1425) | wallet: make authored change flow explicit | GustavoStingelin | 2026-10-21 |
+| [#1427](https://github.com/btcsuite/btcwallet/pull/1427) | wtxmgr: restore confirmation-controlled output leases | Abdulkbk | 2026-10-21 |
+| [#1428](https://github.com/btcsuite/btcwallet/pull/1428) | db: support SQL output leases without expiry | Abdulkbk | 2026-10-26 |
 | [#1436](https://github.com/btcsuite/btcwallet/pull/1436) | wallet: recover KVDB history ahead of sync tip | yyforyongyu | 2026-11-05 |
+| [#1438](https://github.com/btcsuite/btcwallet/pull/1438) | db: lease a complete UTXO set atomically | GustavoStingelin | 2026-10-22 |
+| [#1448](https://github.com/btcsuite/btcwallet/pull/1448) | bench: add shared wallet benchmark framework | yyforyongyu | 2026-11-03 |
 | [#1451](https://github.com/btcsuite/btcwallet/pull/1451) | wallet: retain txs after failed rebroadcast | yyforyongyu | 2026-11-05 |
 | [#1454](https://github.com/btcsuite/btcwallet/pull/1454) | kvdb: support exact root-derived accounts | yyforyongyu | 2026-11-05 |
 | [#1456](https://github.com/btcsuite/btcwallet/pull/1456) | multi: fix short kvdb leases and report invalid lease parameters | Abdulkbk | 2026-11-26 |
@@ -477,17 +481,22 @@ numbered roadmap; old archived task references add no separate completion.
 | [#1505](https://github.com/btcsuite/btcwallet/pull/1505) | bwtest: clarify Manager cleanup ownership | yyforyongyu | 2026-11-13 |
 | [#1506](https://github.com/btcsuite/btcwallet/pull/1506) | wallet: isolate Wallet creation preparation | yyforyongyu | 2026-11-13 |
 | [#1507](https://github.com/btcsuite/btcwallet/pull/1507) | db: index transaction input history | yyforyongyu | 2026-11-18 |
+| [#1510](https://github.com/btcsuite/btcwallet/pull/1510) | wallet: sign PSBT inputs in the key vault | GustavoStingelin | 2026-11-29 |
 | [#1512](https://github.com/btcsuite/btcwallet/pull/1512) | db: validate and reconcile transaction inputs | yyforyongyu | 2026-11-19 |
 | [#1514](https://github.com/btcsuite/btcwallet/pull/1514) | kvdb: derive conflict metadata and safe sums | yyforyongyu | 2026-11-23 |
 | [#1516](https://github.com/btcsuite/btcwallet/pull/1516) | wallet+db: cut over retained input spending | yyforyongyu | 2026-11-23 |
 | [#1517](https://github.com/btcsuite/btcwallet/pull/1517) | chain: preserve Neutrino scan birthday | yyforyongyu | 2026-11-17 |
 | [#1519](https://github.com/btcsuite/btcwallet/pull/1519) | docs: define Manager routing ownership | yyforyongyu | 2026-11-18 |
+| [#1522](https://github.com/btcsuite/btcwallet/pull/1522) | wallet: compute ECDH inside the vault | GustavoStingelin | 2026-11-24 |
+| [#1525](https://github.com/btcsuite/btcwallet/pull/1525) | itest: cover PSBT finalization | Abdulkbk | 2026-11-25 |
+| [#1526](https://github.com/btcsuite/btcwallet/pull/1526) | wallet+db: add a coherent watch-set read | yyforyongyu | 2026-11-24 |
 | [#1527](https://github.com/btcsuite/btcwallet/pull/1527) | wallet,db: move block history to wallet_blocks and Wallet-scoped disconnects | yyforyongyu | 2026-11-28 |
 | [#1528](https://github.com/btcsuite/btcwallet/pull/1528) | sql: prepare Wallet-owned block history | yyforyongyu | 2026-11-26 |
 | [#1532](https://github.com/btcsuite/btcwallet/pull/1532) | wallet: accept a KVDB opener | yyforyongyu | 2026-11-25 |
 | [#1533](https://github.com/btcsuite/btcwallet/pull/1533) | wallet+db: prepare Wallet-local rollback | yyforyongyu | 2026-11-27 |
 | [#1534](https://github.com/btcsuite/btcwallet/pull/1534) | chain: give consumers independent event streams | yyforyongyu | 2026-11-26 |
 | [#1536](https://github.com/btcsuite/btcwallet/pull/1536) | chain: scope transaction watches to a subscription | yyforyongyu | 2026-11-26 |
+| [#1538](https://github.com/btcsuite/btcwallet/pull/1538) | wallet: derive public keys in the key vault | GustavoStingelin | 2026-11-27 |
 | [#1541](https://github.com/btcsuite/btcwallet/pull/1541) | chain: prepare scoped-only event clients | yyforyongyu | 2026-11-30 |
 | [#1542](https://github.com/btcsuite/btcwallet/pull/1542) | multi: fix Go 1.27.3 golangci-lint failures on sql-wallet | yyforyongyu | 2026-11-27 |
 | [#1543](https://github.com/btcsuite/btcwallet/pull/1543) | wallet: switch Wallets to per-Wallet SubscribeChainEvents | yyforyongyu | 2026-11-30 |
@@ -508,6 +517,7 @@ numbered roadmap; old archived task references add no separate completion.
 | [#1567](https://github.com/btcsuite/btcwallet/pull/1567) | wallet: address, account, genesis, and Resync parity fixes | yyforyongyu | 2026-12-03 |
 | [#1570](https://github.com/btcsuite/btcwallet/pull/1570) | pg: disable JIT on wallet connections | GustavoStingelin | 2026-12-03 |
 | [#1571](https://github.com/btcsuite/btcwallet/pull/1571) | sqlite: prepare generated statements at startup | GustavoStingelin | 2026-12-03 |
+| [#1572](https://github.com/btcsuite/btcwallet/pull/1572) | chain: bound full-block RPC batches | yyforyongyu | 2026-12-03 |
 | [#1574](https://github.com/btcsuite/btcwallet/pull/1574) | db/kvdb: unify exact-script owner ranking and read-locked custody | yyforyongyu | 2026-12-03 |
 
 [t329]: tasks/329-atomic-wallet-account-creation.md
@@ -761,14 +771,12 @@ numbered roadmap; old archived task references add no separate completion.
 [pr1422]: https://github.com/btcsuite/btcwallet/pull/1422
 [pr1423]: https://github.com/btcsuite/btcwallet/pull/1423
 [pr1426]: https://github.com/btcsuite/btcwallet/pull/1426
-[pr1427]: https://github.com/btcsuite/btcwallet/pull/1427
-[pr1428]: https://github.com/btcsuite/btcwallet/pull/1428
 [pr1429]: https://github.com/btcsuite/btcwallet/pull/1429
 [pr1430]: https://github.com/btcsuite/btcwallet/pull/1430
 [pr1431]: https://github.com/btcsuite/btcwallet/pull/1431
+[pr1433]: https://github.com/btcsuite/btcwallet/pull/1433
 [pr1435]: https://github.com/btcsuite/btcwallet/pull/1435
 [pr1437]: https://github.com/btcsuite/btcwallet/pull/1437
-[pr1438]: https://github.com/btcsuite/btcwallet/pull/1438
 [pr1442]: https://github.com/btcsuite/btcwallet/pull/1442
 [pr1444]: https://github.com/btcsuite/btcwallet/pull/1444
 [pr1445]: https://github.com/btcsuite/btcwallet/pull/1445
@@ -796,11 +804,11 @@ numbered roadmap; old archived task references add no separate completion.
 [pr1501]: https://github.com/btcsuite/btcwallet/pull/1501
 [pr1508]: https://github.com/btcsuite/btcwallet/pull/1508
 [pr1509]: https://github.com/btcsuite/btcwallet/pull/1509
-[pr1510]: https://github.com/btcsuite/btcwallet/pull/1510
 [pr1513]: https://github.com/btcsuite/btcwallet/pull/1513
 [pr1520]: https://github.com/btcsuite/btcwallet/pull/1520
-[pr1522]: https://github.com/btcsuite/btcwallet/pull/1522
 [pr1524]: https://github.com/btcsuite/btcwallet/pull/1524
-[pr1525]: https://github.com/btcsuite/btcwallet/pull/1525
-[pr1526]: https://github.com/btcsuite/btcwallet/pull/1526
-[pr1538]: https://github.com/btcsuite/btcwallet/pull/1538
+[pr1558]: https://github.com/btcsuite/btcwallet/pull/1558
+[pr1560]: https://github.com/btcsuite/btcwallet/pull/1560
+[pr1564]: https://github.com/btcsuite/btcwallet/pull/1564
+[pr1566]: https://github.com/btcsuite/btcwallet/pull/1566
+[pr1568]: https://github.com/btcsuite/btcwallet/pull/1568

@@ -166,6 +166,11 @@ merged follow-up to earlier work. A task or PR reference in historical notes
 is not an additional counted task. Never count one PR as multiple tasks or
 credit it in both the numbered and ad hoc lists.
 
+A numbered task takes at most one PR. When several PRs delivered one task, the
+lowest-numbered PR merged into `sql-wallet` is its closing PR, and every other
+PR merged into `sql-wallet` for that task is an ad hoc row. A PR merged into a
+helper branch stays on the task's row as related context and is not counted.
+
 Add eligible PRs directly to the ad hoc table under QUEUE's existing `Done`
 section, with the PR link, short outcome, author, and UTC merge date. The PR
 number is its identity; allocate no roadmap number, task file, catalog entry,
