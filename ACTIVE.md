@@ -63,7 +63,6 @@ All open Phase 3 tasks appear here, including parked claims.
 [lnd11654]: https://github.com/lightningnetwork/lnd/pull/11654
 [lnd11657]: https://github.com/lightningnetwork/lnd/pull/11657
 [lnd11658]: https://github.com/lightningnetwork/lnd/pull/11658
-[lnd11666]: https://github.com/lightningnetwork/lnd/pull/11666
 [lnd11667]: https://github.com/lightningnetwork/lnd/pull/11667
 
 [pr1455]: https://github.com/btcsuite/btcwallet/pull/1455

@@ -21,8 +21,7 @@ Task 487's compile proof was accepted on 2026-11-02 at pinned lnd revision
 decision does not claim that its Wallet PoC dependencies or lnd PR #77 have
 merged. Task 470 now owns the continuing adapter work through upstream prep PRs
 [lnd #11652][lnd11652], [#11653][lnd11653], [#11654][lnd11654],
-[#11657][lnd11657], [#11658][lnd11658], [#11666][lnd11666], and
-[#11667][lnd11667] (lnd milestone v0.22.0) plus
+[#11657][lnd11657], [#11658][lnd11658], and [#11667][lnd11667] (lnd milestone v0.22.0) plus
 [yyforyongyu/lnd #82][lnd82] (superseding the earlier `#78`–`#77` stack),
 including accepted Wallet dependencies, runtime parity, and its lnd-main merge
 gate. Runtime tests do not gate the sql-wallet-to-master merge.
@@ -694,7 +693,6 @@ numbered roadmap; old archived task references add no separate completion.
 [lnd11654]: https://github.com/lightningnetwork/lnd/pull/11654
 [lnd11657]: https://github.com/lightningnetwork/lnd/pull/11657
 [lnd11658]: https://github.com/lightningnetwork/lnd/pull/11658
-[lnd11666]: https://github.com/lightningnetwork/lnd/pull/11666
 [lnd11667]: https://github.com/lightningnetwork/lnd/pull/11667
 
 [pr1303]: https://github.com/btcsuite/btcwallet/pull/1303
