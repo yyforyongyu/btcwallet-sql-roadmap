@@ -1,8 +1,8 @@
 # Task delivery phases
 
 The numbered roadmap contains **165 tasks**: **19 open**, **120 done**,
-**24 superseded**, and **2 deferred**. With **194 ad hoc tasks**, that is
-**359 tracked tasks** and **314 completed** overall.
+**24 superseded**, and **2 deferred**. With **195 ad hoc tasks**, that is
+**360 tracked tasks** and **315 completed** overall.
 
 Task files own scope and dependencies; [ACTIVE.md](ACTIVE.md) owns claims and
 PRs. Tables show open dependencies only. See [AGENTS.md](AGENTS.md) for task
@@ -180,7 +180,7 @@ delivery grouping. These tasks have no current delivery phase.
 
 ## Done · 120
 
-**314 completed: 120 numbered tasks and 194 ad hoc PRs.** Each closing PR counts
+**315 completed: 120 numbered tasks and 195 ad hoc PRs.** Each closing PR counts
 once. Ad hoc entries have no task file or retrospective phase; they record
 additional delivered work, not progress against a numbered phase gate.
 
@@ -514,6 +514,7 @@ numbered roadmap; old archived task references add no separate completion.
 | [#1563](https://github.com/btcsuite/btcwallet/pull/1563) | sql: bound pg spent-lease cleanup to spender | yyforyongyu | 2026-12-02 |
 | [#1565](https://github.com/btcsuite/btcwallet/pull/1565) | wallet: drop redundant account rescan completion check | yyforyongyu | 2026-12-02 |
 | [#1567](https://github.com/btcsuite/btcwallet/pull/1567) | wallet: address, account, genesis, and Resync parity fixes | yyforyongyu | 2026-12-03 |
+| [#1569](https://github.com/btcsuite/btcwallet/pull/1569) | wallet: speed up SQL ListAddresses | GustavoStingelin | 2026-12-04 |
 | [#1570](https://github.com/btcsuite/btcwallet/pull/1570) | pg: disable JIT on wallet connections | GustavoStingelin | 2026-12-03 |
 | [#1571](https://github.com/btcsuite/btcwallet/pull/1571) | sqlite: prepare generated statements at startup | GustavoStingelin | 2026-12-03 |
 | [#1572](https://github.com/btcsuite/btcwallet/pull/1572) | chain: bound full-block RPC batches | yyforyongyu | 2026-12-03 |
