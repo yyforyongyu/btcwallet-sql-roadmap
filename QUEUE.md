@@ -1,8 +1,8 @@
 # Task delivery phases
 
 The numbered roadmap contains **165 tasks**: **19 open**, **120 done**,
-**24 superseded**, and **2 deferred**. With **197 ad hoc tasks**, that is
-**362 tracked tasks** and **317 completed** overall.
+**24 superseded**, and **2 deferred**. With **199 ad hoc tasks**, that is
+**364 tracked tasks** and **319 completed** overall.
 
 Task files own scope and dependencies; [ACTIVE.md](ACTIVE.md) owns claims and
 PRs. Tables show open dependencies only. See [AGENTS.md](AGENTS.md) for task
@@ -180,7 +180,7 @@ delivery grouping. These tasks have no current delivery phase.
 
 ## Done · 120
 
-**317 completed: 120 numbered tasks and 197 ad hoc PRs.** Each closing PR counts
+**319 completed: 120 numbered tasks and 199 ad hoc PRs.** Each closing PR counts
 once. Ad hoc entries have no task file or retrospective phase; they record
 additional delivered work, not progress against a numbered phase gate.
 
@@ -521,7 +521,9 @@ numbered roadmap; old archived task references add no separate completion.
 | [#1574](https://github.com/btcsuite/btcwallet/pull/1574) | db/kvdb: unify exact-script owner ranking and read-locked custody | yyforyongyu | 2026-12-03 |
 | [#1575](https://github.com/btcsuite/btcwallet/pull/1575) | wallet: stop worker before KVDB rollback test | yyforyongyu | 2026-12-04 |
 | [#1576](https://github.com/btcsuite/btcwallet/pull/1576) | wallet,wallet/db: tune ListUnspent and GetUtxo on PostgreSQL and SQLite | yyforyongyu | 2026-12-04 |
+| [#1578](https://github.com/btcsuite/btcwallet/pull/1578) | sql: evaluate account balance eligibility once per read | GustavoStingelin | 2026-12-05 |
 | [#1579](https://github.com/btcsuite/btcwallet/pull/1579) | db: skip unavailable children in sequential account creation | GustavoStingelin | 2026-12-04 |
+| [#1581](https://github.com/btcsuite/btcwallet/pull/1581) | wallet: compare scoped address listings | yyforyongyu | 2026-12-05 |
 
 [t329]: tasks/329-atomic-wallet-account-creation.md
 [t330]: archive/tasks/330-duplicate-wallet-create.md
