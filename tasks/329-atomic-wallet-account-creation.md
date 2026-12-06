@@ -9,29 +9,29 @@ Dependencies: **[Task 332][t332], [Task 337][t337], [Task 345][t345],
 
 ## Rationale
 
-SQL wallet rows, encrypted secrets, and sync state are created in one
-transaction, but default or requested initial accounts are added afterward.
-At `sql-wallet` revision
-`4236325cbb609881272f488e413b90ab4aa07fc6`, `Manager.Create` still calls
-`importInitialAccounts` after `createWallet` returns, after SQL
-`CreateWalletWithOps` has committed.
-A definite account-creation failure can therefore leave a wallet that does not
-contain the accounts its supported create request promised.
+SQL wallet rows, encrypted secrets, sync state, and canonical default
+private-root account-zero creation now commit atomically via
+`keyvault.CreateWalletSecrets` and `CreateWalletWithOps`. However, at
+`sql-wallet` revision `3631b3a94`, `Manager.Create` still invokes
+`importInitialAccounts` after `createWallet` returns and `CreateWalletWithOps`
+commits when creating `ModeShell` wallets with `InitialAccounts`.
+A definite account-creation failure during shell genesis can therefore leave
+a committed wallet without the initial accounts its create request promised.
 
 ## Details
 
 - Cover the shared SQLite and PostgreSQL create path only.
 - Prepare the supported request's ciphertext and public genesis facts before
-  opening the SQL write transaction. Consume the accepted watch-only policy,
+  opening the SQL write tx. Consume the accepted watch-only policy,
   wallet-owned selector, and persisted `NoChainSync` state from dependencies;
   do not redesign them here.
-- Extend one backend-local SQL wallet-create transaction to insert the wallet,
-  encrypted wallet secrets, sync state, key scopes, default or requested
-  shell accounts, encrypted account secrets, immutable `NoChainSync` values,
-  and checked `next_account_number` cursors.
-- Create the canonical default accounts promised by a supported private-root
-  request with `NoChainSync=false`. A scope containing canonical account zero
-  starts its next-account cursor at one.
+- Extend `CreateWalletWithOps` and its backend queries so `ModeShell`
+  `InitialAccounts` insert inside the same atomic SQL tx as the wallet,
+  encrypted wallet secrets, sync state, key scopes, encrypted account secrets,
+  immutable `NoChainSync` values, and checked `next_account_number` cursors.
+- Retain atomic canonical default account-zero creation (`NoChainSync=false`,
+  `next_account_number=1`) for supported private-root requests in that same
+  SQL genesis boundary.
 - Preserve the current shared `ImportAccountParams` semantics for shell
   initial accounts, including declared path-bound numbers, fingerprints,
   per-account schemas, and SQL `NoChainSync`. Numberless imports do not advance
@@ -66,23 +66,25 @@ contain the accounts its supported create request promised.
 
 ## Suggested fix
 
-Extend the existing SQL wallet-create transaction to persist the complete
-wallet and promised-account state using prepared ciphertext and public facts.
-Reuse `CreateWalletWithOps` and the current backend query wiring. Return
-committed facts to Manager for runtime assembly and cache publication after
-the transaction succeeds.
+Extend `CreateWalletWithOps` and its backend queries to persist `ModeShell`
+`InitialAccounts` inside the same SQL tx as wallet and default account-zero
+genesis using prepared ciphertext and public facts. Return committed facts to
+Manager for runtime assembly and cache publication after the tx succeeds.
 
 ## Verification
 
-- Inject a definite account-insertion failure after wallet insertion and prove
-  the complete genesis rolls back on both SQL dialects.
+- Inject a definite account-insertion failure during `ModeShell`
+  `InitialAccounts` genesis after wallet insertion and prove the
+  complete genesis rolls back on both SQL dialects. Keep existing
+  `TestCreateWalletWithInitialAccountsRollback` passing as the
+  default private-root rollback coverage across SQLite and PostgreSQL.
 - The same Store conformance runs on SQLite and PostgreSQL and reopens the
   wallet to prove the promised account set, `NoChainSync` values, and cursors.
-- Private-root fixtures prove each canonical scope contains account zero and
-  advances its cursor to one with `NoChainSync=false`. Shell fixtures cover
-  both inferred numberless and declared numbered imports, per-account schema
-  overrides, and both SQL `NoChainSync` values. Reopen preserves every accepted
-  identity and policy; cursors follow the existing numbered/numberless rules.
+- Retain private-root fixtures proving each canonical scope contains account
+  zero with cursor one and `NoChainSync=false`. Shell fixtures cover both
+  inferred numberless and declared numbered imports, per-account schema
+  overrides, and both SQL `NoChainSync` values. Reopen preserves every
+  accepted identity and policy; cursors follow the existing numbered rules.
 - Manager fault injection proves no Wallet is cached after a definite backend
   failure and publication occurs only after committed genesis and successful
   runtime assembly.
@@ -91,8 +93,9 @@ the transaction succeeds.
 
 ## Definition of done
 
-- One SQLite or PostgreSQL transaction commits every wallet and promised-
-  account genesis fact for a supported request.
+- One SQLite or PostgreSQL tx commits every wallet, default private-root
+  account zero, and requested `ModeShell` initial-account fact for a
+  supported create request.
 - A definite failure leaves no SQL artifact and publishes no Wallet.
 - Reopened wallets expose the exact promised account set, schemas, policies,
   and checked scope cursors on both SQL dialects. Atomic genesis preserves the

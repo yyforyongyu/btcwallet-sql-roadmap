@@ -16,15 +16,19 @@ boundaries already owned by `Manager.Create`.
 ## Details
 
 - Extend the existing `CreateWalletParams` and creation mode only as needed to
-  select legacy conversion and supply the closed source and credentials. Use
-  the Manager's trusted network identity and the request's existing wallet
-  facts. Add no separate public migration method or result type.
+  select legacy conversion, supply the closed source plus legacy public and
+  private credentials, enforce a mandatory non-empty destination SQL passphrase
+  for all wallets including watch-only, and allow an optional caller-supplied
+  `NoChainSync` scope selector threaded into [Task 373][t373] without
+  hardcoding consumer scopes in `btcwallet`. Use the Manager's trusted network
+  identity and the request's existing wallet facts. Add no separate public
+  migration method or result type.
 - Support conversion only through a running SQLite Manager over Task 375's
   wallet-empty destination, including normal empty-Manager bootstrap metadata.
   If ordinary Create commits first, conversion rejects the occupied database.
   If conversion commits first, a later ordinary Create follows its normal
-  rules. Reuse existing admission and transactional preconditions; add no
-  generic lock or conversion lifecycle.
+  rules. Reuse existing admission and tx preconditions; add no generic lock or
+  conversion lifecycle.
 - Reuse Task 331's Create admission, duplicate-name handling, Wallet start,
   publication, and Stop interaction.
 - Compose [Task 335][t335], [Task 373][t373], [Task 473][t473],
@@ -54,10 +58,12 @@ and helper shapes remain flexible and should not create a parallel lifecycle.
 
 ## Verification
 
-- Convert representative spendable and watch-only bbolt fixtures through
-  `Manager.Create` and compare their public account, address, balance,
-  transaction, lease, birthday, and sync state after reopen. Hold chain input
-  and time-dependent fixture facts stable for the comparison.
+- Convert representative spendable and watch-only bbolt fixtures (including
+  mandatory non-empty destination SQL passphrases and optional caller-supplied
+  `NoChainSync` scope selection) through `Manager.Create` and compare their
+  public account, address, balance, tx, lease, birthday, and sync state after
+  reopen. Hold chain input and time-dependent fixture facts stable for the
+  comparison.
 - Cover cancellation before import and during the post-cutoff wait.
 - Inject commit errors both with and without durable import state. Both return
   `ErrIndeterminateCommit` without a Wallet, retry, readback reconciliation,
