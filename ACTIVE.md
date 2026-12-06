@@ -18,15 +18,15 @@ including stacked work with open dependencies.
 | [Task 502][t502] | Measure LabelTx and DeleteUnconfirmedTx performance | Benchmark | 2B | — | — |
 | [Task 503][t503] | Measure ScriptForOutput performance | Benchmark | 2B | — | — |
 | [Task 504][t504] | Measure NewAccount and ImportAccount performance | Benchmark | 2B | — | — |
-| [Task 397][t397] | Define semantic-account recovery targets | Design | 4 | YY | — |
-| [Task 398][t398] | Accept semantic account recovery targets | Gap fix | 4 | YY | — |
+| [Task 397][t397] | Define semantic-account recovery targets | Design | 4 | — | — |
+| [Task 398][t398] | Accept semantic account recovery targets | Gap fix | 4 | — | — |
 | [Task 411][t411] | Refuse stored unconfirmed children of terminal parents at SQL activation | Bug fix | 4 | — | — |
 | [Task 426][t426] | Validate persisted transaction output aggregates | Bug fix | 4 | — | — |
 | [Task 493][t493] | Distinguish unknown transaction fees from known zero fees | Feature | 4 | — | — |
 | [Task 494][t494] | Decode P2WSH multisig counts up to 20 in PSBT auth | Bug fix | 4 | — | — |
 | [Task 495][t495] | Design safe GC for retained failed transactions | Design | 4 | — | — |
-| [Task 496][t496] | Design wallet ChainNotifier and ChainReader contract | Design | 4 | — | — |
-| [Task 457][t457] | Fence process-local Managers | Feature | Hardening | YY | — |
+| [Task 496][t496] | Design wallet ChainNotifier and ChainReader contract | Design | 4 | YY | — |
+| [Task 457][t457] | Fence process-local Managers | Feature | Hardening | — | — |
 | [Task 460][t460] | Make sequential account allocation invalid-child safe | Bug fix | Hardening | — | — |
 
 ## Remaining Later-Phase Tasks
@@ -35,7 +35,7 @@ All open Phase 3 tasks appear here, including parked claims.
 
 | Task | Description | Type | Phase / track | Claimant | PR |
 | --- | --- | --- | --- | --- | --- |
-| [Task 329][t329] | Commit SQL wallet genesis atomically | Bug fix | 3 | YY | — |
+| [Task 329][t329] | Commit SQL wallet genesis atomically | Bug fix | 3 | — | — |
 | [Task 335][t335] | Validate an immutable bbolt wallet source | Migration | 3 | — | — |
 | [Task 358][t358] | Make Manager creation cancellable | Gap fix | 3 | — | — |
 | [Task 373][t373] | Extract legacy wallet, account, and secret state | Migration | 3 | — | — |
