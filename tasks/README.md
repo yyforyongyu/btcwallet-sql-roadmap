@@ -102,7 +102,6 @@ New SQL benchmarks live in `wallet/bench`; all four cases run in a common
 Docker environment with separate CPU/memory pprof captures. No CPU time/RSS
 reporting or new reporting framework is required.
 
-- [Task 417](417-start-to-synced-benchmark.md): measure start-to-synced
   performance.
   performance.
   performance.

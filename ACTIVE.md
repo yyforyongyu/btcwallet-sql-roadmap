@@ -10,7 +10,6 @@ including stacked work with open dependencies.
 
 | Task | Description | Type | Phase / track | Claimant | PR |
 | --- | --- | --- | --- | --- | --- |
-| [Task 417][t417] | Benchmark startup synchronization | Benchmark | 2B | YY | [#1455][pr1455] |
 | [Task 397][t397] | Define semantic-account recovery targets | Design | 4 | YY | — |
 | [Task 398][t398] | Accept semantic account recovery targets | Gap fix | 4 | YY | — |
 | [Task 411][t411] | Refuse stored unconfirmed children of terminal parents at SQL activation | Bug fix | 4 | — | — |
@@ -47,7 +46,6 @@ All open Phase 3 tasks appear here, including parked claims.
 [t397]: tasks/397-semantic-recovery-targets-adr.md
 [t398]: tasks/398-semantic-account-recovery-targets.md
 [t411]: tasks/411-terminal-parent-rejection.md
-[t417]: tasks/417-start-to-synced-benchmark.md
 [t426]: tasks/426-sql-transaction-output-aggregates.md
 [t457]: tasks/457-process-local-manager-lease.md
 [t460]: tasks/460-sequential-account-invalid-children.md
@@ -65,5 +63,4 @@ All open Phase 3 tasks appear here, including parked claims.
 [lnd11658]: https://github.com/lightningnetwork/lnd/pull/11658
 [lnd11667]: https://github.com/lightningnetwork/lnd/pull/11667
 
-[pr1455]: https://github.com/btcsuite/btcwallet/pull/1455
 [pr1552]: https://github.com/btcsuite/btcwallet/pull/1552

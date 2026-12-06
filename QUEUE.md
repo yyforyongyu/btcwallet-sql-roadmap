@@ -1,8 +1,8 @@
 # Task delivery phases
 
-The numbered roadmap contains **165 tasks**: **19 open**, **120 done**,
+The numbered roadmap contains **165 tasks**: **18 open**, **121 done**,
 **24 superseded**, and **2 deferred**. With **199 ad hoc tasks**, that is
-**364 tracked tasks** and **319 completed** overall.
+**364 tracked tasks** and **320 completed** overall.
 
 Task files own scope and dependencies; [ACTIVE.md](ACTIVE.md) owns claims and
 PRs. Tables show open dependencies only. See [AGENTS.md](AGENTS.md) for task
@@ -62,7 +62,7 @@ Task 454's isolation policy; a separate integrity ADR is not a gate.
 | Task | Status | Component | Type | Outcome | Open dependencies |
 | --- | --- | --- | --- | --- | --- |
 
-## Phase 2B — verification · 1 open
+## Phase 2B — verification · 0 open
 
 Integration tests, scenarios, compatibility, and benchmarks run alongside 2A.
 Reuse existing component proofs; scenarios own distinct public handoffs.
@@ -75,7 +75,6 @@ concise records with profiles in btcwallet's `docs/developer/benchmark/`.
 
 | Task | Status | Component | Type | Outcome | Open dependencies |
 | --- | --- | --- | --- | --- | --- |
-| [Task 417][t417] | open | Manager lifecycle and Syncer benchmarks | Benchmark | Measure start-to-synced performance | — |
 
 ## Phase 3 — legacy-to-native SQL migration · 11 open
 
@@ -178,9 +177,9 @@ delivery grouping. These tasks have no current delivery phase.
 | [Task 338][t338] | 2A | Controller | Bug fix | Latch accepted passphrase results | Accepted caller-cancelable observation replaces unconditional waiting; [Task 488][t488] owns input buffers and [Task 489][t489] owns shutdown context; [PR #1421][pr1421] closed unmerged |
 | [Task 424][t424] | 2A | ADR 0006 transaction and UTXO integrity contract | Design | Define transaction and UTXO integrity ownership | Accepted decision eliminates the standalone ADR; ordering evidence and correction stay in [Task 410][t410], with isolation policy in [Task 454][t454]; PR #1343 closed unmerged |
 
-## Done · 120
+## Done · 121
 
-**319 completed: 120 numbered tasks and 199 ad hoc PRs.** Each closing PR counts
+**320 completed: 121 numbered tasks and 199 ad hoc PRs.** Each closing PR counts
 once. Ad hoc entries have no task file or retrospective phase; they record
 additional delivered work, not progress against a numbered phase gate.
 
@@ -248,6 +247,7 @@ passing compile checks and remaining runtime/merge limitations.
 | [Task 410][t410] | 2A | Wallet-owned SQL transaction mutation ordering | Bug fix | Coordinate transaction graph mutations | [#1442][pr1442] |
 | [Task 412][t412] | 1 | TxWriter transaction invalidation | Gap fix | Expose transaction invalidation on TxWriter | [#1388][pr1388] |
 | [Task 415][t415] | 1 | UtxoManager integration tests | Test | Cover public UTXO contracts end to end | [#1307][pr1307] |
+| [Task 417][t417] | 2B | Manager lifecycle and Syncer benchmarks | Benchmark | Measure start-to-synced performance | [#1455][pr1455] |
 | [Task 419][t419] | 2B | wallet AddressManager benchmarks | Benchmark | Measure address-read performance | [#1433][pr1433] |
 | [Task 420][t420] | 2B | wallet TxReader benchmarks | Benchmark | Measure transaction-read performance | [#1433][pr1433] |
 | [Task 421][t421] | 2 | WalletVault and SQL wallet-secret persistence | Bug fix | Reconcile SQL passphrase commits | [#1341][pr1341] |
@@ -816,3 +816,4 @@ numbered roadmap; old archived task references add no separate completion.
 [pr1564]: https://github.com/btcsuite/btcwallet/pull/1564
 [pr1566]: https://github.com/btcsuite/btcwallet/pull/1566
 [pr1568]: https://github.com/btcsuite/btcwallet/pull/1568
+[pr1455]: https://github.com/btcsuite/btcwallet/pull/1455

@@ -195,7 +195,7 @@ framework.
 [t331]: ../archive/tasks/331-manager-wallet-lifecycle.md
 [t416]: ../archive/tasks/416-database-benchmark-fixtures.md
 [t418]: ../archive/tasks/418-list-unspent-benchmark.md
-[t417]: 417-start-to-synced-benchmark.md
+[t417]: ../archive/tasks/417-start-to-synced-benchmark.md
 [t419]: 419-address-read-benchmark.md
 [t420]: 420-transaction-read-benchmark.md
 [t490]: 490-get-utxo-benchmark.md
