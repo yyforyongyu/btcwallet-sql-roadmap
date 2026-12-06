@@ -19,6 +19,7 @@ specifications.
   decision. Reactivate Task 353 rather than allocating a replacement number.
 
 ## History
+- [Task 460](tasks/460-sequential-account-invalid-children.md) completed on 2026-12-04.
 - [Task 417](tasks/417-start-to-synced-benchmark.md) completed on 2026-12-06.
 - [Task 472](tasks/472-multi-wallet-rescan-isolation-scenario.md) completed on 2026-12-04.
 - [Task 470](tasks/470-lnd-wallet-port.md) completed on 2026-12-04.

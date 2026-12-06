@@ -1,8 +1,8 @@
 # Task delivery phases
 
-The numbered roadmap contains **176 tasks**: **29 open**, **121 done**,
-**24 superseded**, and **2 deferred**. With **202 ad hoc tasks**, that is
-**378 tracked tasks** and **323 completed** overall.
+The numbered roadmap contains **176 tasks**: **28 open**, **122 done**,
+**24 superseded**, and **2 deferred**. With **201 ad hoc tasks**, that is
+**377 tracked tasks** and **323 completed** overall.
 
 Task files own scope and dependencies; [ACTIVE.md](ACTIVE.md) owns claims and
 PRs. Tables show open dependencies only. See [AGENTS.md](AGENTS.md) for task
@@ -104,7 +104,7 @@ Modern kvdb remains supported for the current and next release.
 | [Task 477][t477] | open | PostgreSQL migration importer | Migration | Import a legacy snapshot into PostgreSQL | 374 |
 | [Task 485][t485] | open | Manager.Create legacy conversion selection | Migration | Convert legacy SQL wallets through Manager | 376, 476, 477 |
 
-## Phase 4 — Hardening · 10 open
+## Phase 4 — Hardening · 9 open
 
 Required hardening capabilities, integrity fixes, and design contracts,
 including the former Signer, Vault, and defensive-edges track (Tasks 457
@@ -117,7 +117,6 @@ and 460). Task types, scopes, and evidence requirements are unchanged.
 | [Task 411][t411] | open | Wallet-owned SQL transaction ingestion | Bug fix | Refuse stored unconfirmed children of terminal parents at SQL activation | — |
 | [Task 426][t426] | open | Manager Wallet publication and SQL TxStore amount validation | Bug fix | Validate persisted transaction output aggregates | — |
 | [Task 457][t457] | open | Manager Start and process-local database ownership | Feature | Enforce one process-local Manager per database | — |
-| [Task 460][t460] | open | AccountManager sequential creation and SQL AccountStore cursor | Bug fix | Make sequential account allocation invalid-child safe | — |
 | [Task 493][t493] | open | TxReader public fee contract | Feature | Distinguish unknown transaction fees from known zero fees | — |
 | [Task 494][t494] | open | PsbtManager existing-signature validation | Bug fix | Decode P2WSH multisig counts up to 20 in PSBT auth | — |
 | [Task 495][t495] | open | Wallet transaction history retention and GC policy | Design | Design safe GC for retained failed transactions | — |
@@ -179,9 +178,9 @@ delivery grouping. These tasks have no current delivery phase.
 | [Task 338][t338] | 2A | Controller | Bug fix | Latch accepted passphrase results | Accepted caller-cancelable observation replaces unconditional waiting; [Task 488][t488] owns input buffers and [Task 489][t489] owns shutdown context; [PR #1421][pr1421] closed unmerged |
 | [Task 424][t424] | 2A | ADR 0006 transaction and UTXO integrity contract | Design | Define transaction and UTXO integrity ownership | Accepted decision eliminates the standalone ADR; ordering evidence and correction stay in [Task 410][t410], with isolation policy in [Task 454][t454]; PR #1343 closed unmerged |
 
-## Done · 121
+## Done · 122
 
-**323 completed: 121 numbered tasks and 202 ad hoc PRs.** Each closing PR counts
+**323 completed: 122 numbered tasks and 201 ad hoc PRs.** Each closing PR counts
 once. Ad hoc entries have no task file or retrospective phase; they record
 additional delivered work, not progress against a numbered phase gate.
 
@@ -287,6 +286,7 @@ passing compile checks and remaining runtime/merge limitations.
 | [Task 456][t456] | 1 | ManagerConfig and managed Wallet construction | Refactor | Centralize managed Wallet runtime configuration | [#1353][pr1353] |
 | [Task 458][t458] | 1 | Wallet lifecycle state and maintained public Wallet components | Bug fix | Drain Wallet calls during terminal stop | [#1354][pr1354] |
 | [Task 459][t459] | 1 | Manager startup Wallet discovery and assembly | Gap fix | Assemble durable Wallets for Manager startup | [#1356][pr1356] |
+| [Task 460][t460] | 4 | AccountManager sequential creation and SQL AccountStore cursor | Bug fix | Make sequential account allocation invalid-child safe | [#1579][pr1579] |
 | [Task 461][t461] | 1 | AddressManager batch integration tests | Test | Cover public address batch contracts | [#1393][pr1393] |
 | [Task 462][t462] | 2B | AccountManager mutation-error integration tests | Test | Complete missing account mutation error evidence | [#1466][pr1466] |
 | [Task 463][t463] | 2B | UtxoManager path-bound account integration tests | Test | Verify path-bound UTXO account identity | [#1459][pr1459] |
@@ -525,7 +525,6 @@ numbered roadmap; old archived task references add no separate completion.
 | [#1576](https://github.com/btcsuite/btcwallet/pull/1576) | wallet,wallet/db: tune ListUnspent and GetUtxo on PostgreSQL and SQLite | yyforyongyu | 2026-12-04 |
 | [#1577](https://github.com/btcsuite/btcwallet/pull/1577) | wallet: complete lnd integration follow-ups | yyforyongyu | 2026-12-06 |
 | [#1578](https://github.com/btcsuite/btcwallet/pull/1578) | sql: evaluate account balance eligibility once per read | GustavoStingelin | 2026-12-05 |
-| [#1579](https://github.com/btcsuite/btcwallet/pull/1579) | db: skip unavailable children in sequential account creation | GustavoStingelin | 2026-12-04 |
 | [#1580](https://github.com/btcsuite/btcwallet/pull/1580) | wallet: list and query addresses for lnd | yyforyongyu | 2026-12-06 |
 | [#1581](https://github.com/btcsuite/btcwallet/pull/1581) | wallet: compare scoped address listings | yyforyongyu | 2026-12-05 |
 | [#1585](https://github.com/btcsuite/btcwallet/pull/1585) | wallet: support recent lnd integration updates | yyforyongyu | 2026-12-06 |
@@ -833,3 +832,4 @@ numbered roadmap; old archived task references add no separate completion.
 [pr1566]: https://github.com/btcsuite/btcwallet/pull/1566
 [pr1568]: https://github.com/btcsuite/btcwallet/pull/1568
 [pr1455]: https://github.com/btcsuite/btcwallet/pull/1455
+[pr1579]: https://github.com/btcsuite/btcwallet/pull/1579

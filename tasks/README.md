@@ -28,7 +28,6 @@ They do not consume task numbers or require task files.
   recovery targets.
 - [Task 398](398-semantic-account-recovery-targets.md): accept semantic account
   recovery targets.
-- [Task 460](460-sequential-account-invalid-children.md): make sequential
   account allocation invalid-child safe.
 
 ## Chain and synchronization

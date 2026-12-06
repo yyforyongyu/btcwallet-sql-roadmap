@@ -26,7 +26,6 @@ on one line in narrow layouts. Keep them when editing a header. -->
 | [Task 411][t411] | Refuse stored unconfirmed children of terminal parents at SQL activation | Bug fix | 4 | — | — |
 | [Task 426][t426] | Validate persisted transaction output aggregates | Bug fix | 4 | — | — |
 | [Task 457][t457] | Fence process-local Managers | Feature | 4 | — | — |
-| [Task 460][t460] | Make sequential account allocation invalid-child safe | Bug fix | 4 | — | — |
 | [Task 493][t493] | Distinguish unknown transaction fees from known zero fees | Feature | 4 | — | — |
 | [Task 494][t494] | Decode P2WSH multisig counts up to 20 in PSBT auth | Bug fix | 4 | — | — |
 | [Task 495][t495] | Design safe GC for retained failed transactions | Design | 4 | — | — |
@@ -62,7 +61,6 @@ All open Phase 3 tasks appear here, including parked claims.
 [t411]: tasks/411-terminal-parent-rejection.md
 [t426]: tasks/426-sql-transaction-output-aggregates.md
 [t457]: tasks/457-process-local-manager-lease.md
-[t460]: tasks/460-sequential-account-invalid-children.md
 [t473]: tasks/473-extract-legacy-address-script-state.md
 [t476]: tasks/476-read-legacy-sql-walletdb-source.md
 [t477]: tasks/477-import-legacy-snapshot-postgres.md
