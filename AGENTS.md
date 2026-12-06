@@ -308,28 +308,38 @@ registers `AssertExpectations` in `t.Cleanup`, do not call it again.
   matching workloads and timing boundaries. If a backend cannot represent the
   scenario, keep the task backend-specific and document the structural
   exclusion explicitly.
-- [Tasks 417](tasks/417-start-to-synced-benchmark.md),
-  [419](tasks/419-address-read-benchmark.md),
-  [420](tasks/420-transaction-read-benchmark.md),
-  [471](tasks/471-three-backend-list-unspent-benchmark.md),
-  [490](tasks/490-get-utxo-benchmark.md),
-  [491](tasks/491-get-account-benchmark.md), and
-  [492](tasks/492-list-accounts-benchmark.md) use a scoped
+- [Tasks 417](archive/tasks/417-start-to-synced-benchmark.md),
+  [419](archive/tasks/419-address-read-benchmark.md),
+  [420](archive/tasks/420-transaction-read-benchmark.md),
+  [471](archive/tasks/471-three-backend-list-unspent-benchmark.md),
+  [490](archive/tasks/490-get-utxo-benchmark.md),
+  [491](archive/tasks/491-get-account-benchmark.md),
+  [492](archive/tasks/492-list-accounts-benchmark.md),
+  [497](tasks/497-broadcast-benchmark.md),
+  [498](tasks/498-address-allocation-benchmark.md),
+  [499](tasks/499-utxo-lease-benchmark.md),
+  [500](tasks/500-tx-authoring-psbt-funding-benchmark.md),
+  [501](tasks/501-vault-signer-psbt-signing-benchmark.md),
+  [502](tasks/502-tx-writer-benchmark.md),
+  [503](tasks/503-script-for-output-benchmark.md), and
+  [504](tasks/504-account-creation-import-benchmark.md) use a scoped
   benchmark exception: preserve legacy Wallet kvdb and maintained-Wallet kvdb
-  execution in the existing comparison suite; the focused suite runs only
-  SQLite and PostgreSQL and never invokes the comparison suite. Focused SQL
-  code and shared workload definitions must have no legacy-only APIs or
-  compile-time dependency on either kvdb implementation, so each can be
-  removed independently while SQL execution continues. Keep one short file
-  per method under btcwallet's `docs/developer/benchmark/`: method/commit SHAs,
-  methodology/Docker environment, a data table, and one ns/op, B/op, allocs/op
-  results table with percentage changes against legacy kvdb. Start each record
-  with the method title and a succinct description of how it is run, then
-  `### Benchmark Results`, `### Data`, and `### Commands`, in that order.
-  Include exact benchmark and profile commands with Docker invocation and
-  working directories. New SQL benchmarks belong in `wallet/bench`.
-  Run all four cases in a common Docker environment; require separate
-  CPU/memory pprof captures without profiling timing runs.
+  execution in the existing comparison suite (adding a matched kvdb comparison
+  benchmark in the comparison suite when a newly benchmarked method has no
+  existing baseline); the focused suite runs only SQLite and PostgreSQL and
+  never invokes the comparison suite. Focused SQL code and shared workload
+  definitions must have no legacy-only APIs or compile-time dependency on
+  either kvdb implementation, so each can be removed independently while SQL
+  execution continues. Keep one short file per method under btcwallet's
+  `docs/developer/benchmark/` following `docs/developer/benchmark/template.md`
+  and `wallet/bench/AGENTS.md`: `Summary`, `Benchmark Results` (`ns/op`, `B/op`,
+  `allocs/op` with ratio symbols against legacy kvdb, or against
+  maintained-Wallet kvdb when an API is compared without a legacy Wallet
+  counterpart), and `Notes`, alongside shared methodology, Docker environment,
+  data, and command/reproducibility tables in `methodology.md` and
+  `reproducibility.md`. New SQL benchmarks belong in `wallet/bench`.
+  Run all compared implementations in a common Docker environment; require
+  separate CPU/memory pprof captures without profiling timing runs.
   CPU time/RSS reporting is not required. Fair comparisons exclude environment
   provisioning and database startup from timing; no shared export format or
   reporting framework is required.

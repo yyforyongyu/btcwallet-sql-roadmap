@@ -1,6 +1,6 @@
 # Open task catalog
 
-The next free task number is **494**.
+The next free task number is **505**.
 
 This is a link-only catalog. Each task file owns its scope and dependencies,
 [QUEUE.md](../QUEUE.md) owns delivery phases, and
@@ -33,6 +33,9 @@ They do not consume task numbers or require task files.
 
 ## Chain and synchronization
 
+- [Task 496](496-design-wallet-chain-notifier-reader.md): design wallet
+  ChainNotifier and ChainReader contract.
+
 ## Transactions, UTXOs, and PSBTs
 
 - [Task 411](411-terminal-parent-rejection.md): refuse stored unconfirmed
@@ -41,6 +44,10 @@ They do not consume task numbers or require task files.
   transaction output aggregates.
 - [Task 493](493-distinguish-unknown-transaction-fees.md): distinguish unknown
   transaction fees from known zero fees.
+- [Task 494](494-psbt-auth-decode-multisig-up-to-20.md): decode P2WSH multisig
+  counts up to 20 in PSBT auth.
+- [Task 495](495-design-retained-failed-tx-gc.md): design safe GC for retained
+  failed transactions.
 
 ## Integration tests
 
@@ -81,32 +88,43 @@ that structural exclusion explicitly.
 
 ## Benchmarks
 
-Reuse the SQL fixtures delivered by [PR #1448][pr1448]. Each benchmark
-owns its data and baseline alignment. Preserve existing kvdb comparisons
-under the [scoped execution exception](../AGENTS.md#scope-rules).
-Correctness validation belongs to unit/integration tests. Benchmarks retain
-setup/operation error checks and matching workloads and timing boundaries.
+Reuse the SQL fixtures delivered by [PR #1448][pr1448]. Each benchmark owns its
+data and baseline alignment. Preserve existing kvdb comparisons (and add a
+matched kvdb comparison benchmark in the comparison suite when none exists yet)
+under the [scoped execution exception](../AGENTS.md#scope-rules), keeping
+`wallet/bench` free of kvdb or legacy compile-time dependencies. Correctness
+validation belongs to unit/integration tests. Benchmarks retain setup/operation
+error checks and matching workloads and timing boundaries.
 Start with the smallest dataset and one selected case: build the code, run
 relevant tests, and smoke-run that case. Present the code and results for user
 approval before running full datasets, all cases, or full profile captures;
 proceed only after explicit approval.
-Keep one short file per method under btcwallet's `docs/developer/benchmark/`:
-start with the method title and a succinct description of how it is run, then
-`### Benchmark Results`, `### Data`, and `### Commands`, as in
-[Task 471's example](471-three-backend-list-unspent-benchmark.md#benchmark-record).
-Include exact benchmark and profile commands with Docker invocation and working
-directories, method/commit SHAs, methodology/Docker environment, a data table,
-and one ns/op, B/op, allocs/op results table with percentage changes against
-legacy.
-New SQL benchmarks live in `wallet/bench`; all four cases run in a common
+Keep one short file per method under btcwallet's `docs/developer/benchmark/`
+following `docs/developer/benchmark/template.md` and `wallet/bench/AGENTS.md`
+(compare [Task 471](../archive/tasks/471-three-backend-list-unspent-benchmark.md#benchmark-record)):
+`Summary`, `Benchmark Results` (`ns/op`, `B/op`, `allocs/op` with ratio symbols
+against legacy kvdb, or against maintained-Wallet kvdb when no legacy
+counterpart exists), and `Notes`, plus shared methodology, Docker environment,
+data, and command/reproducibility tables in `methodology.md` and
+`reproducibility.md`.
+New SQL benchmarks live in `wallet/bench`; all compared cases run in a common
 Docker environment with separate CPU/memory pprof captures. No CPU time/RSS
 reporting or new reporting framework is required.
 
+- [Task 497](497-broadcast-benchmark.md): measure Broadcast performance.
+- [Task 498](498-address-allocation-benchmark.md): measure NewAddress and
+  AllocateNextKey performance.
+- [Task 499](499-utxo-lease-benchmark.md): measure UTXO lease lifecycle
   performance.
+- [Task 500](500-tx-authoring-psbt-funding-benchmark.md): measure
+  CreateTransaction and FundPsbt performance.
+- [Task 501](501-vault-signer-psbt-signing-benchmark.md): measure Signer and
+  SignPsbt performance.
+- [Task 502](502-tx-writer-benchmark.md): measure LabelTx and
+  DeleteUnconfirmedTx performance.
+- [Task 503](503-script-for-output-benchmark.md): measure ScriptForOutput
   performance.
-  performance.
-  on SQL with existing kvdb baselines.
-  including balance retrieval.
-  including balances.
+- [Task 504](504-account-creation-import-benchmark.md): measure NewAccount and
+  ImportAccount performance.
 
 [pr1448]: https://github.com/btcsuite/btcwallet/pull/1448

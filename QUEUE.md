@@ -1,8 +1,8 @@
 # Task delivery phases
 
-The numbered roadmap contains **165 tasks**: **18 open**, **121 done**,
+The numbered roadmap contains **176 tasks**: **29 open**, **121 done**,
 **24 superseded**, and **2 deferred**. With **200 ad hoc tasks**, that is
-**365 tracked tasks** and **321 completed** overall.
+**376 tracked tasks** and **321 completed** overall.
 
 Task files own scope and dependencies; [ACTIVE.md](ACTIVE.md) owns claims and
 PRs. Tables show open dependencies only. See [AGENTS.md](AGENTS.md) for task
@@ -62,7 +62,7 @@ Task 454's isolation policy; a separate integrity ADR is not a gate.
 | Task | Status | Component | Type | Outcome | Open dependencies |
 | --- | --- | --- | --- | --- | --- |
 
-## Phase 2B — verification · 0 open
+## Phase 2B — verification · 8 open
 
 Integration tests, scenarios, compatibility, and benchmarks run alongside 2A.
 Reuse existing component proofs; scenarios own distinct public handoffs.
@@ -75,6 +75,14 @@ concise records with profiles in btcwallet's `docs/developer/benchmark/`.
 
 | Task | Status | Component | Type | Outcome | Open dependencies |
 | --- | --- | --- | --- | --- | --- |
+| [Task 497][t497] | open | wallet TxPublisher benchmarks | Benchmark | Measure Broadcast performance | — |
+| [Task 498][t498] | open | wallet AddressManager benchmarks | Benchmark | Measure NewAddress and AllocateNextKey performance | — |
+| [Task 499][t499] | open | wallet UtxoManager benchmarks | Benchmark | Measure UTXO lease lifecycle performance | — |
+| [Task 500][t500] | open | wallet TxCreator and PsbtManager benchmarks | Benchmark | Measure CreateTransaction and FundPsbt performance | — |
+| [Task 501][t501] | open | wallet Signer and PsbtManager benchmarks | Benchmark | Measure Signer and SignPsbt performance | — |
+| [Task 502][t502] | open | wallet TxWriter benchmarks | Benchmark | Measure LabelTx and DeleteUnconfirmedTx performance | — |
+| [Task 503][t503] | open | wallet AddressManager benchmarks | Benchmark | Measure ScriptForOutput performance | — |
+| [Task 504][t504] | open | wallet AccountManager benchmarks | Benchmark | Measure NewAccount and ImportAccount performance | — |
 
 ## Phase 3 — legacy-to-native SQL migration · 11 open
 
@@ -97,9 +105,9 @@ Modern kvdb remains supported for the current and next release.
 | [Task 477][t477] | open | PostgreSQL migration importer | Migration | Import a legacy snapshot into PostgreSQL | 374 |
 | [Task 485][t485] | open | Manager.Create legacy conversion selection | Migration | Convert legacy SQL wallets through Manager | 376, 476, 477 |
 
-## Phase 4 — optional improvements · 5 open
+## Phase 4 — Hardening · 8 open
 
-Additional capabilities, performance refactors, and defensive integrity work.
+Required hardening capabilities, integrity fixes, and design contracts.
 Task types, scopes, and evidence requirements are unchanged.
 
 | Task | Status | Component | Type | Outcome | Open dependencies |
@@ -109,6 +117,9 @@ Task types, scopes, and evidence requirements are unchanged.
 | [Task 411][t411] | open | Wallet-owned SQL transaction ingestion | Bug fix | Refuse stored unconfirmed children of terminal parents at SQL activation | — |
 | [Task 426][t426] | open | Manager Wallet publication and SQL TxStore amount validation | Bug fix | Validate persisted transaction output aggregates | — |
 | [Task 493][t493] | open | TxReader public fee contract | Feature | Distinguish unknown transaction fees from known zero fees | — |
+| [Task 494][t494] | open | PsbtManager existing-signature validation | Bug fix | Decode P2WSH multisig counts up to 20 in PSBT auth | — |
+| [Task 495][t495] | open | Wallet transaction history retention and GC policy | Design | Design safe GC for retained failed transactions | — |
+| [Task 496][t496] | open | Wallet ChainNotifier and ChainReader contract | Design | Design wallet ChainNotifier and ChainReader contract | — |
 
 ## Hardening — Signer, Vault, and defensive edges · 2 open
 
@@ -691,6 +702,17 @@ numbered roadmap; old archived task references add no separate completion.
 [t491]: tasks/491-get-account-benchmark.md
 [t492]: tasks/492-list-accounts-benchmark.md
 [t493]: tasks/493-distinguish-unknown-transaction-fees.md
+[t494]: tasks/494-psbt-auth-decode-multisig-up-to-20.md
+[t495]: tasks/495-design-retained-failed-tx-gc.md
+[t496]: tasks/496-design-wallet-chain-notifier-reader.md
+[t497]: tasks/497-broadcast-benchmark.md
+[t498]: tasks/498-address-allocation-benchmark.md
+[t499]: tasks/499-utxo-lease-benchmark.md
+[t500]: tasks/500-tx-authoring-psbt-funding-benchmark.md
+[t501]: tasks/501-vault-signer-psbt-signing-benchmark.md
+[t502]: tasks/502-tx-writer-benchmark.md
+[t503]: tasks/503-script-for-output-benchmark.md
+[t504]: tasks/504-account-creation-import-benchmark.md
 
 [lnd77]: https://github.com/yyforyongyu/lnd/pull/77
 [lnd82]: https://github.com/yyforyongyu/lnd/pull/82
