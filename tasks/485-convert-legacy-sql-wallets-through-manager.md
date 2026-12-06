@@ -15,8 +15,14 @@ walletdb startup can be removed.
 
 ## Details
 
-- Reuse Manager.Create conversion lifecycle for legacy SQLite walletdb to
-  native SQLite and legacy PostgreSQL walletdb to native PostgreSQL.
+- Reuse Manager.Create conversion lifecycle for legacy SQLite walletdb (from a
+  separate SQLite source file per `ADR 0014`) to native SQLite and legacy
+  PostgreSQL walletdb (from legacy tables outside schema `btcwallet`, enabling
+  non-destructive schema `btcwallet` coexistence per `ADR 0014`) to native
+  PostgreSQL.
+- Expose the optional caller-supplied `NoChainSync` scope selector and enforce
+  a mandatory non-empty destination SQL passphrase for all converted wallets
+  including watch-only.
 - Preserve the source; reject occupied destinations and unrepresentable
   custody or lease state rather than dropping it.
 - Keep lnd deployment/database cutover separate; exclude etcd and arbitrary
@@ -29,8 +35,9 @@ existing Task 376 creation and publication flow.
 
 ## Verification
 
-For each source/destination pair, convert representative signing and imported
-wallet state, reopen and sign, compare supported state, and confirm source
+For each source/destination pair, convert representative signing, watch-only
+(with destination passphrase), custom `NoChainSync`, and imported wallet
+state, reopen and sign, compare supported state, and confirm source
 preservation and refusal without destination overwrite.
 
 ## Definition of done

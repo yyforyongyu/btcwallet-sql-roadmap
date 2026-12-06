@@ -26,10 +26,15 @@ needs one migration-specific SQLite transaction.
   conversion does not add a wallet alongside existing wallets.
 - Check that precondition inside the import transaction. Preserve compatible
   bootstrap chain facts and reject a conflict rather than overwrite them.
-- Insert every supported wallet, account, address, transaction, UTXO, lease,
+- Insert every supported wallet, account, address, tx, tx inputs and
+  replacements, output aggregates, UTXO, bounded or permanent lease,
   wallet-scoped block history (`wallet_blocks` per [PR #1527][pr1527]), and
-  sync fact in one atomic migration operation. Validate all foreign identities
-  and current SQL invariants inside this boundary.
+  sync fact in one atomic SQLite migration tx. Respect frozen SQLite
+  migrations `000001`–`000009` and `ADR 0014` (`btcwallet_database_identity`)
+  inside this boundary, following composite-FK and immutability-trigger
+  insertion order for `NoChainSync` scopes/accounts, watch-only vs spendable
+  secret triggers, `confirmed_order`, `tx_inputs`, `tx_replacements`, nullable
+  `utxo_leases.expires_at`, and `ADR 0011` UTXO-backed usedness.
 - Resolve SQL row IDs from normalized identities; never persist legacy bucket,
   synthetic-account, or adapter identifiers.
 - A definite failure leaves no imported wallet state. Return an ambiguous
@@ -40,14 +45,17 @@ needs one migration-specific SQLite transaction.
 
 ## Suggested fix
 
-Use one SQLite migration transaction with a narrow private ops boundary. It may
-reuse lower-level insertion helpers, but need not depend on the ordinary wallet
-genesis or future transaction-graph implementation.
+Use one SQLite migration tx with a narrow private ops boundary. It may reuse
+lower-level insertion helpers, but need not depend on the ordinary wallet
+genesis or future tx-graph implementation.
 
 ## Verification
 
-- Import a representative complete snapshot and directly verify every
-  normalized identity and state after reopen.
+- Import a representative complete snapshot—covering spendable and watch-only
+  secret triggers, caller-selected `NoChainSync`, `tx_inputs`,
+  `tx_replacements`, `confirmed_order`, permanent and bounded leases,
+  `wallet_blocks`, and `ADR 0011` UTXO-backed usedness—and directly verify
+  every normalized identity and state after reopen.
 - Inject failures across the major insertion groups and prove no wallet state
   remains after a definite result.
 - Accept normal empty-Manager bootstrap metadata. Reject an occupied,

@@ -17,7 +17,10 @@ snapshot because the SQL driver's `Copy` operation is unavailable.
 ## Details
 
 - Read a consistent, preserved legacy SQLite or PostgreSQL walletdb source
-  into the existing normalized extraction result.
+  into the existing normalized extraction result under `ADR 0014` namespace
+  isolation: a separate SQLite source file distinct from the native destination
+  (`btcwallet_database_identity`), or legacy PostgreSQL tables outside schema
+  `btcwallet`.
 - Reuse Tasks 373, 473, and 374; do not duplicate their fact mapping.
 - Keep source access and extraction separate from destination import and lnd
   database cutover. Exclude deprecated etcd.
