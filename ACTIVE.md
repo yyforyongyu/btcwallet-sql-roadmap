@@ -8,7 +8,10 @@ them here. Dependencies set merge order; stacked PRs are encouraged.
 All open tasks in Phases 1, 2A, 2B, and 4 appear here, including stacked work
 with open dependencies.
 
-| Task | Description | Type | Phase / track | Claimant | PR |
+<!-- The Task headers end in non-breaking spaces so GitHub keeps "Task NNN"
+on one line in narrow layouts. Keep them when editing a header. -->
+
+| Task             | Description | Type | Phase / track | Claimant | PR |
 | --- | --- | --- | --- | --- | --- |
 | [Task 497][t497] | Measure Broadcast performance | Benchmark | 2B | — | — |
 | [Task 498][t498] | Measure NewAddress and AllocateNextKey performance | Benchmark | 2B | — | — |
@@ -33,7 +36,7 @@ with open dependencies.
 
 All open Phase 3 tasks appear here, including parked claims.
 
-| Task | Description | Type | Phase / track | Claimant | PR |
+| Task             | Description | Type | Phase / track | Claimant | PR |
 | --- | --- | --- | --- | --- | --- |
 | [Task 329][t329] | Commit SQL wallet genesis atomically | Bug fix | 3 | — | — |
 | [Task 335][t335] | Validate an immutable bbolt wallet source | Migration | 3 | — | — |
