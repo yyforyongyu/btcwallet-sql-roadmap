@@ -27,8 +27,8 @@ remains the only authority for live state.
 Use these terms precisely:
 
 - **Active** means current-focus work listed under ACTIVE's `Active Tasks`.
-  Include every open task in Phases 1, 2A, 2B, and 4 and the Hardening
-  track, including stacked work with open hard dependencies. List every open
+  Include every open task in Phases 1, 2A, 2B, and 4, including stacked
+  work with open hard dependencies. List every open
   Phase 3 task under `Remaining Later-Phase Tasks`, including parked claims.
   QUEUE's start gates still apply.
 - **Claimed** records the intended owner. A task may be claimed before its
@@ -128,9 +128,8 @@ the existing loader, and prove that lnd compiles against the maintained Wallet.
 Keep the existing SQL file organization; consolidation is not a merge gate.
 The pre-claim gap check precedes lnd's compile cutover. Full lnd runtime and
 itest parity remain Task 470's separate merge gate. Phases 1, 2A, 2B, and 4
-and the Hardening track are active. Both Phase 2 tracks may advance in
-parallel as dependencies permit. Phase 3 migration may overlap them.
-Hardening starts only after both 2A and 2B finish. Integration and migration
+are active. Both Phase 2 tracks may advance in parallel as dependencies
+permit. Phase 3 migration may overlap them. Integration and migration
 retain their concrete fixes and behavioral gates, not blanket test-task or
 benchmark completion.
 Regrouping does not change task scope, dependencies, or requirements.

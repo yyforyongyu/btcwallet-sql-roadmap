@@ -5,8 +5,8 @@ them here. Dependencies set merge order; stacked PRs are encouraged.
 
 ## Active Tasks
 
-All open tasks in Phases 1, 2A, 2B, and 4 and the Hardening track appear here,
-including stacked work with open dependencies.
+All open tasks in Phases 1, 2A, 2B, and 4 appear here, including stacked work
+with open dependencies.
 
 | Task | Description | Type | Phase / track | Claimant | PR |
 | --- | --- | --- | --- | --- | --- |
@@ -22,12 +22,12 @@ including stacked work with open dependencies.
 | [Task 398][t398] | Accept semantic account recovery targets | Gap fix | 4 | — | — |
 | [Task 411][t411] | Refuse stored unconfirmed children of terminal parents at SQL activation | Bug fix | 4 | — | — |
 | [Task 426][t426] | Validate persisted transaction output aggregates | Bug fix | 4 | — | — |
+| [Task 457][t457] | Fence process-local Managers | Feature | 4 | — | — |
+| [Task 460][t460] | Make sequential account allocation invalid-child safe | Bug fix | 4 | — | — |
 | [Task 493][t493] | Distinguish unknown transaction fees from known zero fees | Feature | 4 | — | — |
 | [Task 494][t494] | Decode P2WSH multisig counts up to 20 in PSBT auth | Bug fix | 4 | — | — |
 | [Task 495][t495] | Design safe GC for retained failed transactions | Design | 4 | — | — |
 | [Task 496][t496] | Design wallet ChainNotifier and ChainReader contract | Design | 4 | YY | — |
-| [Task 457][t457] | Fence process-local Managers | Feature | Hardening | — | — |
-| [Task 460][t460] | Make sequential account allocation invalid-child safe | Bug fix | Hardening | — | — |
 
 ## Remaining Later-Phase Tasks
 

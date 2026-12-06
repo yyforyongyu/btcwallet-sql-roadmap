@@ -8,13 +8,12 @@ Task files own scope and dependencies; [ACTIVE.md](ACTIVE.md) owns claims and
 PRs. Tables show open dependencies only. See [AGENTS.md](AGENTS.md) for task
 completion and ad hoc accounting.
 
-The active focus includes Phases 1, 2A, 2B, and 4 and the Hardening track.
+The active focus includes Phases 1, 2A, 2B, and 4.
 The completion goal includes both Phase 2 tracks, which may advance in
 parallel as dependencies allow.
 Phase 3 and 4 work may proceed during Phase 2 if already underway or
 approved by its owner.
-Hardening starts only after 2A and 2B finish. Placement changes no task scope,
-dependency, claim, or PR.
+Placement changes no task scope, dependency, claim, or PR.
 
 Task 487's compile proof was accepted on 2026-11-02 at pinned lnd revision
 `568016a2bc51d3d43ba3e584522282fc7ded40db`. This task-specific completion
@@ -105,10 +104,11 @@ Modern kvdb remains supported for the current and next release.
 | [Task 477][t477] | open | PostgreSQL migration importer | Migration | Import a legacy snapshot into PostgreSQL | 374 |
 | [Task 485][t485] | open | Manager.Create legacy conversion selection | Migration | Convert legacy SQL wallets through Manager | 376, 476, 477 |
 
-## Phase 4 — Hardening · 8 open
+## Phase 4 — Hardening · 10 open
 
-Required hardening capabilities, integrity fixes, and design contracts.
-Task types, scopes, and evidence requirements are unchanged.
+Required hardening capabilities, integrity fixes, and design contracts,
+including the former Signer, Vault, and defensive-edges track (Tasks 457
+and 460). Task types, scopes, and evidence requirements are unchanged.
 
 | Task | Status | Component | Type | Outcome | Open dependencies |
 | --- | --- | --- | --- | --- | --- |
@@ -116,21 +116,12 @@ Task types, scopes, and evidence requirements are unchanged.
 | [Task 398][t398] | open | Controller and Syncer recovery account selection | Gap fix | Accept semantic account recovery targets | 397 |
 | [Task 411][t411] | open | Wallet-owned SQL transaction ingestion | Bug fix | Refuse stored unconfirmed children of terminal parents at SQL activation | — |
 | [Task 426][t426] | open | Manager Wallet publication and SQL TxStore amount validation | Bug fix | Validate persisted transaction output aggregates | — |
+| [Task 457][t457] | open | Manager Start and process-local database ownership | Feature | Enforce one process-local Manager per database | — |
+| [Task 460][t460] | open | AccountManager sequential creation and SQL AccountStore cursor | Bug fix | Make sequential account allocation invalid-child safe | — |
 | [Task 493][t493] | open | TxReader public fee contract | Feature | Distinguish unknown transaction fees from known zero fees | — |
 | [Task 494][t494] | open | PsbtManager existing-signature validation | Bug fix | Decode P2WSH multisig counts up to 20 in PSBT auth | — |
 | [Task 495][t495] | open | Wallet transaction history retention and GC policy | Design | Design safe GC for retained failed transactions | — |
 | [Task 496][t496] | open | Wallet ChainNotifier and ChainReader contract | Design | Design wallet ChainNotifier and ChainReader contract | — |
-
-## Hardening — Signer, Vault, and defensive edges · 2 open
-
-Start only after both 2A and 2B are complete. Existing signing bugs remain in
-the core backlog. This category holds later Signer/Vault restructuring and
-optional duplicate-Manager and rare derivation-edge protection.
-
-| Task | Status | Component | Type | Outcome | Open dependencies |
-| --- | --- | --- | --- | --- | --- |
-| [Task 457][t457] | open | Manager Start and process-local database ownership | Feature | Enforce one process-local Manager per database | — |
-| [Task 460][t460] | open | AccountManager sequential creation and SQL AccountStore cursor | Bug fix | Make sequential account allocation invalid-child safe | — |
 
 ## Conditional route state
 
@@ -183,7 +174,7 @@ delivery grouping. These tasks have no current delivery phase.
 | [Task 366][t366] | 2A | Manager and SQL Store genesis result | Bug fix | Reconcile ambiguous SQL genesis commits | Accepted decision uses atomic genesis and conservative commit errors, not automatic readback; Tasks 329/358 retain their outcomes |
 | [Task 371][t371] | 2A | SQL Store canonical chain state | Bug fix | Serialize canonical chain-frontier mutation | Accepted decision uses existing Wallet checkpoints, not a persisted Manager frontier; Tasks 370/372/423 retain coordination |
 | [Task 408][t408] | 2A | TxCreator and AddressManager | Bug fix | Watch direct transaction change before return | [Task 474][t474] consolidates the missing authored-change watch calls |
-| [Task 386][t386] | Hardening | Wallet-facing Vault and runtimeCache secret interfaces | Refactor | Remove raw Wallet secret seams | Accepted decision eliminates standalone cleanup; Tasks 382–385 remove their newly unused seams |
+| [Task 386][t386] | 4 | Wallet-facing Vault and runtimeCache secret interfaces | Refactor | Remove raw Wallet secret seams | Accepted decision eliminates standalone cleanup; Tasks 382–385 remove their newly unused seams |
 | [Task 486][t486] | 1 | SQLite and PostgreSQL schema initialization | Migration | Consolidate initial SQL schema before master merge | Accepted decision preserves separate SQL files and the existing loader; schema changes stay with Tasks 391, 478, 480, and 481; fresh creation and unchanged reopen remain pre-merge checks |
 | [Task 338][t338] | 2A | Controller | Bug fix | Latch accepted passphrase results | Accepted caller-cancelable observation replaces unconditional waiting; [Task 488][t488] owns input buffers and [Task 489][t489] owns shutdown context; [PR #1421][pr1421] closed unmerged |
 | [Task 424][t424] | 2A | ADR 0006 transaction and UTXO integrity contract | Design | Define transaction and UTXO integrity ownership | Accepted decision eliminates the standalone ADR; ordering evidence and correction stay in [Task 410][t410], with isolation policy in [Task 454][t454]; PR #1343 closed unmerged |
@@ -218,7 +209,7 @@ passing compile checks and remaining runtime/merge limitations.
 | [Task 346][t346] | 2 | PsbtManager packet validation and transformation | Bug fix | Preserve PSBT metadata during funding | [#1359][pr1359] |
 | [Task 347][t347] | 2A | PsbtManager existing-signature validation | Bug fix | Authorize existing PSBT signatures | [#1400][pr1400] |
 | [Task 350][t350] | 4 | PostgreSQL Store | Refactor | Use native pgx for PostgreSQL storage | [#1321][pr1321] |
-| [Task 354][t354] | Hardening | ADR 0010 secret-use contract | Design | Define Vault secret-operation ownership | [#1486][pr1486] |
+| [Task 354][t354] | 4 | ADR 0010 secret-use contract | Design | Define Vault secret-operation ownership | [#1486][pr1486] |
 | [Task 355][t355] | 2 | TxCreator and the `txsizes` module | Bug fix | Correct transaction size accounting | [#1338][pr1338] |
 | [Task 356][t356] | 2A | TxCreator, PsbtManager, and Wallet-owned address storage | Bug fix | Defer change-script allocation until viable | [#1453][pr1453] |
 | [Task 357][t357] | 2 | `txauthor` and TxCreator | Bug fix | Validate transaction output and fee arithmetic | [#1348][pr1348] |
@@ -233,10 +224,10 @@ passing compile checks and remaining runtime/merge limitations.
 | [Task 378][t378] | 1 | AccountManager public error boundary | Bug fix | Translate AccountManager backend errors | [#1358][pr1358] |
 | [Task 379][t379] | 1 | Manager Load public error boundary | Bug fix | Translate Manager load not-found errors | [#1331][pr1331] |
 | [Task 380][t380] | 1 | AddressManager GetAddressInfo error boundary | Bug fix | Translate address lookup errors | [#1332][pr1332] |
-| [Task 382][t382] | Hardening | AccountManager and account-derivation Vault operation | Refactor | Move account derivation into the Vault | [#1560][pr1560] |
-| [Task 383][t383] | Hardening | AddressManager ScriptForOutput and script Vault operation | Refactor | Resolve output scripts through the Vault | [#1488][pr1488] |
-| [Task 384][t384] | Hardening | Signer and primitive key-use Vault operations | Refactor | Route safe signing through the Vault | [#1509][pr1509] (related [#1508][pr1508]) |
-| [Task 385][t385] | Hardening | UnsafeSigner raw private-key boundary | Refactor | Isolate UnsafeSigner key extraction | [#1558][pr1558] |
+| [Task 382][t382] | 4 | AccountManager and account-derivation Vault operation | Refactor | Move account derivation into the Vault | [#1560][pr1560] |
+| [Task 383][t383] | 4 | AddressManager ScriptForOutput and script Vault operation | Refactor | Resolve output scripts through the Vault | [#1488][pr1488] |
+| [Task 384][t384] | 4 | Signer and primitive key-use Vault operations | Refactor | Route safe signing through the Vault | [#1509][pr1509] (related [#1508][pr1508]) |
+| [Task 385][t385] | 4 | UnsafeSigner raw private-key boundary | Refactor | Isolate UnsafeSigner key extraction | [#1558][pr1558] |
 | [Task 387][t387] | 1 | ADR 0012 and ADR 0013 account-creation contract | Design | Define account identity and chain-sync policy | [#1342][pr1342] |
 | [Task 388][t388] | 1 | AccountStore account-creation admission | Bug fix | Reject colliding runtime account XPub identities | [#1394][pr1394] |
 | [Task 389][t389] | 2A | AccountManager SQL account-creation results | Bug fix | Report uncertain account commits truthfully | [#1422][pr1422] |
