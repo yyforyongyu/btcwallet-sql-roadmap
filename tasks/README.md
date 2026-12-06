@@ -28,7 +28,6 @@ They do not consume task numbers or require task files.
   recovery targets.
 - [Task 398](398-semantic-account-recovery-targets.md): accept semantic account
   recovery targets.
-  account allocation invalid-child safe.
 
 ## Chain and synchronization
 
@@ -56,13 +55,9 @@ that structural exclusion explicitly.
 
 ## Integration-test scenarios
 
-  isolation.
-  rescans from live Wallets.
 
 ## Secrets and credentials
 
-  Vault.
-  extraction.
 
 ## Migration
 
