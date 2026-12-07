@@ -1,8 +1,8 @@
 # Task delivery phases
 
 The numbered roadmap contains **176 tasks**: **28 open**, **122 done**,
-**24 superseded**, and **2 deferred**. With **201 ad hoc tasks**, that is
-**377 tracked tasks** and **323 completed** overall.
+**24 superseded**, and **2 deferred**. With **202 ad hoc tasks**, that is
+**378 tracked tasks** and **324 completed** overall.
 
 Task files own scope and dependencies; [ACTIVE.md](ACTIVE.md) owns claims and
 PRs. Tables show open dependencies only. See [AGENTS.md](AGENTS.md) for task
@@ -180,7 +180,7 @@ delivery grouping. These tasks have no current delivery phase.
 
 ## Done · 122
 
-**323 completed: 122 numbered tasks and 201 ad hoc PRs.** Each closing PR counts
+**324 completed: 122 numbered tasks and 202 ad hoc PRs.** Each closing PR counts
 once. Ad hoc entries have no task file or retrospective phase; they record
 additional delivered work, not progress against a numbered phase gate.
 
@@ -520,6 +520,7 @@ numbered roadmap; old archived task references add no separate completion.
 | [#1570](https://github.com/btcsuite/btcwallet/pull/1570) | pg: disable JIT on wallet connections | GustavoStingelin | 2026-12-03 |
 | [#1571](https://github.com/btcsuite/btcwallet/pull/1571) | sqlite: prepare generated statements at startup | GustavoStingelin | 2026-12-03 |
 | [#1572](https://github.com/btcsuite/btcwallet/pull/1572) | chain: bound full-block RPC batches | yyforyongyu | 2026-12-03 |
+| [#1573](https://github.com/btcsuite/btcwallet/pull/1573) | docs: document startup sync benchmarks | yyforyongyu | 2026-12-07 |
 | [#1574](https://github.com/btcsuite/btcwallet/pull/1574) | db/kvdb: unify exact-script owner ranking and read-locked custody | yyforyongyu | 2026-12-03 |
 | [#1575](https://github.com/btcsuite/btcwallet/pull/1575) | wallet: stop worker before KVDB rollback test | yyforyongyu | 2026-12-04 |
 | [#1576](https://github.com/btcsuite/btcwallet/pull/1576) | wallet,wallet/db: tune ListUnspent and GetUtxo on PostgreSQL and SQLite | yyforyongyu | 2026-12-04 |
