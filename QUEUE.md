@@ -1,8 +1,8 @@
 # Task delivery phases
 
 The numbered roadmap contains **176 tasks**: **28 open**, **122 done**,
-**24 superseded**, and **2 deferred**. With **203 ad hoc tasks**, that is
-**379 tracked tasks** and **325 completed** overall.
+**24 superseded**, and **2 deferred**. With **206 ad hoc tasks**, that is
+**382 tracked tasks** and **328 completed** overall.
 
 Task files own scope and dependencies; [ACTIVE.md](ACTIVE.md) owns claims and
 PRs. Tables show open dependencies only. See [AGENTS.md](AGENTS.md) for task
@@ -180,7 +180,7 @@ delivery grouping. These tasks have no current delivery phase.
 
 ## Done · 122
 
-**325 completed: 122 numbered tasks and 203 ad hoc PRs.** Each closing PR counts
+**328 completed: 122 numbered tasks and 206 ad hoc PRs.** Each closing PR counts
 once. Ad hoc entries have no task file or retrospective phase; they record
 additional delivered work, not progress against a numbered phase gate.
 
@@ -528,8 +528,11 @@ numbered roadmap; old archived task references add no separate completion.
 | [#1578](https://github.com/btcsuite/btcwallet/pull/1578) | sql: evaluate account balance eligibility once per read | GustavoStingelin | 2026-12-05 |
 | [#1580](https://github.com/btcsuite/btcwallet/pull/1580) | wallet: list and query addresses for lnd | yyforyongyu | 2026-12-06 |
 | [#1581](https://github.com/btcsuite/btcwallet/pull/1581) | wallet: compare scoped address listings | yyforyongyu | 2026-12-05 |
+| [#1584](https://github.com/btcsuite/btcwallet/pull/1584) | wallet: reuse decoded address keys | yyforyongyu | 2026-12-07 |
 | [#1585](https://github.com/btcsuite/btcwallet/pull/1585) | wallet: support recent lnd integration updates | yyforyongyu | 2026-12-06 |
+| [#1586](https://github.com/btcsuite/btcwallet/pull/1586) | wallet: speed up SQL startup sync | GustavoStingelin | 2026-12-07 |
 | [#1588](https://github.com/btcsuite/btcwallet/pull/1588) | wallet: add Controller.WaitForSync | yyforyongyu | 2026-12-07 |
+| [#1589](https://github.com/btcsuite/btcwallet/pull/1589) | ci: remove unused Claude workflow | yyforyongyu | 2026-12-07 |
 
 [t329]: tasks/329-atomic-wallet-account-creation.md
 [t330]: archive/tasks/330-duplicate-wallet-create.md
