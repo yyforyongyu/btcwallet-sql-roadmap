@@ -13,14 +13,14 @@ on one line in narrow layouts. Keep them when editing a header. -->
 
 | Task             | Description | Type | Phase / track | Claimant | PR |
 | --- | --- | --- | --- | --- | --- |
-| [Task 497][t497] | Measure Broadcast performance | Benchmark | 2B | — | — |
-| [Task 498][t498] | Measure NewAddress and AllocateNextKey performance | Benchmark | 2B | — | — |
-| [Task 499][t499] | Measure UTXO lease lifecycle performance | Benchmark | 2B | — | — |
-| [Task 500][t500] | Measure CreateTransaction and FundPsbt performance | Benchmark | 2B | — | — |
-| [Task 501][t501] | Measure Signer and SignPsbt performance | Benchmark | 2B | — | — |
-| [Task 502][t502] | Measure LabelTx and DeleteUnconfirmedTx performance | Benchmark | 2B | — | — |
-| [Task 503][t503] | Measure ScriptForOutput performance | Benchmark | 2B | — | — |
-| [Task 504][t504] | Measure NewAccount and ImportAccount performance | Benchmark | 2B | — | — |
+| [Task 497][t497] | Measure Broadcast performance | Benchmark | 2B | YY | — |
+| [Task 498][t498] | Measure NewAddress and AllocateNextKey performance | Benchmark | 2B | YY | — |
+| [Task 499][t499] | Measure UTXO lease lifecycle performance | Benchmark | 2B | YY | — |
+| [Task 500][t500] | Measure CreateTransaction and FundPsbt performance | Benchmark | 2B | YY | — |
+| [Task 501][t501] | Measure Signer and SignPsbt performance | Benchmark | 2B | YY | — |
+| [Task 502][t502] | Measure LabelTx and DeleteUnconfirmedTx performance | Benchmark | 2B | YY | — |
+| [Task 503][t503] | Measure ScriptForOutput performance | Benchmark | 2B | YY | — |
+| [Task 504][t504] | Measure NewAccount and ImportAccount performance | Benchmark | 2B | YY | — |
 | [Task 397][t397] | Define semantic-account recovery targets | Design | 4 | — | — |
 | [Task 398][t398] | Accept semantic account recovery targets | Gap fix | 4 | — | — |
 | [Task 411][t411] | Refuse stored unconfirmed children of terminal parents at SQL activation | Bug fix | 4 | — | — |
