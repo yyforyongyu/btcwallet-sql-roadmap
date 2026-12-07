@@ -1,8 +1,8 @@
 # Task delivery phases
 
 The numbered roadmap contains **176 tasks**: **28 open**, **122 done**,
-**24 superseded**, and **2 deferred**. With **208 ad hoc tasks**, that is
-**384 tracked tasks** and **330 completed** overall.
+**24 superseded**, and **2 deferred**. With **209 ad hoc tasks**, that is
+**385 tracked tasks** and **331 completed** overall.
 
 Task files own scope and dependencies; [ACTIVE.md](ACTIVE.md) owns claims and
 PRs. Tables show open dependencies only. See [AGENTS.md](AGENTS.md) for task
@@ -180,7 +180,7 @@ delivery grouping. These tasks have no current delivery phase.
 
 ## Done · 122
 
-**330 completed: 122 numbered tasks and 208 ad hoc PRs.** Each closing PR counts
+**331 completed: 122 numbered tasks and 209 ad hoc PRs.** Each closing PR counts
 once. Ad hoc entries have no task file or retrospective phase; they record
 additional delivered work, not progress against a numbered phase gate.
 
@@ -533,6 +533,7 @@ numbered roadmap; old archived task references add no separate completion.
 | [#1584](https://github.com/btcsuite/btcwallet/pull/1584) | wallet: reuse decoded address keys | yyforyongyu | 2026-12-07 |
 | [#1585](https://github.com/btcsuite/btcwallet/pull/1585) | wallet: support recent lnd integration updates | yyforyongyu | 2026-12-06 |
 | [#1586](https://github.com/btcsuite/btcwallet/pull/1586) | wallet: speed up SQL startup sync | GustavoStingelin | 2026-12-07 |
+| [#1587](https://github.com/btcsuite/btcwallet/pull/1587) | bwtest: share startup benchmark chain fixtures | yyforyongyu | 2026-12-07 |
 | [#1588](https://github.com/btcsuite/btcwallet/pull/1588) | wallet: add Controller.WaitForSync | yyforyongyu | 2026-12-07 |
 | [#1589](https://github.com/btcsuite/btcwallet/pull/1589) | ci: remove unused Claude workflow | yyforyongyu | 2026-12-07 |
 
