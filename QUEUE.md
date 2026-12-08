@@ -1,8 +1,8 @@
 # Task delivery phases
 
 The numbered roadmap contains **176 tasks**: **28 open**, **122 done**,
-**24 superseded**, and **2 deferred**. With **209 ad hoc tasks**, that is
-**385 tracked tasks** and **331 completed** overall.
+**24 superseded**, and **2 deferred**. With **211 ad hoc tasks**, that is
+**387 tracked tasks** and **333 completed** overall.
 
 Task files own scope and dependencies; [ACTIVE.md](ACTIVE.md) owns claims and
 PRs. Tables show open dependencies only. See [AGENTS.md](AGENTS.md) for task
@@ -180,7 +180,7 @@ delivery grouping. These tasks have no current delivery phase.
 
 ## Done · 122
 
-**331 completed: 122 numbered tasks and 209 ad hoc PRs.** Each closing PR counts
+**333 completed: 122 numbered tasks and 211 ad hoc PRs.** Each closing PR counts
 once. Ad hoc entries have no task file or retrospective phase; they record
 additional delivered work, not progress against a numbered phase gate.
 
@@ -536,6 +536,8 @@ numbered roadmap; old archived task references add no separate completion.
 | [#1587](https://github.com/btcsuite/btcwallet/pull/1587) | bwtest: share startup benchmark chain fixtures | yyforyongyu | 2026-12-07 |
 | [#1588](https://github.com/btcsuite/btcwallet/pull/1588) | wallet: add Controller.WaitForSync | yyforyongyu | 2026-12-07 |
 | [#1589](https://github.com/btcsuite/btcwallet/pull/1589) | ci: remove unused Claude workflow | yyforyongyu | 2026-12-07 |
+| [#1591](https://github.com/btcsuite/btcwallet/pull/1591) | kvdb,wallet: support KVDB bulk addresses and AccountSelector in GetAccount | yyforyongyu | 2026-12-08 |
+| [#1592](https://github.com/btcsuite/btcwallet/pull/1592) | wallet: further speed up SQL startup sync | GustavoStingelin | 2026-12-08 |
 
 [t329]: tasks/329-atomic-wallet-account-creation.md
 [t330]: archive/tasks/330-duplicate-wallet-create.md
