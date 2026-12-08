@@ -1,8 +1,8 @@
 # Task delivery phases
 
 The numbered roadmap contains **176 tasks**: **28 open**, **122 done**,
-**24 superseded**, and **2 deferred**. With **218 ad hoc tasks**, that is
-**394 tracked tasks** and **340 completed** overall.
+**24 superseded**, and **2 deferred**. With **219 ad hoc tasks**, that is
+**395 tracked tasks** and **341 completed** overall.
 
 Task files own scope and dependencies; [ACTIVE.md](ACTIVE.md) owns claims and
 PRs. Tables show open dependencies only. See [AGENTS.md](AGENTS.md) for task
@@ -180,7 +180,7 @@ delivery grouping. These tasks have no current delivery phase.
 
 ## Done · 122
 
-**340 completed: 122 numbered tasks and 218 ad hoc PRs.** Each closing PR counts
+**341 completed: 122 numbered tasks and 219 ad hoc PRs.** Each closing PR counts
 once. Ad hoc entries have no task file or retrospective phase; they record
 additional delivered work, not progress against a numbered phase gate.
 
@@ -328,6 +328,7 @@ numbered roadmap; old archived task references add no separate completion.
 | PR | Outcome | Author | Merged (UTC) |
 | --- | --- | --- | --- |
 | [#1065](https://github.com/btcsuite/btcwallet/pull/1065) | multi: add sqlc support | GustavoStingelin | 2025-10-30 |
+| [#1083](https://github.com/btcsuite/btcwallet/pull/1083) | Introduce Role-based interfaces for wallet | yyforyongyu | 2026-12-08 |
 | [#1101](https://github.com/btcsuite/btcwallet/pull/1101) | Add the SQL blocks schema | moawnallah | 2025-11-11 |
 | [#1111](https://github.com/btcsuite/btcwallet/pull/1111) | wallet: introduce db layer interfaces | yyforyongyu | 2025-11-24 |
 | [#1115](https://github.com/btcsuite/btcwallet/pull/1115) | wallet+Makefile: move sql db to wallet/internal | GustavoStingelin | 2025-11-12 |
