@@ -1,8 +1,8 @@
 # Task delivery phases
 
 The numbered roadmap contains **176 tasks**: **28 open**, **122 done**,
-**24 superseded**, and **2 deferred**. With **214 ad hoc tasks**, that is
-**390 tracked tasks** and **336 completed** overall.
+**24 superseded**, and **2 deferred**. With **215 ad hoc tasks**, that is
+**391 tracked tasks** and **337 completed** overall.
 
 Task files own scope and dependencies; [ACTIVE.md](ACTIVE.md) owns claims and
 PRs. Tables show open dependencies only. See [AGENTS.md](AGENTS.md) for task
@@ -180,7 +180,7 @@ delivery grouping. These tasks have no current delivery phase.
 
 ## Done · 122
 
-**336 completed: 122 numbered tasks and 214 ad hoc PRs.** Each closing PR counts
+**337 completed: 122 numbered tasks and 215 ad hoc PRs.** Each closing PR counts
 once. Ad hoc entries have no task file or retrospective phase; they record
 additional delivered work, not progress against a numbered phase gate.
 
@@ -541,6 +541,7 @@ numbered roadmap; old archived task references add no separate completion.
 | [#1594](https://github.com/btcsuite/btcwallet/pull/1594) | ci: speed up check-commits job | yyforyongyu | 2026-12-08 |
 | [#1596](https://github.com/btcsuite/btcwallet/pull/1596) | wallet: read KVDB recovery addresses from the watch snapshot | GustavoStingelin | 2026-12-08 |
 | [#1598](https://github.com/btcsuite/btcwallet/pull/1598) | sqlite: serialize in-process write transactions | yyforyongyu | 2026-12-08 |
+| [#1599](https://github.com/btcsuite/btcwallet/pull/1599) | wallet: drop unconfirmed coinbase observations | GustavoStingelin | 2026-12-08 |
 
 [t329]: tasks/329-atomic-wallet-account-creation.md
 [t330]: archive/tasks/330-duplicate-wallet-create.md
