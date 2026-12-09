@@ -39,7 +39,7 @@ All open Phase 3 tasks appear here, including parked claims.
 | --- | --- | --- | --- | --- | --- |
 | [Task 329][t329] | Commit SQL wallet genesis atomically | Bug fix | 3 | Abdullahi | [#1605][pr1605] |
 | [Task 335][t335] | Validate an immutable bbolt wallet source | Migration | 3 | — | — |
-| [Task 358][t358] | Make Manager creation cancellable | Gap fix | 3 | — | — |
+| [Task 358][t358] | Make Manager creation cancellable | Gap fix | 3 | Abdullahi | [#1607][pr1607] |
 | [Task 373][t373] | Extract legacy wallet, account, and secret state | Migration | 3 | — | — |
 | [Task 374][t374] | Extract legacy transaction and sync state | Migration | 3 | — | — |
 | [Task 375][t375] | Import one legacy snapshot into SQLite | Migration | 3 | — | — |
@@ -88,3 +88,4 @@ All open Phase 3 tasks appear here, including parked claims.
 
 [pr1552]: https://github.com/btcsuite/btcwallet/pull/1552
 [pr1605]: https://github.com/btcsuite/btcwallet/pull/1605
+[pr1607]: https://github.com/btcsuite/btcwallet/pull/1607
