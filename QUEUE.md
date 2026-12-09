@@ -1,8 +1,8 @@
 # Task delivery phases
 
 The numbered roadmap contains **176 tasks**: **28 open**, **122 done**,
-**24 superseded**, and **2 deferred**. With **225 ad hoc tasks**, that is
-**401 tracked tasks** and **347 completed** overall.
+**24 superseded**, and **2 deferred**. With **226 ad hoc tasks**, that is
+**402 tracked tasks** and **348 completed** overall.
 
 Task files own scope and dependencies; [ACTIVE.md](ACTIVE.md) owns claims and
 PRs. Tables show open dependencies only. See [AGENTS.md](AGENTS.md) for task
@@ -180,7 +180,7 @@ delivery grouping. These tasks have no current delivery phase.
 
 ## Done · 122
 
-**347 completed: 122 numbered tasks and 225 ad hoc PRs.** Each closing PR counts
+**348 completed: 122 numbered tasks and 226 ad hoc PRs.** Each closing PR counts
 once. Ad hoc entries have no task file or retrospective phase; they record
 additional delivered work, not progress against a numbered phase gate.
 
@@ -552,6 +552,7 @@ numbered roadmap; old archived task references add no separate completion.
 | [#1604](https://github.com/btcsuite/btcwallet/pull/1604) | db: serve SQL account reads from memory | GustavoStingelin | 2026-12-09 |
 | [#1606](https://github.com/btcsuite/btcwallet/pull/1606) | docs: update master wallet documentation | yyforyongyu | 2026-12-09 |
 | [#1613](https://github.com/btcsuite/btcwallet/pull/1613) | docs: refresh startup sync results on master | GustavoStingelin | 2026-12-09 |
+| [#1614](https://github.com/btcsuite/btcwallet/pull/1614) | txauthor: bump wallet/txsizes to v1.4.0 | yyforyongyu | 2026-12-09 |
 
 [t329]: tasks/329-atomic-wallet-account-creation.md
 [t330]: archive/tasks/330-duplicate-wallet-create.md
