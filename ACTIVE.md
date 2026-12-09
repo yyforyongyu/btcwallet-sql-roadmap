@@ -30,6 +30,7 @@ on one line in narrow layouts. Keep them when editing a header. -->
 | [Task 494][t494] | Decode P2WSH multisig counts up to 20 in PSBT auth | Bug fix | 4 | — | — |
 | [Task 495][t495] | Design safe GC for retained failed transactions | Design | 4 | — | — |
 | [Task 496][t496] | Design wallet ChainNotifier and ChainReader contract | Design | 4 | YY | — |
+| [Task 505][t505] | Remove imported watch-only accounts | Feature | 4 | — | — |
 
 ## Remaining Later-Phase Tasks
 
@@ -77,6 +78,7 @@ All open Phase 3 tasks appear here, including parked claims.
 [t502]: tasks/502-tx-writer-benchmark.md
 [t503]: tasks/503-script-for-output-benchmark.md
 [t504]: tasks/504-account-creation-import-benchmark.md
+[t505]: tasks/505-remove-imported-watch-only-accounts.md
 
 [lnd82]: https://github.com/yyforyongyu/lnd/pull/82
 [lnd11652]: https://github.com/lightningnetwork/lnd/pull/11652

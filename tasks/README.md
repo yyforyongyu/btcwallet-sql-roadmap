@@ -1,6 +1,6 @@
 # Open task catalog
 
-The next free task number is **505**.
+The next free task number is **506**.
 
 This is a link-only catalog. Each task file owns its scope and dependencies,
 [QUEUE.md](../QUEUE.md) owns delivery phases, and
@@ -28,6 +28,8 @@ They do not consume task numbers or require task files.
   recovery targets.
 - [Task 398](398-semantic-account-recovery-targets.md): accept semantic account
   recovery targets.
+- [Task 505](505-remove-imported-watch-only-accounts.md): remove imported
+  watch-only accounts.
 
 ## Chain and synchronization
 

@@ -1,8 +1,8 @@
 # Task delivery phases
 
-The numbered roadmap contains **176 tasks**: **28 open**, **122 done**,
+The numbered roadmap contains **177 tasks**: **29 open**, **122 done**,
 **24 superseded**, and **2 deferred**. With **226 ad hoc tasks**, that is
-**402 tracked tasks** and **348 completed** overall.
+**403 tracked tasks** and **348 completed** overall.
 
 Task files own scope and dependencies; [ACTIVE.md](ACTIVE.md) owns claims and
 PRs. Tables show open dependencies only. See [AGENTS.md](AGENTS.md) for task
@@ -104,7 +104,7 @@ Modern kvdb remains supported for the current and next release.
 | [Task 477][t477] | open | PostgreSQL migration importer | Migration | Import a legacy snapshot into PostgreSQL | 374 |
 | [Task 485][t485] | open | Manager.Create legacy conversion selection | Migration | Convert legacy SQL wallets through Manager | 376, 476, 477 |
 
-## Phase 4 — Hardening · 9 open
+## Phase 4 — Hardening · 10 open
 
 Required hardening capabilities, integrity fixes, and design contracts,
 including the former Signer, Vault, and defensive-edges track (Tasks 457
@@ -121,6 +121,7 @@ and 460). Task types, scopes, and evidence requirements are unchanged.
 | [Task 494][t494] | open | PsbtManager existing-signature validation | Bug fix | Decode P2WSH multisig counts up to 20 in PSBT auth | — |
 | [Task 495][t495] | open | Wallet transaction history retention and GC policy | Design | Design safe GC for retained failed transactions | — |
 | [Task 496][t496] | open | Wallet ChainNotifier and ChainReader contract | Design | Design wallet ChainNotifier and ChainReader contract | — |
+| [Task 505][t505] | open | AccountManager imported-account removal | Feature | Remove imported watch-only accounts | — |
 
 ## Conditional route state
 
@@ -730,6 +731,7 @@ numbered roadmap; old archived task references add no separate completion.
 [t502]: tasks/502-tx-writer-benchmark.md
 [t503]: tasks/503-script-for-output-benchmark.md
 [t504]: tasks/504-account-creation-import-benchmark.md
+[t505]: tasks/505-remove-imported-watch-only-accounts.md
 
 [lnd77]: https://github.com/yyforyongyu/lnd/pull/77
 [lnd82]: https://github.com/yyforyongyu/lnd/pull/82
