@@ -1,8 +1,8 @@
 # Task delivery phases
 
 The numbered roadmap contains **176 tasks**: **28 open**, **122 done**,
-**24 superseded**, and **2 deferred**. With **218 ad hoc tasks**, that is
-**394 tracked tasks** and **340 completed** overall.
+**24 superseded**, and **2 deferred**. With **219 ad hoc tasks**, that is
+**395 tracked tasks** and **341 completed** overall.
 
 Task files own scope and dependencies; [ACTIVE.md](ACTIVE.md) owns claims and
 PRs. Tables show open dependencies only. See [AGENTS.md](AGENTS.md) for task
@@ -180,7 +180,7 @@ delivery grouping. These tasks have no current delivery phase.
 
 ## Done · 122
 
-**340 completed: 122 numbered tasks and 218 ad hoc PRs.** Each closing PR counts
+**341 completed: 122 numbered tasks and 219 ad hoc PRs.** Each closing PR counts
 once. Ad hoc entries have no task file or retrospective phase; they record
 additional delivered work, not progress against a numbered phase gate.
 
@@ -493,6 +493,7 @@ numbered roadmap; old archived task references add no separate completion.
 | [#1526](https://github.com/btcsuite/btcwallet/pull/1526) | wallet+db: add a coherent watch-set read | yyforyongyu | 2026-11-24 |
 | [#1527](https://github.com/btcsuite/btcwallet/pull/1527) | wallet,db: move block history to wallet_blocks and Wallet-scoped disconnects | yyforyongyu | 2026-11-28 |
 | [#1528](https://github.com/btcsuite/btcwallet/pull/1528) | sql: prepare Wallet-owned block history | yyforyongyu | 2026-11-26 |
+| [#1531](https://github.com/btcsuite/btcwallet/pull/1531) | ci: add opt-in SQL benchmark reporting | yyforyongyu | 2026-12-09 |
 | [#1532](https://github.com/btcsuite/btcwallet/pull/1532) | wallet: accept a KVDB opener | yyforyongyu | 2026-11-25 |
 | [#1533](https://github.com/btcsuite/btcwallet/pull/1533) | wallet+db: prepare Wallet-local rollback | yyforyongyu | 2026-11-27 |
 | [#1534](https://github.com/btcsuite/btcwallet/pull/1534) | chain: give consumers independent event streams | yyforyongyu | 2026-11-26 |
