@@ -1,8 +1,8 @@
 # Task delivery phases
 
 The numbered roadmap contains **176 tasks**: **28 open**, **122 done**,
-**24 superseded**, and **2 deferred**. With **222 ad hoc tasks**, that is
-**398 tracked tasks** and **344 completed** overall.
+**24 superseded**, and **2 deferred**. With **223 ad hoc tasks**, that is
+**399 tracked tasks** and **345 completed** overall.
 
 Task files own scope and dependencies; [ACTIVE.md](ACTIVE.md) owns claims and
 PRs. Tables show open dependencies only. See [AGENTS.md](AGENTS.md) for task
@@ -180,7 +180,7 @@ delivery grouping. These tasks have no current delivery phase.
 
 ## Done · 122
 
-**344 completed: 122 numbered tasks and 222 ad hoc PRs.** Each closing PR counts
+**345 completed: 122 numbered tasks and 223 ad hoc PRs.** Each closing PR counts
 once. Ad hoc entries have no task file or retrospective phase; they record
 additional delivered work, not progress against a numbered phase gate.
 
@@ -549,6 +549,7 @@ numbered roadmap; old archived task references add no separate completion.
 | [#1601](https://github.com/btcsuite/btcwallet/pull/1601) | wallet+db: add NewBatchAccounts and expose Wallet.Info.Name | yyforyongyu | 2026-12-08 |
 | [#1602](https://github.com/btcsuite/btcwallet/pull/1602) | wallet: speed up SQL ListTxns owned-edge lookups | Abdulkbk | 2026-12-09 |
 | [#1603](https://github.com/btcsuite/btcwallet/pull/1603) | wallet: derived-only account numbers, imported HD origins, and ChildPath removal | yyforyongyu | 2026-12-09 |
+| [#1604](https://github.com/btcsuite/btcwallet/pull/1604) | db: serve SQL account reads from memory | GustavoStingelin | 2026-12-09 |
 
 [t329]: tasks/329-atomic-wallet-account-creation.md
 [t330]: archive/tasks/330-duplicate-wallet-create.md
