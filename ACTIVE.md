@@ -37,7 +37,7 @@ All open Phase 3 tasks appear here, including parked claims.
 
 | Task             | Description | Type | Phase / track | Claimant | PR |
 | --- | --- | --- | --- | --- | --- |
-| [Task 329][t329] | Commit SQL wallet genesis atomically | Bug fix | 3 | — | — |
+| [Task 329][t329] | Commit SQL wallet genesis atomically | Bug fix | 3 | Abdullahi | [#1605][pr1605] |
 | [Task 335][t335] | Validate an immutable bbolt wallet source | Migration | 3 | — | — |
 | [Task 358][t358] | Make Manager creation cancellable | Gap fix | 3 | — | — |
 | [Task 373][t373] | Extract legacy wallet, account, and secret state | Migration | 3 | — | — |
@@ -87,3 +87,4 @@ All open Phase 3 tasks appear here, including parked claims.
 [lnd11667]: https://github.com/lightningnetwork/lnd/pull/11667
 
 [pr1552]: https://github.com/btcsuite/btcwallet/pull/1552
+[pr1605]: https://github.com/btcsuite/btcwallet/pull/1605
