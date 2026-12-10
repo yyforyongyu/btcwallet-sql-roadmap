@@ -18,12 +18,12 @@ Placement changes no task scope, dependency, claim, or PR.
 Task 487's compile proof was accepted on 2026-11-02 at pinned lnd revision
 `568016a2bc51d3d43ba3e584522282fc7ded40db`. This task-specific completion
 decision does not claim that its Wallet PoC dependencies or lnd PR #77 have
-merged. Task 470 now owns the continuing adapter work through upstream prep PRs
+merged. Task 470 carried the adapter work through upstream prep PRs
 [lnd #11652][lnd11652], [#11653][lnd11653], [#11654][lnd11654],
-[#11657][lnd11657], [#11658][lnd11658], and [#11667][lnd11667] (lnd milestone v0.22.0) plus
-[yyforyongyu/lnd #82][lnd82] (superseding the earlier `#78`–`#77` stack),
-including accepted Wallet dependencies, runtime parity, and its lnd-main merge
-gate. Runtime tests do not gate the sql-wallet-to-master merge.
+[#11657][lnd11657], [#11658][lnd11658], and [#11667][lnd11667] (lnd milestone
+v0.22.0) and completed on 2026-12-04. The lnd port merged into lnd `master` on
+2026-12-10 through [lnd #11717][lnd11717], [#11718][lnd11718], and
+[#11719][lnd11719]. Runtime tests do not gate the sql-wallet-to-master merge.
 
 ## Phase 1 — final SQL schema and lnd compilation · 0 open
 
@@ -704,7 +704,7 @@ numbered roadmap; old archived task references add no separate completion.
 [t467]: archive/tasks/467-indeterminate-commit-identity.md
 [t468]: archive/tasks/468-activate-no-chain-sync-account-creation.md
 [t469]: archive/tasks/469-sign-psbt-with-effective-keys.md
-[t470]: tasks/470-lnd-wallet-port.md
+[t470]: archive/tasks/470-lnd-wallet-port.md
 [t471]: tasks/471-three-backend-list-unspent-benchmark.md
 [t472]: tasks/472-multi-wallet-rescan-isolation-scenario.md
 [t473]: tasks/473-extract-legacy-address-script-state.md
@@ -742,13 +742,15 @@ numbered roadmap; old archived task references add no separate completion.
 [t505]: tasks/505-remove-imported-watch-only-accounts.md
 
 [lnd77]: https://github.com/yyforyongyu/lnd/pull/77
-[lnd82]: https://github.com/yyforyongyu/lnd/pull/82
 [lnd11652]: https://github.com/lightningnetwork/lnd/pull/11652
 [lnd11653]: https://github.com/lightningnetwork/lnd/pull/11653
 [lnd11654]: https://github.com/lightningnetwork/lnd/pull/11654
 [lnd11657]: https://github.com/lightningnetwork/lnd/pull/11657
 [lnd11658]: https://github.com/lightningnetwork/lnd/pull/11658
 [lnd11667]: https://github.com/lightningnetwork/lnd/pull/11667
+[lnd11717]: https://github.com/lightningnetwork/lnd/pull/11717
+[lnd11718]: https://github.com/lightningnetwork/lnd/pull/11718
+[lnd11719]: https://github.com/lightningnetwork/lnd/pull/11719
 
 [pr1303]: https://github.com/btcsuite/btcwallet/pull/1303
 [pr1307]: https://github.com/btcsuite/btcwallet/pull/1307

@@ -70,7 +70,7 @@ unmerged Wallet prerequisites remain visible and owned by Task 470.
 [t396]: 396-oldest-unused-address.md
 [t475]: 475-wallet-transaction-subscription.md
 [t478]: 478-retain-spend-confirmation-leases.md
-[t470]: ../../tasks/470-lnd-wallet-port.md
+[t470]: 470-lnd-wallet-port.md
 [lnd77]: https://github.com/yyforyongyu/lnd/pull/77
 [ci]: https://github.com/yyforyongyu/lnd/actions/runs/41404570171
 [issue64]: https://github.com/yyforyongyu/btcwallet-sql-roadmap/issues/64

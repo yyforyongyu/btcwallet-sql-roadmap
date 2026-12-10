@@ -267,11 +267,14 @@ registers `AssertExpectations` in `t.Cleanup`, do not call it again.
 - Task 357's accepted authoring work and Task 401's accepted chain interface
   and adapter work are narrow historical exceptions. They are not precedent
   for another task or permission to preserve deprecated Wallet behavior.
-- [Tasks 470](tasks/470-lnd-wallet-port.md) and
+- [Tasks 470](archive/tasks/470-lnd-wallet-port.md) and
   [487](archive/tasks/487-compile-lnd-with-managed-wallet.md) are explicit
   exceptions for lnd runtime integration and compilation, respectively.
   Task 487's compile evidence was accepted without a PR merge on 2026-11-02;
-  Task 470 owns continued adapter work and its eventual lnd-main merge.
+  Task 470 completed on 2026-12-04, and the lnd port merged into lnd `master`
+  on 2026-12-10 through [lnd #11717](https://github.com/lightningnetwork/lnd/pull/11717),
+  [#11718](https://github.com/lightningnetwork/lnd/pull/11718), and
+  [#11719](https://github.com/lightningnetwork/lnd/pull/11719).
   Ordinary Wallet fixes do not expand into lnd.
 - If the required public behavior cannot be implemented inside the allowed
   production boundary, narrow, defer, or supersede the task, or obtain an

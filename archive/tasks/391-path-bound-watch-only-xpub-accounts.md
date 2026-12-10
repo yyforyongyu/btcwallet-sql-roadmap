@@ -127,4 +127,4 @@ or kvdb path.
 [t395]: 395-key-only-locator-allocation.md
 [t463]: ../../tasks/463-path-bound-utxo-identity-itests.md
 [t464]: ../../tasks/464-no-chain-sync-account-query-itests.md
-[t470]: ../../tasks/470-lnd-wallet-port.md
+[t470]: 470-lnd-wallet-port.md

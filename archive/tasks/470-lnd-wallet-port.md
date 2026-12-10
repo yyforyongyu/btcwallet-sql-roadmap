@@ -124,40 +124,45 @@ checks pass. Required gaps are resolved through linked owners, existing
 modes still work, and no required behavior is left behind merely as a new
 task. No ADR is required.
 
-[t331]: ../archive/tasks/331-manager-wallet-lifecycle.md
-[t343]: ../archive/tasks/343-exact-account-creation.md
-[t344]: ../archive/tasks/344-bulk-address-allocation.md
-[t346]: ../archive/tasks/346-psbt-funding-metadata.md
-[t356]: ../archive/tasks/356-defer-change-script-allocation.md
-[t406]: ../archive/tasks/406-psbt-funding-lease-release.md
-[t474]: ../archive/tasks/474-authored-change-watch.md
-[t376]: 376-orchestrate-legacy-conversion.md
-[t390]: ../archive/tasks/390-custom-scope-account-creation.md
-[t391]: ../archive/tasks/391-path-bound-watch-only-xpub-accounts.md
-[t395]: ../archive/tasks/395-key-only-locator-allocation.md
-[t396]: ../archive/tasks/396-oldest-unused-address.md
-[t412]: ../archive/tasks/412-transaction-invalidation.md
-[t430]: ../archive/tasks/430-account-query-itests.md
-[t441]: ../archive/tasks/441-signer-derivation-ecdh-itests.md
-[t442]: ../archive/tasks/442-signer-signing-itests.md
-[t443]: ../archive/tasks/443-unsafe-signer-itests.md
-[t447]: ../archive/tasks/447-psbt-workflow-scenario.md
-[t461]: ../archive/tasks/461-address-batch-itests.md
-[t465]: ../archive/tasks/465-new-address-result-itests.md
-[t466]: ../archive/tasks/466-oldest-unused-address-itests.md
-[t468]: ../archive/tasks/468-activate-no-chain-sync-account-creation.md
+## Outcome
 
-[t475]: ../archive/tasks/475-wallet-transaction-subscription.md
-[t478]: ../archive/tasks/478-retain-spend-confirmation-leases.md
-[t479]: ../archive/tasks/479-mix-imported-xpub-accounts.md
-[t480]: ../archive/tasks/480-own-raw-imports-in-one-wallet.md
-[t481]: ../archive/tasks/481-persist-imported-account-address-schema.md
-[t482]: ../archive/tasks/482-fund-imported-inputs-without-origin.md
-[t483]: ../archive/tasks/483-preserve-labels-on-chain-replay.md
-[t484]: ../archive/tasks/484-align-authoring-confirmation-height.md
-[t485]: 485-convert-legacy-sql-wallets-through-manager.md
+Completed on 2026-12-04. The lnd port merged into lnd `master` on 2026-12-10
+through [lnd #11717][lnd11717], [#11718][lnd11718], and [#11719][lnd11719].
 
-[t487]: ../archive/tasks/487-compile-lnd-with-managed-wallet.md
+[t331]: 331-manager-wallet-lifecycle.md
+[t343]: 343-exact-account-creation.md
+[t344]: 344-bulk-address-allocation.md
+[t346]: 346-psbt-funding-metadata.md
+[t356]: 356-defer-change-script-allocation.md
+[t406]: 406-psbt-funding-lease-release.md
+[t474]: 474-authored-change-watch.md
+[t376]: ../../tasks/376-orchestrate-legacy-conversion.md
+[t390]: 390-custom-scope-account-creation.md
+[t391]: 391-path-bound-watch-only-xpub-accounts.md
+[t395]: 395-key-only-locator-allocation.md
+[t396]: 396-oldest-unused-address.md
+[t412]: 412-transaction-invalidation.md
+[t430]: 430-account-query-itests.md
+[t441]: 441-signer-derivation-ecdh-itests.md
+[t442]: 442-signer-signing-itests.md
+[t443]: 443-unsafe-signer-itests.md
+[t447]: 447-psbt-workflow-scenario.md
+[t461]: 461-address-batch-itests.md
+[t465]: 465-new-address-result-itests.md
+[t466]: 466-oldest-unused-address-itests.md
+[t468]: 468-activate-no-chain-sync-account-creation.md
+
+[t475]: 475-wallet-transaction-subscription.md
+[t478]: 478-retain-spend-confirmation-leases.md
+[t479]: 479-mix-imported-xpub-accounts.md
+[t480]: 480-own-raw-imports-in-one-wallet.md
+[t481]: 481-persist-imported-account-address-schema.md
+[t482]: 482-fund-imported-inputs-without-origin.md
+[t483]: 483-preserve-labels-on-chain-replay.md
+[t484]: 484-align-authoring-confirmation-height.md
+[t485]: ../../tasks/485-convert-legacy-sql-wallets-through-manager.md
+
+[t487]: 487-compile-lnd-with-managed-wallet.md
 [wallet-poc]: https://github.com/yyforyongyu/btcwallet/tree/poc-470-combined
 [lnd-poc]: https://github.com/yyforyongyu/lnd/tree/poc-470-lnd-gaps
 [issue64]: https://github.com/yyforyongyu/btcwallet-sql-roadmap/issues/64
@@ -173,3 +178,6 @@ task. No ADR is required.
 [lnd11658]: https://github.com/lightningnetwork/lnd/pull/11658
 [lnd11666]: https://github.com/lightningnetwork/lnd/pull/11666
 [lnd11667]: https://github.com/lightningnetwork/lnd/pull/11667
+[lnd11717]: https://github.com/lightningnetwork/lnd/pull/11717
+[lnd11718]: https://github.com/lightningnetwork/lnd/pull/11718
+[lnd11719]: https://github.com/lightningnetwork/lnd/pull/11719

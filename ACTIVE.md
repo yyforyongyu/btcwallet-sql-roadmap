@@ -80,14 +80,6 @@ All open Phase 3 tasks appear here, including parked claims.
 [t504]: tasks/504-account-creation-import-benchmark.md
 [t505]: tasks/505-remove-imported-watch-only-accounts.md
 
-[lnd82]: https://github.com/yyforyongyu/lnd/pull/82
-[lnd11652]: https://github.com/lightningnetwork/lnd/pull/11652
-[lnd11653]: https://github.com/lightningnetwork/lnd/pull/11653
-[lnd11654]: https://github.com/lightningnetwork/lnd/pull/11654
-[lnd11657]: https://github.com/lightningnetwork/lnd/pull/11657
-[lnd11658]: https://github.com/lightningnetwork/lnd/pull/11658
-[lnd11667]: https://github.com/lightningnetwork/lnd/pull/11667
-
 [pr1552]: https://github.com/btcsuite/btcwallet/pull/1552
 [pr1605]: https://github.com/btcsuite/btcwallet/pull/1605
 [pr1607]: https://github.com/btcsuite/btcwallet/pull/1607
