@@ -1,8 +1,8 @@
 # Task delivery phases
 
 The numbered roadmap contains **177 tasks**: **29 open**, **122 done**,
-**24 superseded**, and **2 deferred**. With **233 ad hoc tasks**, that is
-**410 tracked tasks** and **355 completed** overall.
+**24 superseded**, and **2 deferred**. With **234 ad hoc tasks**, that is
+**411 tracked tasks** and **356 completed** overall.
 
 Task files own scope and dependencies; [ACTIVE.md](ACTIVE.md) owns claims and
 PRs. Tables show open dependencies only. See [AGENTS.md](AGENTS.md) for task
@@ -181,7 +181,7 @@ delivery grouping. These tasks have no current delivery phase.
 
 ## Done · 122
 
-**355 completed: 122 numbered tasks and 233 ad hoc PRs.** Each closing PR counts
+**356 completed: 122 numbered tasks and 234 ad hoc PRs.** Each closing PR counts
 once. Ad hoc entries have no task file or retrospective phase; they record
 additional delivered work, not progress against a numbered phase gate.
 
@@ -553,6 +553,7 @@ numbered roadmap; old archived task references add no separate completion.
 | [#1603](https://github.com/btcsuite/btcwallet/pull/1603) | wallet: derived-only account numbers, imported HD origins, and ChildPath removal | yyforyongyu | 2026-12-09 |
 | [#1604](https://github.com/btcsuite/btcwallet/pull/1604) | db: serve SQL account reads from memory | GustavoStingelin | 2026-12-09 |
 | [#1606](https://github.com/btcsuite/btcwallet/pull/1606) | docs: update master wallet documentation | yyforyongyu | 2026-12-09 |
+| [#1608](https://github.com/btcsuite/btcwallet/pull/1608) | release: prepare v0.19.0 release notes, CI Go version, and version bump | yyforyongyu | 2026-12-10 |
 | [#1610](https://github.com/btcsuite/btcwallet/pull/1610) | wallet+db: batch initial imported account creation | yyforyongyu | 2026-12-09 |
 | [#1611](https://github.com/btcsuite/btcwallet/pull/1611) | ci+wallet+bwtest: speed up PR CI across tests, harnesses, and workflows | yyforyongyu | 2026-12-10 |
 | [#1612](https://github.com/btcsuite/btcwallet/pull/1612) | bench+ci: fail fast on missing fixtures and refresh v1 pin | yyforyongyu | 2026-12-10 |
