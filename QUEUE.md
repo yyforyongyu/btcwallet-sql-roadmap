@@ -1,8 +1,8 @@
 # Task delivery phases
 
 The numbered roadmap contains **177 tasks**: **29 open**, **122 done**,
-**24 superseded**, and **2 deferred**. With **234 ad hoc tasks**, that is
-**411 tracked tasks** and **356 completed** overall.
+**24 superseded**, and **2 deferred**. With **240 ad hoc tasks**, that is
+**417 tracked tasks** and **362 completed** overall.
 
 Task files own scope and dependencies; [ACTIVE.md](ACTIVE.md) owns claims and
 PRs. Tables show open dependencies only. See [AGENTS.md](AGENTS.md) for task
@@ -183,7 +183,7 @@ delivery grouping. These tasks have no current delivery phase.
 
 ## Done · 122
 
-**356 completed: 122 numbered tasks and 234 ad hoc PRs.** Each closing PR counts
+**362 completed: 122 numbered tasks and 240 ad hoc PRs.** Each closing PR counts
 once. Ad hoc entries have no task file or retrospective phase; they record
 additional delivered work, not progress against a numbered phase gate.
 
@@ -564,6 +564,12 @@ numbered roadmap; old archived task references add no separate completion.
 | [#1615](https://github.com/btcsuite/btcwallet/pull/1615) | build: use tagged wtxmgr, txsizes, and txauthor modules | yyforyongyu | 2026-12-09 |
 | [#1616](https://github.com/btcsuite/btcwallet/pull/1616) | docs: refresh read benchmark results on master | GustavoStingelin | 2026-12-10 |
 | [#1618](https://github.com/btcsuite/btcwallet/pull/1618) | wallet+db: tune GetTx and maintained KVDB UTXO reads | yyforyongyu | 2026-12-10 |
+| [#1621](https://github.com/btcsuite/btcwallet/pull/1621) | multi: watch held outpoints for spends on neutrino | Roasbeef | 2026-12-11 |
+| [#1622](https://github.com/btcsuite/btcwallet/pull/1622) | build: bump neutrino to master | Roasbeef | 2026-12-11 |
+| [#1624](https://github.com/btcsuite/btcwallet/pull/1624) | chain: fetch pruned blocks from peers during wallet catch-up | Roasbeef | 2026-12-11 |
+| [#1626](https://github.com/btcsuite/btcwallet/pull/1626) | kvdb: reject unmined spends of confirmed-spent wallet outputs | Roasbeef | 2026-12-11 |
+| [#1629](https://github.com/btcsuite/btcwallet/pull/1629) | wallet: retry sync after a block event buffer overflow instead of stopping | Roasbeef | 2026-12-11 |
+| [#1630](https://github.com/btcsuite/btcwallet/pull/1630) | kvdb: read legacy zero imported fingerprints as known | Roasbeef | 2026-12-11 |
 
 [t329]: tasks/329-atomic-wallet-account-creation.md
 [t330]: archive/tasks/330-duplicate-wallet-create.md
