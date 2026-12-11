@@ -1,19 +1,20 @@
 # Task delivery phases
 
-The numbered roadmap contains **177 tasks**: **29 open**, **122 done**,
-**24 superseded**, and **2 deferred**. With **234 ad hoc tasks**, that is
-**411 tracked tasks** and **356 completed** overall.
+The numbered roadmap contains **178 tasks**: **30 open**, **122 done**,
+**24 superseded**, and **2 deferred**. With **235 ad hoc tasks**, that is
+**413 tracked tasks** and **357 completed** overall.
 
 Task files own scope and dependencies; [ACTIVE.md](ACTIVE.md) owns claims and
 PRs. Tables show open dependencies only. See [AGENTS.md](AGENTS.md) for task
 completion and ad hoc accounting.
 
-The active focus includes Phases 1, 2A, 2B, and 4.
-The completion goal includes both Phase 2 tracks, which may advance in
-parallel as dependencies allow.
-Phase 3 and 4 work may proceed during Phase 2 if already underway or
-approved by its owner.
-Placement changes no task scope, dependency, claim, or PR.
+With `sql-wallet` merged into `btcsuite/btcwallet` `master` on 2026-12-09 and
+the `lnd` port merged into `lightningnetwork/lnd` `master` on 2026-12-10, Phases
+1, 2A, 2B, and 3 are closed (`0 open`), all remaining open tasks are
+consolidated in Phase 4, and every open numbered task is active in
+[ACTIVE.md](ACTIVE.md). Historical phase numbers on `Done` and `Superseded`
+entries remain unchanged. Placement changes no task scope, dependency, claim, or
+PR.
 
 Task 487's compile proof was accepted on 2026-11-02 at pinned lnd revision
 `568016a2bc51d3d43ba3e584522282fc7ded40db`. This task-specific completion
@@ -25,72 +26,50 @@ v0.22.0) and completed on 2026-12-04. The lnd port merged into lnd `master` on
 2026-12-10 through [lnd #11717][lnd11717], [#11718][lnd11718], and
 [#11719][lnd11719], which carry the work of [yyforyongyu/lnd #82][lnd82]
 (closed as done on 2026-12-11).
-Runtime tests do not gate the sql-wallet-to-master merge.
 
 ## Phase 1 — final SQL schema and lnd compilation · 0 open
 
-Finish the accepted SQL account, import, and lease schema changes. Retain the
-existing SQL file organization and migration loader, and verify fresh creation
-and unchanged reopen on SQLite and PostgreSQL. Include proposed schema changes
-in this gate once accepted for shipping. Build lnd against the maintained
-Wallet. Task 470 owns the runtime itest gate for lnd adoption. Keep already
-assigned Phase 1 work, including its focused public tests.
-
-Finish Phase 1 before merging `sql-wallet` into `master`. Later data conversion
-targets this final schema; it does not require a post-merge
-schema upgrade.
-
-The initial port keeps Task 331's non-contextual Create signature and safe
-shutdown draining. Contextual creation follows atomic genesis in Phase 3.
-
-Keep the complete prerequisite closure. Task 395 reuses Task 344's durable
-child allocation for `AllocateNextKey`; it does not depend on Task 396's
-receiving-address semantics. Task 402 establishes btcd/bitcoind watches from
-Wallet facts, without a ledger or completion flags. Lost required readiness
-stops the Manager; Neutrino fixes and cache optimization remain out of scope.
+Completed prior to merging `sql-wallet` into `master`: accepted SQL account,
+import, and lease schema changes, fresh creation and unchanged reopen across
+SQLite and PostgreSQL using the existing migration loader, and `lnd` compilation
+against the maintained Wallet.
 
 | Task | Status | Component | Type | Outcome | Open dependencies |
 | --- | --- | --- | --- | --- | --- |
 
 ## Phase 2A — bugs and gaps · 0 open
 
-Prioritize correctness failures that block normal supported operation,
-including Manager fan-out; then address the remaining known bugs and gaps.
-This is a prioritized backlog, not a blanket gate for starting the lnd port.
-Task 410 owns the ordering investigation and graph correction required by
-Task 454's isolation policy; a separate integrity ADR is not a gate.
+Completed pre-merge correctness and contract fixes across Manager fan-out,
+storage transaction isolation, authoring, signing, and synchronization.
 
 | Task | Status | Component | Type | Outcome | Open dependencies |
 | --- | --- | --- | --- | --- | --- |
 
-## Phase 2B — verification · 8 open
+## Phase 2B — verification · 0 open
 
-Integration tests, scenarios, compatibility, and benchmarks run alongside 2A.
-Reuse existing component proofs; scenarios own distinct public handoffs.
-Final-contract suites retain their required production prerequisites,
-including later-phase features.
-Benchmarks remain required performance measurements under the
-[scoped execution exception](AGENTS.md#scope-rules). Reuse the SQL fixtures
-from [PR #1448][pr1448] in `wallet/bench`, run matched cases in Docker, and keep
-concise records with profiles in btcwallet's `docs/developer/benchmark/`.
+Completed pre-merge integration tests, multi-Wallet scenarios, compatibility
+suites, startup sync benchmarks, and core read benchmarks. Remaining write,
+signing, and lease-listing SQL benchmarks now live in Phase 4.
 
 | Task | Status | Component | Type | Outcome | Open dependencies |
 | --- | --- | --- | --- | --- | --- |
-| [Task 497][t497] | open | wallet TxPublisher benchmarks | Benchmark | Measure Broadcast performance | — |
-| [Task 498][t498] | open | wallet AddressManager benchmarks | Benchmark | Measure NewAddress and AllocateNextKey performance | — |
-| [Task 499][t499] | open | wallet UtxoManager benchmarks | Benchmark | Measure UTXO lease lifecycle performance | — |
-| [Task 500][t500] | open | wallet TxCreator and PsbtManager benchmarks | Benchmark | Measure CreateTransaction and FundPsbt performance | — |
-| [Task 501][t501] | open | wallet Signer and PsbtManager benchmarks | Benchmark | Measure Signer and SignPsbt performance | — |
-| [Task 502][t502] | open | wallet TxWriter benchmarks | Benchmark | Measure LabelTx and DeleteUnconfirmedTx performance | — |
-| [Task 503][t503] | open | wallet AddressManager benchmarks | Benchmark | Measure ScriptForOutput performance | — |
-| [Task 504][t504] | open | wallet AccountManager benchmarks | Benchmark | Measure NewAccount and ImportAccount performance | — |
 
-## Phase 3 — legacy-to-native SQL migration · 11 open
+## Phase 3 — legacy-to-native SQL migration · 0 open
 
-Validate and extract immutable bbolt and legacy SQL sources, import into
-native SQLite or PostgreSQL, then expose verified conversion. Atomic genesis
-and contextual Create remain prerequisites.
-Modern kvdb remains supported for the current and next release.
+Consolidated into Phase 4 after the `sql-wallet` and `lnd` merges so all
+remaining post-merge delivery sits in the final phase.
+
+| Task | Status | Component | Type | Outcome | Open dependencies |
+| --- | --- | --- | --- | --- | --- |
+
+## Phase 4 — post-merge hardening, benchmarks, and migration · 30 open
+
+All remaining open tasks on `master`: post-merge hardening fixes, features, and
+design contracts; remaining SQL write, signing, and lease-listing benchmarks
+under the [scoped execution exception](AGENTS.md#scope-rules) reusing
+[PR #1448][pr1448] fixtures in `wallet/bench`; and legacy bbolt/SQL-to-native
+SQL migration gated by atomic genesis and contextual `Manager.Create`. Task
+types, scopes, dependencies, and evidence requirements are unchanged.
 
 | Task | Status | Component | Type | Outcome | Open dependencies |
 | --- | --- | --- | --- | --- | --- |
@@ -101,29 +80,29 @@ Modern kvdb remains supported for the current and next release.
 | [Task 374][t374] | open | Legacy migration transaction and sync extraction | Migration | Extract legacy transaction and sync state | 473 |
 | [Task 375][t375] | open | SQLite migration importer | Migration | Import one legacy snapshot into SQLite | 374 |
 | [Task 376][t376] | open | Manager.Create legacy conversion mode | Migration | Convert a legacy wallet through Manager.Create | 358, 375 |
+| [Task 397][t397] | open | ADR 0004 targeted-recovery contract | Design | Define semantic-account recovery targets | — |
+| [Task 398][t398] | open | Controller and Syncer recovery account selection | Gap fix | Validate semantic account recovery targets synchronously | 397 |
+| [Task 411][t411] | open | Wallet-owned SQL transaction ingestion | Bug fix | Refuse stored unconfirmed children of terminal parents at SQL activation | — |
+| [Task 426][t426] | open | Manager Wallet publication and SQL TxStore amount validation | Bug fix | Validate persisted transaction output aggregates | — |
+| [Task 457][t457] | open | Manager Start and process-local database ownership | Feature | Enforce one process-local Manager per database | — |
 | [Task 473][t473] | open | Legacy migration address and script extraction | Migration | Extract legacy address and script state | 373 |
 | [Task 476][t476] | open | Legacy migration source adapter | Migration | Read legacy SQL walletdb sources | 374 |
 | [Task 477][t477] | open | PostgreSQL migration importer | Migration | Import a legacy snapshot into PostgreSQL | 374 |
 | [Task 485][t485] | open | Manager.Create legacy conversion selection | Migration | Convert legacy SQL wallets through Manager | 376, 476, 477 |
-
-## Phase 4 — Hardening · 10 open
-
-Required hardening capabilities, integrity fixes, and design contracts,
-including the former Signer, Vault, and defensive-edges track (Tasks 457
-and 460). Task types, scopes, and evidence requirements are unchanged.
-
-| Task | Status | Component | Type | Outcome | Open dependencies |
-| --- | --- | --- | --- | --- | --- |
-| [Task 397][t397] | open | ADR 0004 targeted-recovery contract | Design | Define semantic-account recovery targets | — |
-| [Task 398][t398] | open | Controller and Syncer recovery account selection | Gap fix | Accept semantic account recovery targets | 397 |
-| [Task 411][t411] | open | Wallet-owned SQL transaction ingestion | Bug fix | Refuse stored unconfirmed children of terminal parents at SQL activation | — |
-| [Task 426][t426] | open | Manager Wallet publication and SQL TxStore amount validation | Bug fix | Validate persisted transaction output aggregates | — |
-| [Task 457][t457] | open | Manager Start and process-local database ownership | Feature | Enforce one process-local Manager per database | — |
 | [Task 493][t493] | open | TxReader public fee contract | Feature | Distinguish unknown transaction fees from known zero fees | — |
 | [Task 494][t494] | open | PsbtManager existing-signature validation | Bug fix | Decode P2WSH multisig counts up to 20 in PSBT auth | — |
 | [Task 495][t495] | open | Wallet transaction history retention and GC policy | Design | Design safe GC for retained failed transactions | — |
 | [Task 496][t496] | open | Wallet ChainNotifier and ChainReader contract | Design | Design wallet ChainNotifier and ChainReader contract | — |
+| [Task 497][t497] | open | wallet TxPublisher benchmarks | Benchmark | Measure Broadcast performance | — |
+| [Task 498][t498] | open | wallet AddressManager benchmarks | Benchmark | Measure NewAddress and AllocateNextKey performance | — |
+| [Task 499][t499] | open | wallet UtxoManager benchmarks | Benchmark | Measure LeaseOutput and ReleaseOutput performance | — |
+| [Task 500][t500] | open | wallet TxCreator and PsbtManager benchmarks | Benchmark | Measure CreateTransaction and FundPsbt performance | — |
+| [Task 501][t501] | open | wallet Signer and PsbtManager benchmarks | Benchmark | Measure Signer and SignPsbt performance | — |
+| [Task 502][t502] | open | wallet TxWriter benchmarks | Benchmark | Measure LabelTx and DeleteUnconfirmedTx performance | — |
+| [Task 503][t503] | open | wallet AddressManager benchmarks | Benchmark | Measure ScriptForOutput performance | — |
+| [Task 504][t504] | open | wallet AccountManager benchmarks | Benchmark | Measure NewAccount and ImportAccount performance | — |
 | [Task 505][t505] | open | AccountManager imported-account removal | Feature | Remove imported watch-only accounts | — |
+| [Task 506][t506] | open | wallet UtxoManager benchmarks | Benchmark | Measure ListLeasedOutputs performance | — |
 
 ## Conditional route state
 
@@ -183,7 +162,7 @@ delivery grouping. These tasks have no current delivery phase.
 
 ## Done · 122
 
-**356 completed: 122 numbered tasks and 234 ad hoc PRs.** Each closing PR counts
+**357 completed: 122 numbered tasks and 235 ad hoc PRs.** Each closing PR counts
 once. Ad hoc entries have no task file or retrospective phase; they record
 additional delivered work, not progress against a numbered phase gate.
 
@@ -324,7 +303,8 @@ One PR per row, sorted by PR number. Author is recorded for attribution, not
 eligibility. Historical task notes remain evidence, not extra counted rows.
 
 Backfilled on 2026-09-12 from all 153 GitHub PRs marked merged with base
-`sql-wallet`, without a date or author filter. The other 40 PRs are already
+`sql-wallet`, without a date or author filter, and continued on `master` after
+`sql-wallet` merged on 2026-12-09. The other 40 backfilled PRs are already
 counted in the numbered table above. This includes work predating the current
 numbered roadmap; old archived task references add no separate completion.
 
@@ -564,6 +544,7 @@ numbered roadmap; old archived task references add no separate completion.
 | [#1615](https://github.com/btcsuite/btcwallet/pull/1615) | build: use tagged wtxmgr, txsizes, and txauthor modules | yyforyongyu | 2026-12-09 |
 | [#1616](https://github.com/btcsuite/btcwallet/pull/1616) | docs: refresh read benchmark results on master | GustavoStingelin | 2026-12-10 |
 | [#1618](https://github.com/btcsuite/btcwallet/pull/1618) | wallet+db: tune GetTx and maintained KVDB UTXO reads | yyforyongyu | 2026-12-10 |
+| [#1622](https://github.com/btcsuite/btcwallet/pull/1622) | build: bump neutrino to master | Roasbeef | 2026-12-11 |
 
 [t329]: tasks/329-atomic-wallet-account-creation.md
 [t330]: archive/tasks/330-duplicate-wallet-create.md
@@ -742,6 +723,7 @@ numbered roadmap; old archived task references add no separate completion.
 [t503]: tasks/503-script-for-output-benchmark.md
 [t504]: tasks/504-account-creation-import-benchmark.md
 [t505]: tasks/505-remove-imported-watch-only-accounts.md
+[t506]: tasks/506-list-leased-outputs-benchmark.md
 
 [lnd77]: https://github.com/yyforyongyu/lnd/pull/77
 [lnd82]: https://github.com/yyforyongyu/lnd/pull/82

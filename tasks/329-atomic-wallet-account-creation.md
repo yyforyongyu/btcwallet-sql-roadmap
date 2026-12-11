@@ -10,13 +10,14 @@ Dependencies: **[Task 332][t332], [Task 337][t337], [Task 345][t345],
 ## Rationale
 
 SQL wallet rows, encrypted secrets, sync state, and canonical default
-private-root account-zero creation now commit atomically via
-`keyvault.CreateWalletSecrets` and `CreateWalletWithOps`. However, at
-`sql-wallet` revision `3631b3a94`, `Manager.Create` still invokes
-`importInitialAccounts` after `createWallet` returns and `CreateWalletWithOps`
-commits when creating `ModeShell` wallets with `InitialAccounts`.
-A definite account-creation failure during shell genesis can therefore leave
-a committed wallet without the initial accounts its create request promised.
+private-root account-zero creation commit atomically via
+`keyvault.CreateWalletSecrets` and `CreateWalletWithOps`. On `master`, merged
+[PR #1610][pr1610] batches `ModeShell` `InitialAccounts` into one
+`CreateImportedAccounts` write, yet `Manager.Create` still invokes
+`importInitialAccounts` as a separate SQL operation after `createWallet` and
+`CreateWalletWithOps` commit. A definite account-creation failure during shell
+genesis therefore leaves a committed wallet without the initial accounts its
+create request promised.
 
 ## Details
 
@@ -28,23 +29,26 @@ a committed wallet without the initial accounts its create request promised.
 - Extend `CreateWalletWithOps` and its backend queries so `ModeShell`
   `InitialAccounts` insert inside the same atomic SQL tx as the wallet,
   encrypted wallet secrets, sync state, key scopes, encrypted account secrets,
-  immutable `NoChainSync` values, and checked `next_account_number` cursors.
+  immutable `NoChainSync` values, and derived-only `next_account_number`
+  cursors.
 - Retain atomic canonical default account-zero creation (`NoChainSync=false`,
   `next_account_number=1`) for supported private-root requests in that same
   SQL genesis boundary.
-- Preserve the current shared `ImportAccountParams` semantics for shell
-  initial accounts, including declared path-bound numbers, fingerprints,
-  per-account schemas, and SQL `NoChainSync`. Numberless imports do not advance
-  a numbered cursor; declared numbers advance it under the existing rule.
-  PRs #1408 and #1409 already provide these shapes; atomic genesis must not
-  narrow them or add another public import input.
-- Keep derivation and encryption outside the SQL transaction. The transaction
+- Preserve the current `master` `ImportAccountParams` semantics for shell
+  initial accounts established by PRs #1408, #1409, and [#1603][pr1603],
+  including `MasterHDFingerprint`, hardened depth-3 BIP-44 child account numbers
+  (or numberless `NULL` when no hardened depth-3 index exists), per-account
+  schemas, and SQL `NoChainSync`. Under [#1603][pr1603],
+  `key_scopes.next_account_number` tracks wallet-derived accounts only, so
+  imported shell accounts never advance `next_account_number`. Atomic genesis
+  must not narrow these request shapes or add another public import input.
+- Keep derivation and encryption outside the SQL write tx. The write tx
   receives only prepared ciphertext and public persistence facts.
 - Treat every definite insertion or commit failure as failure of the complete
   genesis operation. It must leave no wallet, secret, sync, scope, account, or
   cursor artifact.
 - Assemble and publish the Wallet in `Manager.wallets` only after the complete
-  transaction commits and runtime assembly succeeds. A definite genesis
+  write tx commits and runtime assembly succeeds. A definite genesis
   failure must leave no cached Wallet.
 - Keep modern-kvdb creation parity outside this SQL genesis task. Preserve its
   maintained behavior; deferred [Task 353][t353] does not authorize its removal.
@@ -82,9 +86,10 @@ Manager for runtime assembly and cache publication after the tx succeeds.
   wallet to prove the promised account set, `NoChainSync` values, and cursors.
 - Retain private-root fixtures proving each canonical scope contains account
   zero with cursor one and `NoChainSync=false`. Shell fixtures cover both
-  inferred numberless and declared numbered imports, per-account schema
-  overrides, and both SQL `NoChainSync` values. Reopen preserves every
-  accepted identity and policy; cursors follow the existing numbered rules.
+  numberless and depth-3 hardened BIP-44 numbered imports, master HD
+  fingerprints, per-account schema overrides, and both SQL `NoChainSync`
+  values. Reopen preserves every accepted identity and policy, with
+  `next_account_number` remaining derived-only (`0` on fresh shell scopes).
 - Manager fault injection proves no Wallet is cached after a definite backend
   failure and publication occurs only after committed genesis and successful
   runtime assembly.
@@ -98,8 +103,8 @@ Manager for runtime assembly and cache publication after the tx succeeds.
   supported create request.
 - A definite failure leaves no SQL artifact and publishes no Wallet.
 - Reopened wallets expose the exact promised account set, schemas, policies,
-  and checked scope cursors on both SQL dialects. Atomic genesis preserves the
-  current accepted initial-import request shapes.
+  and derived-only scope cursors on both SQL dialects. Atomic genesis preserves
+  the current accepted initial-import request shapes.
 - The PR contains no modern-kvdb, manifest, replay, generic-lock, or unrelated
   public API work.
 
@@ -114,3 +119,5 @@ Manager for runtime assembly and cache publication after the tx succeeds.
 [t391]: ../archive/tasks/391-path-bound-watch-only-xpub-accounts.md
 [t468]: ../archive/tasks/468-activate-no-chain-sync-account-creation.md
 [t481]: ../archive/tasks/481-persist-imported-account-address-schema.md
+[pr1603]: https://github.com/btcsuite/btcwallet/pull/1603
+[pr1610]: https://github.com/btcsuite/btcwallet/pull/1610

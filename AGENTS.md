@@ -27,16 +27,14 @@ remains the only authority for live state.
 Use these terms precisely:
 
 - **Active** means current-focus work listed under ACTIVE's `Active Tasks`.
-  Include every open task in Phases 1, 2A, 2B, and 4, including stacked
-  work with open hard dependencies. List every open
-  Phase 3 task under `Remaining Later-Phase Tasks`, including parked claims.
-  QUEUE's start gates still apply.
+  With `sql-wallet` and the `lnd` port merged, Phase 4 owns all remaining open
+  tasks, and every open numbered task appears in `Active Tasks`, including
+  stacked work with open hard dependencies.
 - **Claimed** records the intended owner. A task may be claimed before its
-  dependencies finish and therefore may be claimed without being active.
+  dependencies finish.
 - **In progress** means implementation has started. Represent it with both a
   claimant and linked PR. Open dependencies do not remove a stacked task from
-  current focus. Later-phase PRs may remain parked. Open draft PRs early to
-  record every stack layer.
+  current focus. Open draft PRs early to record every stack layer.
 - **Complete** means the implementation PR is merged, or a required design or
   ADR task is accepted and merged. Task 487 is the explicit compile-proof
   exception recorded in its archived completion decision.
@@ -46,10 +44,10 @@ task in its full transitive open dependency chain at the same time is
 recommended for clear ownership, but is not required. A claimed task may have
 unclaimed prerequisites. When assigning a chain, use the dependent task's
 claimant by default; an existing or explicitly coordinated different claimant
-may remain. Chain assignment does not make a prerequisite active or in
-progress. Hard dependencies control merge order and completion, not when
-implementation may start. A claim, active status, review approval, passing CI,
-or an open prerequisite PR is not completion.
+may remain. Chain assignment does not make a prerequisite in progress. Hard
+dependencies control merge order and completion, not when implementation may
+start. A claim, active status, review approval, passing CI, or an open
+prerequisite PR is not completion.
 
 Each developer may have one independent task or one coherent dependency stack
 in progress at a time. Give every task in a stack its own branch, PR, claimant,
@@ -65,11 +63,10 @@ task per PR and merge the stack bottom-up; a dependent PR must not merge before
 all of its hard dependencies. Stacking needs no special approval and does not
 require the prerequisite contract to be frozen.
 
-Refresh ACTIVE's task lists whenever a claim, task phase, or task status
-changes. Include every open numbered task exactly once. Preserve claimants
-and PRs, and sort each list by QUEUE phase/track then task number. Keep
-section descriptions to one sentence. QUEUE and the task files own
-dependency details.
+Refresh ACTIVE's `Active Tasks` table whenever a claim, task phase, or task
+status changes. Include every open numbered task exactly once. Preserve
+claimants and PRs, and sort by QUEUE phase/track then task number. Keep section
+descriptions to one sentence. QUEUE and the task files own dependency details.
 
 ## Task types and priority
 
@@ -113,26 +110,15 @@ of hard edges. Consumer adoption owns its required verification; equivalent
 focused evidence may satisfy it without waiting for a named test task to
 merge. Preserve production prerequisites when removing a test-only edge.
 
-Phase 1 owns the final SQL schema, public APIs needed by the initial lnd
-adapter, and a buildable lnd cutover. Keep their transitive open prerequisite
-closure here, with honest primary types. Retain already claimed Phase 1 tasks
-when regrouping; unclaimed standalone verification may follow in Phase 2B.
-Keep a Design or Refactor prerequisite only when the current boundary cannot
-safely deliver that contract without it; otherwise remove the hard edge and
-defer the follow-up. Do not pull optional features forward to complete a test
-matrix, or prescribe private architecture merely to stabilize a public API.
-
-Before merging sql-wallet into master, Phase 1 must finish its planned schema
-changes, verify fresh creation and unchanged reopen on both SQL backends using
-the existing loader, and prove that lnd compiles against the maintained Wallet.
-Keep the existing SQL file organization; consolidation is not a merge gate.
-The pre-claim gap check precedes lnd's compile cutover. Full lnd runtime and
-itest parity remain Task 470's separate merge gate. Phases 1, 2A, 2B, and 4
-are active. Both Phase 2 tracks may advance in parallel as dependencies
-permit. Phase 3 migration may overlap them. Integration and migration
-retain their concrete fixes and behavioral gates, not blanket test-task or
-benchmark completion.
-Regrouping does not change task scope, dependencies, or requirements.
+Phases 1, 2A, and pre-merge 2B verification completed prior to the `sql-wallet`
+merge into `btcsuite/btcwallet` `master` on 2026-12-09 and the `lnd` Wallet port
+merge into `lightningnetwork/lnd` `master` on 2026-12-10
+(`lnd #11717`–`#11719`). All remaining open work—benchmarks, legacy-to-native
+SQL migration, bug and gap fixes, features, and design contracts—is consolidated
+in Phase 4, and every open numbered task is active. Keep a Design or Refactor
+prerequisite only when the current boundary cannot safely deliver a contract
+without it; do not prescribe private architecture merely to stabilize a public
+API. Regrouping does not change task scope, dependencies, or requirements.
 
 ## Roadmap update workflow
 
@@ -153,10 +139,12 @@ Regrouping does not change task scope, dependencies, or requirements.
 ## Ad hoc PR accounting
 
 One merged PR is one task. Work without a numbered entry in QUEUE needs no
-retrospective task file. Count PRs merged into `btcsuite/btcwallet`'s
-`sql-wallet` branch; there is no author filter. Verify the PR's merged state
-and base branch on GitHub. Open and closed-unmerged PRs, and PRs merged into
-other branches, do not qualify as completed ad hoc work.
+retrospective task file. Count PRs merged into `btcsuite/btcwallet`'s `master`
+branch from the 2026-12-09 `sql-wallet` merge onward, together with historical
+PRs merged into `sql-wallet` before that merge; there is no author filter.
+Verify the PR's merged state and base branch on GitHub. Open and
+closed-unmerged PRs, and PRs merged into other branches, do not qualify as
+completed ad hoc work.
 
 Check QUEUE and ACTIVE for an existing numbered-task PR mapping before adding
 an ad hoc entry. If it has one, complete that numbered task through the normal
@@ -166,11 +154,12 @@ is not an additional counted task. Never count one PR as multiple ad hoc
 rows or credit it in both the numbered and ad hoc lists.
 
 A numbered task takes at most one PR. When several PRs delivered one task, the
-lowest-numbered PR merged into `sql-wallet` is its closing PR, and every other
-PR merged into `sql-wallet` for that task is an ad hoc row. A PR merged into a
-helper branch stays on the task's row as related context and is not counted.
-The reverse is allowed: one PR may close several numbered tasks, as #1433
-closed Tasks 419, 420, 471, 490, 491, and 492.
+lowest-numbered PR merged into `master` (or historical `sql-wallet`) is its
+closing PR, and every other PR merged into `master` (or historical
+`sql-wallet`) for that task is an ad hoc row. A PR merged into a helper branch
+stays on the task's row as related context and is not counted. The reverse is
+allowed: one PR may close several numbered tasks, as #1433 closed Tasks 419,
+420, 471, 490, 491, and 492.
 
 Add eligible PRs directly to the ad hoc table under QUEUE's existing `Done`
 section, with the PR link, short outcome, author, and UTC merge date. The PR
@@ -323,8 +312,9 @@ registers `AssertExpectations` in `t.Cleanup`, do not call it again.
   [500](tasks/500-tx-authoring-psbt-funding-benchmark.md),
   [501](tasks/501-vault-signer-psbt-signing-benchmark.md),
   [502](tasks/502-tx-writer-benchmark.md),
-  [503](tasks/503-script-for-output-benchmark.md), and
-  [504](tasks/504-account-creation-import-benchmark.md) use a scoped
+  [503](tasks/503-script-for-output-benchmark.md),
+  [504](tasks/504-account-creation-import-benchmark.md), and
+  [506](tasks/506-list-leased-outputs-benchmark.md) use a scoped
   benchmark exception: preserve legacy Wallet kvdb and maintained-Wallet kvdb
   execution in the existing comparison suite (adding a matched kvdb comparison
   benchmark in the comparison suite when a newly benchmarked method has no

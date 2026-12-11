@@ -8,16 +8,15 @@ Dependencies: **None**.
 
 ## Rationale
 
-At `sql-wallet` revision `2ae306dea8c5`, `validateCreateTxParams` checks
-transaction shape and duplicate inputs but not output amounts. Maintained
-publication records transactions before publishing them, so authoring checks
-alone cannot prevent invalid individual or aggregate outputs from becoming
-durable through SQL ingestion. `checkMempool` permits publication when the
-backend lacks a mempool precheck, and `recordTxAndCredits` commits published
-credits before sending the transaction. Process termination or failed
-invalidation can leave that live state durable; `BuildUtxoInfo` trusts its
-amounts on reopen, so new-write validation alone does not cover existing
-Wallets.
+On `master`, `validateCreateTxParams` checks tx shape and duplicate inputs but
+not output amounts. Maintained publication records txns before publishing them,
+so authoring checks alone cannot prevent invalid individual or aggregate outputs
+from becoming durable through SQL ingestion. `checkMempool` permits publication
+when the backend lacks a mempool precheck, and `recordTxAndCredits` commits
+published credits before sending the tx. Process termination or failed
+invalidation can leave that live state durable; startup cache hydration and
+`BuildUtxoInfo` trust stored amounts on reopen, so new-write validation alone
+does not cover existing Wallets.
 
 ## Details
 
