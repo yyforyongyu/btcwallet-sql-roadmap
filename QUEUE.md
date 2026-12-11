@@ -23,7 +23,9 @@ merged. Task 470 carried the adapter work through upstream prep PRs
 [#11657][lnd11657], [#11658][lnd11658], and [#11667][lnd11667] (lnd milestone
 v0.22.0) and completed on 2026-12-04. The lnd port merged into lnd `master` on
 2026-12-10 through [lnd #11717][lnd11717], [#11718][lnd11718], and
-[#11719][lnd11719]. Runtime tests do not gate the sql-wallet-to-master merge.
+[#11719][lnd11719], which carry the work of [yyforyongyu/lnd #82][lnd82]
+(closed as done on 2026-12-11).
+Runtime tests do not gate the sql-wallet-to-master merge.
 
 ## Phase 1 — final SQL schema and lnd compilation · 0 open
 
@@ -742,6 +744,7 @@ numbered roadmap; old archived task references add no separate completion.
 [t505]: tasks/505-remove-imported-watch-only-accounts.md
 
 [lnd77]: https://github.com/yyforyongyu/lnd/pull/77
+[lnd82]: https://github.com/yyforyongyu/lnd/pull/82
 [lnd11652]: https://github.com/lightningnetwork/lnd/pull/11652
 [lnd11653]: https://github.com/lightningnetwork/lnd/pull/11653
 [lnd11654]: https://github.com/lightningnetwork/lnd/pull/11654

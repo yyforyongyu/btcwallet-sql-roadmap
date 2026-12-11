@@ -127,7 +127,9 @@ task. No ADR is required.
 ## Outcome
 
 Completed on 2026-12-04. The lnd port merged into lnd `master` on 2026-12-10
-through [lnd #11717][lnd11717], [#11718][lnd11718], and [#11719][lnd11719].
+through [lnd #11717][lnd11717], [#11718][lnd11718], and [#11719][lnd11719],
+which carry the work of [yyforyongyu/lnd #82][lnd82]; #82 was closed as done
+on 2026-12-11.
 
 [t331]: 331-manager-wallet-lifecycle.md
 [t343]: 343-exact-account-creation.md
