@@ -17,8 +17,9 @@ may have committed, returning a context error can misreport the result.
 
 Wait for Task 329's atomic wallet-and-account genesis before adding public
 cancellation, so cancellation does not introduce failures between separately
-committed genesis steps. The initial lnd port uses Task 331's existing Create
-signature and shutdown draining; contextual creation follows for migration.
+committed genesis steps. The merged lnd port uses Task 331's existing `Create`
+signature and shutdown draining; contextual creation remains required for
+legacy-to-SQL migration and cancellable caller workflows.
 
 ## Details
 
@@ -40,7 +41,7 @@ signature and shutdown draining; contextual creation follows for migration.
 - Preserve the honest kvdb limitation where waiting inside its legacy write or
   key-derivation path cannot be cooperatively interrupted.
 - Clean ordinary prepared secret material on cancellation and definite local
-  failure. Exhaustive secret-lifetime hardening remains Task 367.
+  failure. Exhaustive secret-lifetime hardening remains [Task 367][t367].
 - Do not add a generic operation registry, create manifest, cross-process
   fence, or atomic-genesis work owned by Task 329.
 

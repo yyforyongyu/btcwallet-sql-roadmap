@@ -19,11 +19,12 @@ For numbered work:
 7. After merge, archive the task and refresh the state map directly on `main`.
 
 Claiming a task does not claim its dependencies. A task may be claimed before
-it becomes active, and its PR may be stacked on an open prerequisite. Hard
-dependencies still control bottom-up merge order and completion.
+its dependencies finish, and its PR may be stacked on an open prerequisite.
+Hard dependencies still control bottom-up merge order and completion.
 
 Unplanned PRs need no retrospective task file. After a PR merges into
-`btcsuite/btcwallet`'s `sql-wallet` branch, count it under QUEUE's `Done`
+`btcsuite/btcwallet`'s `master` branch (alongside historical PRs merged into
+`sql-wallet` prior to its 2026-12-09 merge), count it under QUEUE's `Done`
 section as one ad hoc task unless it is already a numbered task's implementation
 PR. See [ad hoc PR accounting](AGENTS.md#ad-hoc-pr-accounting) for deduplication
 and counts. Ad hoc completion does not reduce the numbered backlog.
@@ -53,22 +54,24 @@ execution state.
 
 ## Delivery milestones
 
-Finish Phase 1 before merging `sql-wallet` into `master`: finish the planned
-SQL schema changes, verify fresh creation and unchanged reopen on both SQL
-backends using the existing loader, and compile lnd against the maintained
-Wallet. Keep the existing SQL file organization; consolidation is not a merge
-gate. The pre-claim gap check is complete.
+Phases 1, 2A, and pre-merge 2B verification completed prior to merging
+`sql-wallet` into `btcsuite/btcwallet` `master` on 2026-12-09 and preparing
+`v0.19.0` ([#1608](https://github.com/btcsuite/btcwallet/pull/1608)).
 [Task 487](archive/tasks/487-compile-lnd-with-managed-wallet.md) completed its
-compile-proof milestone by explicit acceptance on 2026-11-02;
-[Task 470](archive/tasks/470-lnd-wallet-port.md) retains runtime and itest parity.
-Later-phase work follows [QUEUE](QUEUE.md)'s current-focus rule. Relevant fixes
-and passing behavioral evidence gate enabling each affected runtime path.
+compile-proof milestone by explicit acceptance on 2026-11-02, and
+[Task 470](archive/tasks/470-lnd-wallet-port.md) completed `lnd` runtime parity
+before the `lnd` port merged into `lightningnetwork/lnd` `master` on 2026-12-10
+through [lnd #11717](https://github.com/lightningnetwork/lnd/pull/11717),
+[#11718](https://github.com/lightningnetwork/lnd/pull/11718), and
+[#11719](https://github.com/lightningnetwork/lnd/pull/11719).
 
-The `Active Tasks` list covers Phases 1, 2A, 2B, and 4. The completion goal
-includes both Phase 2 tracks, which may advance in parallel as dependencies
-allow. Phase 3 migration and Phase 4 hardening may overlap those tracks.
-Modern kvdb stays supported for the current and next release. Task 353's
-retirement is deferred. [QUEUE.md](QUEUE.md) owns placement and gates.
+All remaining open tasks—benchmarks, legacy-to-native SQL migration, bug and
+gap fixes, features, and design contracts—are consolidated in Phase 4, and
+every open numbered task appears in `ACTIVE.md`'s `Active Tasks` table.
+Relevant fixes and passing behavioral evidence continue to gate enabling each
+affected runtime path. Modern kvdb stays supported for the current and next
+release; Task 353's retirement is deferred. [QUEUE.md](QUEUE.md) owns placement
+and gates.
 
 ## Scope
 

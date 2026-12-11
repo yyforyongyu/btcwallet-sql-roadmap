@@ -33,7 +33,7 @@ measurements under `wallet/bench`.
 - Measure untweaked local signing with pre-seeded Vault keys and deterministic
   unsigned PSBT or digest inputs; clone mutable packets and reset any signing
   inputs outside timed regions. Explicitly exclude merged PR #1577 co-signer
-  pass-through and open PR #1585 `SignDigestIntent.Tweak` from the matched
+  pass-through and merged PR #1585 `SignDigestIntent.Tweak` from the matched
   baseline.
 - Leave signature correctness and authorization assertions to unit/integration
   tests; fail immediately on setup or signing errors.

@@ -23,13 +23,18 @@ reviewable extraction stage.
   wallet/account snapshot.
 - Preserve wallet identity, scopes, ordinary accounts, names, schemas, counters,
   imported XPub identity, and custody facts.
-- Map true imported XPub accounts to numberless SQL accounts. Do not persist
-  synthetic legacy identifiers; Task 473 owns address paths and raw imports.
-- Preserve explicit scope/account-number identity for path-bound watch-only
-  accounts using the declared-import support delivered by [Task 391][t391]
-  in PR #1408. Preserve genuine declared numbers separately from synthetic
-  legacy account IDs; never flatten a known path or invent one. Mixed local
-  and external custody is supported by PR #1411 and is not itself a refusal.
+- Align extracted account numbers and scope cursors with merged
+  [PR #1603][pr1603]: wallet-derived accounts (`is_derived=true`) preserve their
+  BIP-44 account numbers and advance `key_scopes.next_account_number`, whereas
+  imported XPub accounts (`is_derived=false`, including path-bound watch-only
+  imports from [Task 391][t391]) never persist synthetic `waddrmgr` account IDs
+  and never advance `next_account_number`. Preserve the hardened depth-3 BIP-44
+  child index as `account_number` (plus `master_hd_fingerprint` when known) on
+  imported XPubs that carry one, and leave `account_number` `NULL` when no
+  hardened depth-3 BIP-44 account index exists; Task 473 owns address paths and
+  raw imports. Mixed local and external custody (including derived and imported
+  accounts sharing the same numeric index) is supported by PRs #1411 and
+  [#1603][pr1603] and is not itself a refusal.
 - Default extracted accounts to `NoChainSync=false` because legacy kvdb stores
   no chain-sync policy flag, and accept an optional caller-supplied
   `NoChainSync` scope selector threaded from [Task 376][t376] and
@@ -73,9 +78,12 @@ snapshot/decoder types or prebuilding a generic extraction framework.
   `NoChainSync=true` while non-matching scopes default to `false`.
 - Unsupported custody, empty destination passphrase, identity collisions, and
   malformed state fail before destination access.
-- Path-bound watch-only fixtures retain their real account number. Mixed
-  signing/imported-account fixtures retain custody; refuse only malformed or
-  genuinely unrepresentable source facts without destination mutation.
+- Imported XPub fixtures with a hardened depth-3 BIP-44 child index retain that
+  `account_number` with `is_derived=false` without advancing
+  `next_account_number`, while imported XPubs without a hardened depth-3 index
+  map to `account_number=NULL`. Mixed signing/imported-account fixtures retain
+  custody; refuse only malformed or genuinely unrepresentable source facts
+  without destination mutation.
 - Cleanup probes demonstrate bounded plaintext ownership on every exit.
 
 ## Definition of done
@@ -91,3 +99,4 @@ semantics. Address/script extraction remains independently owned by Task 473.
 [t391]: ../archive/tasks/391-path-bound-watch-only-xpub-accounts.md
 [t473]: 473-extract-legacy-address-script-state.md
 [t485]: 485-convert-legacy-sql-wallets-through-manager.md
+[pr1603]: https://github.com/btcsuite/btcwallet/pull/1603

@@ -8,40 +8,59 @@ Dependencies: **[Task 341][t341], [Task 387][t387], and [Task 400][t400]**.
 
 ## Rationale
 
-The public numeric `waddrmgr.AccountScope` cannot name a
-numberless imported-XPub account, and ADR 0004 still describes individual
-address/script import targets rather than explicit semantic accounts.
+Merged [PR #1603][pr1603] switched `Controller.Rescan` to `[]AccountSelector`
+(`ByName` for derived and imported XPub accounts; `ByNumber` for wallet-derived
+accounts only), while [PR #1372][pr1372], `ADR 0005`, and `ADR 0019`
+established asynchronous targeted rescans that retain wallet-wide persisted
+address and UTXO watches and scope derivation horizons to the requested
+accounts. However, `ADR 0004` still describes pre-`#1603` numeric scope targets
+and individual address/script import targets rather than synchronous
+`AccountSelector` admission rules.
 
 ## Details
 
-- Amend ADR 0004 to make an explicit targeted recovery request select semantic
-  accounts by scope plus exactly one name or optional BIP44 number.
+- Amend `ADR 0004` (aligning with `ADR 0005` and `ADR 0019`) to specify
+  `AccountSelector` targeted recovery: `ByName` selects derived or imported XPub
+  accounts within a scope, and `ByNumber` selects wallet-derived accounts only
+  per [#1603][pr1603].
 - Reject SQL row IDs and kvdb adapter IDs as public identity.
-- Define target deduplication, not-found behavior, `NoChainSync` exclusion, and
+- Specify synchronous pre-scan target resolution and admission at
+  `Controller.Rescan` before an async rescan job is accepted, including target
+  deduplication, `ErrAccountNotFound` on missing or imported-only numeric
+  targets, `wallet.ErrNoChainSyncRecoveryTarget` on `NoChainSync` accounts, and
   accountless raw-import exclusion.
-- State that accountless raw imports are recovered only by an explicit full
-  wallet scan.
-- Keep live-watch semantics delegated to the prerequisite ADR and leave
-  durable rescan jobs out of scope.
-- Reuse Task 341's selector and the existing rescan request. This decision
-  adds no recovery service; full-wallet recovery remains the existing fallback.
+- State that accountless raw imports cannot be selected via `AccountSelector`;
+  their already-persisted watches remain active during targeted scans per
+  `ADR 0005`, while historical discovery of newly imported raw scripts uses an
+  explicit full-wallet scan.
+- Keep live-watch semantics delegated to `ADR 0005` and async rescan execution
+  delegated to `ADR 0019`; leave durable rescan jobs out of scope.
+- Reuse Task 341's `AccountSelector` and the existing `Controller.Rescan`
+  request. This decision adds no recovery service; full-wallet recovery remains
+  the existing fallback.
 
 ## Suggested fix
 
-Add one semantic-target section and examples for numbered, numberless
-imported-XPub, `NoChainSync`, renamed, and accountless identities.
+Amend `ADR 0004` with a synchronous `AccountSelector` admission table covering
+derived numbered/named accounts, numberless and depth-3-numbered imported XPub
+accounts, duplicate selectors for one durable account, `NoChainSync` rejection,
+renamed accounts, and keyless raw imports.
 
 ## Verification
 
-Compare the record with Task 341's selector and current SQL
-and kvdb adapter identities; prove every supported target is nameable without
-backend IDs and every excluded shape has an explicit route.
+Compare the amended `ADR 0004` text against `ADR 0005`, `ADR 0019`,
+[#1603][pr1603]'s `AccountSelector` rules, and current SQL and kvdb account
+identities; prove every supported target is nameable without backend IDs and
+every excluded shape fails synchronously with a deterministic error identity.
 
 ## Definition of done
 
-Accepted ADR 0004 text fixes one backend-neutral
-semantic-account recovery target and no implementation or live-watch behavior.
+Accepted `ADR 0004` text specifies synchronous `AccountSelector` targeted-rescan
+admission aligned with [#1603][pr1603], `ADR 0005`, and `ADR 0019`, with no
+production implementation changes included.
 
 [t341]: ../archive/tasks/341-public-role-contract.md
 [t387]: ../archive/tasks/387-account-creation-identity-adr.md
 [t400]: ../archive/tasks/400-live-watch-semantics-adr.md
+[pr1372]: https://github.com/btcsuite/btcwallet/pull/1372
+[pr1603]: https://github.com/btcsuite/btcwallet/pull/1603
