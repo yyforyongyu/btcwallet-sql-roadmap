@@ -55,10 +55,10 @@ external mempool and mining events.
   component error matrices.
 
 [issue1250]: https://github.com/btcsuite/btcwallet/issues/1250
-[t331]: ../archive/tasks/331-manager-wallet-lifecycle.md
-[t415]: ../archive/tasks/415-utxo-public-integration-tests.md
-[t433]: ../archive/tasks/433-wallet-sync-test-boundary.md
-[t434]: ../archive/tasks/434-transaction-creation-itests.md
-[t435]: ../archive/tasks/435-transaction-publication-itests.md
-[t436]: ../archive/tasks/436-transaction-read-itests.md
+[t331]: 331-manager-wallet-lifecycle.md
+[t415]: 415-utxo-public-integration-tests.md
+[t433]: 433-wallet-sync-test-boundary.md
+[t434]: 434-transaction-creation-itests.md
+[t435]: 435-transaction-publication-itests.md
+[t436]: 436-transaction-read-itests.md
 [source]: https://github.com/btcsuite/btcwallet/blob/48e7f4b7e0f3808b5022fd817d12c6a4361bb9c1/itest/tx_publisher_test.go

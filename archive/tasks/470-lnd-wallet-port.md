@@ -24,7 +24,7 @@ does not prove those existing lnd behaviors.
 - Complete runtime integration after [Task 487][t487]'s buildable cutover.
   Phase 1 requires compilation; this task's linked production gaps and lnd
   behavior tests gate its own merge. The pre-claim gap check is recorded in
-  [QUEUE](../QUEUE.md).
+  [QUEUE](../../QUEUE.md).
 - Task 487's pinned compile evidence was accepted on 2026-11-02. Runtime parity
   now advances through upstream preparation PRs [lnd #11652][lnd11652] (etcd
   `kvdb` missed-seek cursor position), [lnd #11653][lnd11653] (read-only
@@ -35,7 +35,7 @@ does not prove those existing lnd behaviors.
   [lnd #11667][lnd11667] (hybrid BIP49 imports and compact signing), all in
   lnd milestone v0.22.0, plus [yyforyongyu/lnd #82][lnd82]
   targeting `master` (superseding the earlier `#78`–`#77` stack). Keep the
-  live stack in [ACTIVE](../ACTIVE.md).
+  live stack in [ACTIVE](../../ACTIVE.md).
 - Recheck the [lnd gap report][issue64] on the maintained `sql-wallet` pin
   (note that `#82` currently pins an unmerged `btcwallet` branch combining
   `#1469` with an older transport revision and `#1543`/`#1555`). SQL retained

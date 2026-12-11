@@ -89,7 +89,7 @@ terminal cleanup before returning the fixed error.
   or public contextual API.
 
 [t329]: ../../tasks/329-atomic-wallet-account-creation.md
-[t330]: ../../tasks/330-duplicate-wallet-create.md
+[t330]: 330-duplicate-wallet-create.md
 [t331]: 331-manager-wallet-lifecycle.md
 [t358]: ../../tasks/358-contextual-manager-operations.md
 [t467]: 467-indeterminate-commit-identity.md

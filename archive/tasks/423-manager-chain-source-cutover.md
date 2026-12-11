@@ -91,9 +91,9 @@ Start/Create publishes watch-ready Wallets with no handoff gap, and restart
 recovers each Wallet from its own checkpoint. Joined shutdown leaves the
 borrowed chain client under caller ownership.
 
-[t370]: ../archive/tasks/370-chain-source-delivery.md
-[t372]: ../archive/tasks/372-multi-wallet-rollback.md
-[t402]: ../archive/tasks/402-replay-live-watch-obligations.md
-[t456]: ../archive/tasks/456-manager-runtime-configuration.md
+[t370]: 370-chain-source-delivery.md
+[t372]: 372-multi-wallet-rollback.md
+[t402]: 402-replay-live-watch-obligations.md
+[t456]: 456-manager-runtime-configuration.md
 [pr1496]: https://github.com/btcsuite/btcwallet/pull/1496
 [manager-chain]: https://github.com/btcsuite/btcwallet/blob/70f5629b6f5a75b29582eac9251c804d61bd7b20/wallet/manager.go#L455

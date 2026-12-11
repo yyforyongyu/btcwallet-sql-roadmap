@@ -51,4 +51,4 @@ wallet-owned authorization against the input context, without adding signing,
 tweak, or finalization scope.
 
 [t346]: 346-psbt-funding-metadata.md
-[t469]: ../../tasks/469-sign-psbt-with-effective-keys.md
+[t469]: 469-sign-psbt-with-effective-keys.md

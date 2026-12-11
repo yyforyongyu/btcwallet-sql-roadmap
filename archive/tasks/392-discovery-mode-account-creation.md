@@ -55,5 +55,5 @@ second import request.
 [t345]: 345-durable-watch-registration.md
 [t378]: 378-account-manager-error-boundary.md
 [t387]: 387-account-creation-identity-adr.md
-[t464]: ../../tasks/464-no-chain-sync-account-query-itests.md
+[t464]: 464-no-chain-sync-account-query-itests.md
 [t468]: 468-activate-no-chain-sync-account-creation.md

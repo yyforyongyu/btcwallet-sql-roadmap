@@ -47,6 +47,6 @@ Shutdown drains accepted rotation using a context independent of runtime
 cancellation, while caller waiting remains cancelable and storage closes last.
 Documentation distinguishes cooperative deadlines from hard completion bounds.
 
-[t331]: ../archive/tasks/331-manager-wallet-lifecycle.md
-[t352]: ../archive/tasks/352-kvdb-combined-passphrase-rotation.md
+[t331]: 331-manager-wallet-lifecycle.md
+[t352]: 352-kvdb-combined-passphrase-rotation.md
 [t488]: 488-passphrase-request-ownership.md

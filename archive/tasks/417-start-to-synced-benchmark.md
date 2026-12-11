@@ -88,8 +88,8 @@ workload and its timing/completion boundary, with a short method record under
 `docs/developer/benchmark/`, CPU/memory profiles, and no production changes or
 kvdb replacement.
 
-[backend-rule]: ../AGENTS.md#scope-rules
-[t331]: ../archive/tasks/331-manager-wallet-lifecycle.md
+[backend-rule]: ../../AGENTS.md#scope-rules
+[t331]: 331-manager-wallet-lifecycle.md
 [t471]: 471-three-backend-list-unspent-benchmark.md
-[t455]: ../archive/tasks/455-exact-wallet-sync-status.md
+[t455]: 455-exact-wallet-sync-status.md
 [pr1448]: https://github.com/btcsuite/btcwallet/pull/1448

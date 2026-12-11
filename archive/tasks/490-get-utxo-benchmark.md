@@ -61,6 +61,6 @@ short method record with the agreed data/results tables and separate profiles.
 The full run follows explicit user approval; production code is unchanged.
 
 [source]: https://github.com/btcsuite/btcwallet/blob/18a4a11aa7cb66c3f9def3f8df9a01217f261519/wallet/utxo_manager_benchmark_test.go#L18
-[backend-rule]: ../AGENTS.md#scope-rules
+[backend-rule]: ../../AGENTS.md#scope-rules
 [t471]: 471-three-backend-list-unspent-benchmark.md
 [pr1448]: https://github.com/btcsuite/btcwallet/pull/1448

@@ -94,11 +94,11 @@ also an option if allocation atomicity remains intact.
 - No exact/custom, genesis, validation, reconciliation, or PSBT behavior is
   included.
 
-[t352]: ../archive/tasks/352-kvdb-combined-passphrase-rotation.md
-[t354]: ../archive/tasks/354-vault-owned-secret-resolution.md
-[t343]: ../archive/tasks/343-exact-account-creation.md
-[t390]: ../archive/tasks/390-custom-scope-account-creation.md
-[t391]: ../archive/tasks/391-path-bound-watch-only-xpub-accounts.md
+[t352]: 352-kvdb-combined-passphrase-rotation.md
+[t354]: 354-vault-owned-secret-resolution.md
+[t343]: 343-exact-account-creation.md
+[t390]: 390-custom-scope-account-creation.md
+[t391]: 391-path-bound-watch-only-xpub-accounts.md
 [t460]: 460-sequential-account-invalid-children.md
 [derive]: https://github.com/btcsuite/btcwallet/blob/70f5629b6f5a75b29582eac9251c804d61bd7b20/wallet/account_manager.go#L228
 [adr10]: https://github.com/btcsuite/btcwallet/blob/70f5629b6f5a75b29582eac9251c804d61bd7b20/docs/developer/adr/0010-keyvault-encryption-layer.md#L43

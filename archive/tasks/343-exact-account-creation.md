@@ -65,7 +65,7 @@ adding a parallel public API.
 [t332]: 332-watch-only-script-policy.md
 [t377]: 377-account-manager-wallet-dto.md
 [t378]: 378-account-manager-error-boundary.md
-[t389]: ../../tasks/389-runtime-account-commit-reconciliation.md
+[t389]: 389-runtime-account-commit-reconciliation.md
 [t392]: 392-discovery-mode-account-creation.md
 [t467]: 467-indeterminate-commit-identity.md
 [t468]: 468-activate-no-chain-sync-account-creation.md

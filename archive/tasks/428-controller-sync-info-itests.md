@@ -73,7 +73,7 @@ file or repeat the baseline Info cases.
 
 [issue1250]: https://github.com/btcsuite/btcwallet/issues/1250
 [pr1300]: https://github.com/btcsuite/btcwallet/pull/1300
-[t331]: ../archive/tasks/331-manager-wallet-lifecycle.md
-[t455]: ../archive/tasks/455-exact-wallet-sync-status.md
+[t331]: 331-manager-wallet-lifecycle.md
+[t455]: 455-exact-wallet-sync-status.md
 [t472]: 472-multi-wallet-rescan-isolation-scenario.md
 [controller]: https://github.com/btcsuite/btcwallet/blob/48e7f4b7e0f3808b5022fd817d12c6a4361bb9c1/wallet/controller.go#L614

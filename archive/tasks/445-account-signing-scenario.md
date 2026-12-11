@@ -56,10 +56,10 @@ retain the full public proof without another signing abstraction or matrix.
   account or Vault behavior.
 
 [issue1250]: https://github.com/btcsuite/btcwallet/issues/1250
-[t331]: ../archive/tasks/331-manager-wallet-lifecycle.md
-[t429]: ../archive/tasks/429-account-mutation-itests.md
-[t431]: ../archive/tasks/431-address-allocation-lookup-itests.md
-[t441]: ../archive/tasks/441-signer-derivation-ecdh-itests.md
-[t442]: ../archive/tasks/442-signer-signing-itests.md
+[t331]: 331-manager-wallet-lifecycle.md
+[t429]: 429-account-mutation-itests.md
+[t431]: 431-address-allocation-lookup-itests.md
+[t441]: 441-signer-derivation-ecdh-itests.md
+[t442]: 442-signer-signing-itests.md
 [source]: https://github.com/btcsuite/btcwallet/blob/4236325cbb609881272f488e413b90ab4aa07fc6/itest/signer_test.go
 [pr1384]: https://github.com/btcsuite/btcwallet/pull/1384

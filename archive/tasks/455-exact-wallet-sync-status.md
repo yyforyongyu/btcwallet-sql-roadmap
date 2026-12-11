@@ -53,5 +53,5 @@ is not prescribed.
 of targeted rescans and backend ownership changes.
 
 [t334]: 334-shared-chain-state.md
-[t428]: ../../tasks/428-controller-sync-info-itests.md
+[t428]: 428-controller-sync-info-itests.md
 [t433]: 433-wallet-sync-test-boundary.md

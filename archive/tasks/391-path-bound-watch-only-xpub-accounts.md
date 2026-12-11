@@ -125,6 +125,6 @@ or kvdb path.
 [t390]: 390-custom-scope-account-creation.md
 [t392]: 392-discovery-mode-account-creation.md
 [t395]: 395-key-only-locator-allocation.md
-[t463]: ../../tasks/463-path-bound-utxo-identity-itests.md
-[t464]: ../../tasks/464-no-chain-sync-account-query-itests.md
+[t463]: 463-path-bound-utxo-identity-itests.md
+[t464]: 464-no-chain-sync-account-query-itests.md
 [t470]: 470-lnd-wallet-port.md

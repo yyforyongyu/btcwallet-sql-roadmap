@@ -61,7 +61,7 @@ remain their original Store errors and never become `ErrWalletExists`.
 - Concurrent creation admits exactly one durable winner, and unrelated Store
   failures retain their original classification.
 - The PR does not add kvdb alias metadata or absorb atomic genesis work from
-  [Task 329](329-atomic-wallet-account-creation.md).
+  [Task 329](../../tasks/329-atomic-wallet-account-creation.md).
 
-[t331]: ../archive/tasks/331-manager-wallet-lifecycle.md
-[t333]: ../archive/tasks/333-postgres-manager-harness.md
+[t331]: 331-manager-wallet-lifecycle.md
+[t333]: 333-postgres-manager-harness.md

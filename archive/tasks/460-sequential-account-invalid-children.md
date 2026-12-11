@@ -48,5 +48,5 @@ handling. Leave private derivation and transaction mechanics open.
 Sequential SQL allocation can skip a genuinely invalid account child without
 broadening error policy, adding a work-limit API, or redesigning derivation.
 
-[t378]: ../archive/tasks/378-account-manager-error-boundary.md
-[t467]: ../archive/tasks/467-indeterminate-commit-identity.md
+[t378]: 378-account-manager-error-boundary.md
+[t467]: 467-indeterminate-commit-identity.md

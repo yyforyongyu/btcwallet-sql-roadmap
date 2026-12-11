@@ -72,7 +72,7 @@ create another ordinary-account or kvdb-rejection suite.
   duplicated Task 430 case is introduced.
 
 [issue1250]: https://github.com/btcsuite/btcwallet/issues/1250
-[t391]: ../archive/tasks/391-path-bound-watch-only-xpub-accounts.md
-[t430]: ../archive/tasks/430-account-query-itests.md
+[t391]: 391-path-bound-watch-only-xpub-accounts.md
+[t430]: 430-account-query-itests.md
 [source]: https://github.com/btcsuite/btcwallet/blob/4236325cbb609881272f488e413b90ab4aa07fc6/itest/account_manager_test.go
 [pr1389]: https://github.com/btcsuite/btcwallet/pull/1389

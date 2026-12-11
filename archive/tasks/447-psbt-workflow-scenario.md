@@ -58,15 +58,15 @@ scenario-specific production hooks.
 - The shared scenario contains no backend skip branch.
 
 [issue1250]: https://github.com/btcsuite/btcwallet/issues/1250
-[t331]: ../archive/tasks/331-manager-wallet-lifecycle.md
-[t356]: ../archive/tasks/356-defer-change-script-allocation.md
-[t406]: ../archive/tasks/406-psbt-funding-lease-release.md
-[t474]: ../archive/tasks/474-authored-change-watch.md
-[t433]: ../archive/tasks/433-wallet-sync-test-boundary.md
-[t435]: ../archive/tasks/435-transaction-publication-itests.md
-[t436]: ../archive/tasks/436-transaction-read-itests.md
-[t438]: ../archive/tasks/438-psbt-decoration-combination-itests.md
-[t439]: ../archive/tasks/439-psbt-funding-itests.md
+[t331]: 331-manager-wallet-lifecycle.md
+[t356]: 356-defer-change-script-allocation.md
+[t406]: 406-psbt-funding-lease-release.md
+[t474]: 474-authored-change-watch.md
+[t433]: 433-wallet-sync-test-boundary.md
+[t435]: 435-transaction-publication-itests.md
+[t436]: 436-transaction-read-itests.md
+[t438]: 438-psbt-decoration-combination-itests.md
+[t439]: 439-psbt-funding-itests.md
 [t440]: 440-psbt-signing-finalization-itests.md
 [fund]: https://github.com/btcsuite/btcwallet/blob/70f5629b6f5a75b29582eac9251c804d61bd7b20/wallet/psbt_manager.go#L1114
 [decorate]: https://github.com/btcsuite/btcwallet/blob/70f5629b6f5a75b29582eac9251c804d61bd7b20/wallet/psbt_manager.go#L598

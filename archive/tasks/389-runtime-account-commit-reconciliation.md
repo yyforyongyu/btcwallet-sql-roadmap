@@ -51,6 +51,6 @@ in `ImportAccount`, without adding a reconciliation layer.
 SQL account creation reports uncertain writes conservatively, and admitted
 import results cannot be replaced by caller cancellation.
 
-[t343]: ../archive/tasks/343-exact-account-creation.md
-[t390]: ../archive/tasks/390-custom-scope-account-creation.md
-[t467]: ../archive/tasks/467-indeterminate-commit-identity.md
+[t343]: 343-exact-account-creation.md
+[t390]: 390-custom-scope-account-creation.md
+[t467]: 467-indeterminate-commit-identity.md

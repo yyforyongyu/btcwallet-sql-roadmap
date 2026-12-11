@@ -61,7 +61,7 @@ operations. Leave backend-private crypto implementation below keyvault.
 - Obsolete cache-era tests are changed only when this task removes the
   production seam they exercise.
 
-[t382]: ../../tasks/382-vault-account-derivation.md
+[t382]: 382-vault-account-derivation.md
 [t383]: 383-vault-output-script-resolution.md
-[t384]: ../../tasks/384-vault-safe-signing.md
-[t385]: ../../tasks/385-unsafe-signer-key-extraction.md
+[t384]: 384-vault-safe-signing.md
+[t385]: 385-unsafe-signer-key-extraction.md

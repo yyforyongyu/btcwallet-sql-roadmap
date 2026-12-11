@@ -62,4 +62,4 @@ Each persisted spend assignment names the exact active spending input under
 the existing Wallet mutation contract, without mandating a graph redesign.
 
 [t351]: 351-sql-utxo-integrity.md
-[t410]: ../../tasks/410-transaction-graph-admission.md
+[t410]: 410-transaction-graph-admission.md

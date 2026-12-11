@@ -62,6 +62,6 @@ cancellation remains supported without another backend delivery layer.
 [t331]: 331-manager-wallet-lifecycle.md
 [t421]: 421-sql-passphrase-commit-reconciliation.md
 
-[t488]: ../../tasks/488-passphrase-request-ownership.md
-[t489]: ../../tasks/489-passphrase-shutdown-context.md
+[t488]: 488-passphrase-request-ownership.md
+[t489]: 489-passphrase-shutdown-context.md
 [pr1421]: https://github.com/btcsuite/btcwallet/pull/1421

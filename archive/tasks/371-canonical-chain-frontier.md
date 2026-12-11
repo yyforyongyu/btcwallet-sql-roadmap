@@ -64,4 +64,4 @@ non-advancing.
 
 [t334]: 334-shared-chain-state.md
 [t340]: 340-durable-database-identity.md
-[t423]: ../../tasks/423-manager-chain-source-cutover.md
+[t423]: 423-manager-chain-source-cutover.md

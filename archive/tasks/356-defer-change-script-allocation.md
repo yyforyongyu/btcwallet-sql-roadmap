@@ -51,8 +51,8 @@ Both public callers avoid durable allocation for zero/dust change and use
 one committed address for viable change, without redesigning allocation,
 watching, or leasing.
 
-[t355]: ../archive/tasks/355-transaction-size-accounting.md
-[t357]: ../archive/tasks/357-transaction-amount-validation.md
-[t404]: ../archive/tasks/404-transaction-input-amounts.md
-[t467]: ../archive/tasks/467-indeterminate-commit-identity.md
-[t474]: ../archive/tasks/474-authored-change-watch.md
+[t355]: 355-transaction-size-accounting.md
+[t357]: 357-transaction-amount-validation.md
+[t404]: 404-transaction-input-amounts.md
+[t467]: 467-indeterminate-commit-identity.md
+[t474]: 474-authored-change-watch.md

@@ -70,14 +70,14 @@ Two SQL Wallets sharing one Manager preserve live readiness and owned-state
 isolation while one performs a historical rescan. Evidence adds no baseline
 spend/reopen matrix, cross-process claim, or new coordination architecture.
 
-[t331]: ../archive/tasks/331-manager-wallet-lifecycle.md
-[t415]: ../archive/tasks/415-utxo-public-integration-tests.md
-[t429]: ../archive/tasks/429-account-mutation-itests.md
-[t433]: ../archive/tasks/433-wallet-sync-test-boundary.md
-[t436]: ../archive/tasks/436-transaction-read-itests.md
-[t455]: ../archive/tasks/455-exact-wallet-sync-status.md
-[t428]: ../archive/tasks/428-controller-sync-info-itests.md
-[t449]: ../archive/tasks/449-multi-wallet-sql-isolation-scenario.md
-[t423]: ../archive/tasks/423-manager-chain-source-cutover.md
+[t331]: 331-manager-wallet-lifecycle.md
+[t415]: 415-utxo-public-integration-tests.md
+[t429]: 429-account-mutation-itests.md
+[t433]: 433-wallet-sync-test-boundary.md
+[t436]: 436-transaction-read-itests.md
+[t455]: 455-exact-wallet-sync-status.md
+[t428]: 428-controller-sync-info-itests.md
+[t449]: 449-multi-wallet-sql-isolation-scenario.md
+[t423]: 423-manager-chain-source-cutover.md
 [pr1552]: https://github.com/btcsuite/btcwallet/pull/1552
 [source]: https://github.com/btcsuite/btcwallet/blob/48e7f4b7e0f3808b5022fd817d12c6a4361bb9c1/wallet/controller.go#L643

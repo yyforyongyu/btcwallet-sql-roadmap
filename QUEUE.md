@@ -618,10 +618,10 @@ numbered roadmap; old archived task references add no separate completion.
 [t379]: archive/tasks/379-manager-load-error-boundary.md
 [t380]: archive/tasks/380-address-lookup-error-boundary.md
 [t381]: archive/tasks/381-recovery-adapter-identity.md
-[t382]: tasks/382-vault-account-derivation.md
+[t382]: archive/tasks/382-vault-account-derivation.md
 [t383]: archive/tasks/383-vault-output-script-resolution.md
 [t384]: archive/tasks/384-vault-safe-signing.md
-[t385]: tasks/385-unsafe-signer-key-extraction.md
+[t385]: archive/tasks/385-unsafe-signer-key-extraction.md
 [t386]: archive/tasks/386-remove-raw-wallet-secret-seams.md
 [t387]: archive/tasks/387-account-creation-identity-adr.md
 [t388]: archive/tasks/388-runtime-account-xpub-collisions.md
@@ -653,7 +653,7 @@ numbered roadmap; old archived task references add no separate completion.
 [t414]: archive/tasks/414-utxo-amount-bounds.md
 [t415]: archive/tasks/415-utxo-public-integration-tests.md
 [t416]: archive/tasks/416-database-benchmark-fixtures.md
-[t417]: tasks/417-start-to-synced-benchmark.md
+[t417]: archive/tasks/417-start-to-synced-benchmark.md
 [t418]: archive/tasks/418-list-unspent-benchmark.md
 [t419]: archive/tasks/419-address-read-benchmark.md
 [t420]: archive/tasks/420-transaction-read-benchmark.md
@@ -685,7 +685,7 @@ numbered roadmap; old archived task references add no separate completion.
 [t446]: archive/tasks/446-transaction-spend-publish-scenario.md
 [t447]: archive/tasks/447-psbt-workflow-scenario.md
 [t448]: archive/tasks/448-sync-rollback-scenario.md
-[t449]: tasks/449-multi-wallet-sql-isolation-scenario.md
+[t449]: archive/tasks/449-multi-wallet-sql-isolation-scenario.md
 [t450]: archive/tasks/450-bitcoind-compatibility-scenario.md
 [t451]: archive/tasks/451-chain-version-itest-matrix.md
 [t452]: archive/tasks/452-key-only-recovery-derivation.md
@@ -696,7 +696,7 @@ numbered roadmap; old archived task references add no separate completion.
 [t457]: tasks/457-process-local-manager-lease.md
 [t458]: archive/tasks/458-manager-operation-admission.md
 [t459]: archive/tasks/459-manager-startup-wallet-assembly.md
-[t460]: tasks/460-sequential-account-invalid-children.md
+[t460]: archive/tasks/460-sequential-account-invalid-children.md
 [t461]: archive/tasks/461-address-batch-itests.md
 [t462]: archive/tasks/462-account-mutation-error-itests.md
 [t463]: archive/tasks/463-path-bound-utxo-identity-itests.md
@@ -708,7 +708,7 @@ numbered roadmap; old archived task references add no separate completion.
 [t469]: archive/tasks/469-sign-psbt-with-effective-keys.md
 [t470]: archive/tasks/470-lnd-wallet-port.md
 [t471]: archive/tasks/471-three-backend-list-unspent-benchmark.md
-[t472]: tasks/472-multi-wallet-rescan-isolation-scenario.md
+[t472]: archive/tasks/472-multi-wallet-rescan-isolation-scenario.md
 [t473]: tasks/473-extract-legacy-address-script-state.md
 [t474]: archive/tasks/474-authored-change-watch.md
 [t475]: archive/tasks/475-wallet-transaction-subscription.md
@@ -726,9 +726,9 @@ numbered roadmap; old archived task references add no separate completion.
 [t487]: archive/tasks/487-compile-lnd-with-managed-wallet.md
 [t488]: archive/tasks/488-passphrase-request-ownership.md
 [t489]: archive/tasks/489-passphrase-shutdown-context.md
-[t490]: tasks/490-get-utxo-benchmark.md
-[t491]: tasks/491-get-account-benchmark.md
-[t492]: tasks/492-list-accounts-benchmark.md
+[t490]: archive/tasks/490-get-utxo-benchmark.md
+[t491]: archive/tasks/491-get-account-benchmark.md
+[t492]: archive/tasks/492-list-accounts-benchmark.md
 [t493]: tasks/493-distinguish-unknown-transaction-fees.md
 [t494]: tasks/494-psbt-auth-decode-multisig-up-to-20.md
 [t495]: tasks/495-design-retained-failed-tx-gc.md

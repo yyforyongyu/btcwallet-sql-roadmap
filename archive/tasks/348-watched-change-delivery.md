@@ -62,8 +62,8 @@ successful callers retain existing `ReleaseOutput`. SQL btcd/bitcoind uses
 Task 402; modern kvdb and Neutrino retain their existing watch paths.
 
 [t344]: 344-bulk-address-allocation.md
-[t356]: ../../tasks/356-defer-change-script-allocation.md
+[t356]: 356-defer-change-script-allocation.md
 [t402]: 402-replay-live-watch-obligations.md
-[t406]: ../../tasks/406-psbt-funding-lease-release.md
+[t406]: 406-psbt-funding-lease-release.md
 [t425]: 425-separate-transaction-authoring-wrappers.md
-[t439]: ../../tasks/439-psbt-funding-itests.md
+[t439]: 439-psbt-funding-itests.md

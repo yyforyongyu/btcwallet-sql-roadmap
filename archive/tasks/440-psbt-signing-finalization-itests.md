@@ -55,6 +55,6 @@ source file.
 - Shared cases contain no backend skip branch and add no new signing behavior.
 
 [issue1250]: https://github.com/btcsuite/btcwallet/issues/1250
-[t407]: ../archive/tasks/407-psbt-finalization-authorization.md
+[t407]: 407-psbt-finalization-authorization.md
 [source]: https://github.com/btcsuite/btcwallet/blob/70f5629b6f5a75b29582eac9251c804d61bd7b20/wallet/psbt_manager.go#L2492
 [pr1513]: https://github.com/btcsuite/btcwallet/pull/1513

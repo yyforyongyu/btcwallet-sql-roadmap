@@ -250,7 +250,7 @@ specifications.
   [Task 338](tasks/338-passphrase-result.md), later superseded on 2026-10-20.
   The accepted decision does not restore a result registry.
 
-[split-rescan]: ../tasks/472-multi-wallet-rescan-isolation-scenario.md
+[split-rescan]: tasks/472-multi-wallet-rescan-isolation-scenario.md
 [split-address]: ../tasks/473-extract-legacy-address-script-state.md
 
 [t410]: tasks/410-transaction-graph-admission.md

@@ -59,9 +59,9 @@ Funding reserves its complete input set atomically under a fresh caller ID,
 with bounded lease lifetime and truthful uncertain results. No new public
 cleanup method, reservation result, or reconciliation system is added.
 
-[t346]: ../archive/tasks/346-psbt-funding-metadata.md
-[t404]: ../archive/tasks/404-transaction-input-amounts.md
+[t346]: 346-psbt-funding-metadata.md
+[t404]: 404-transaction-input-amounts.md
 [t406]: 406-psbt-funding-lease-release.md
 [t439]: 439-psbt-funding-itests.md
-[t467]: ../archive/tasks/467-indeterminate-commit-identity.md
-[t474]: ../archive/tasks/474-authored-change-watch.md
+[t467]: 467-indeterminate-commit-identity.md
+[t474]: 474-authored-change-watch.md
