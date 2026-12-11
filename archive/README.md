@@ -139,7 +139,7 @@ specifications.
 
 - [Task 416](tasks/416-database-benchmark-fixtures.md) and
   [Task 418](tasks/418-list-unspent-benchmark.md) were superseded on 2026-09-19
-  by [Task 471](../tasks/471-three-backend-list-unspent-benchmark.md), combining
+  by [Task 471](tasks/471-three-backend-list-unspent-benchmark.md), combining
   minimal shared setup with its first real measurement. Neither is complete.
   Tasks 449 and 373 retain their numbers after their rescan and address/script
   outcomes were split into [Task 472][split-rescan] and [Task 473][split-address],

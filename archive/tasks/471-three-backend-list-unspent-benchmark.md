@@ -191,10 +191,10 @@ Existing kvdb benchmarks remain, without production changes or a reporting
 framework.
 
 [source]: https://github.com/btcsuite/btcwallet/blob/4236325cbb609881272f488e413b90ab4aa07fc6/wallet/utxo_manager_benchmark_test.go
-[backend-rule]: ../AGENTS.md#scope-rules
-[t331]: ../archive/tasks/331-manager-wallet-lifecycle.md
-[t416]: ../archive/tasks/416-database-benchmark-fixtures.md
-[t418]: ../archive/tasks/418-list-unspent-benchmark.md
+[backend-rule]: ../../AGENTS.md#scope-rules
+[t331]: 331-manager-wallet-lifecycle.md
+[t416]: 416-database-benchmark-fixtures.md
+[t418]: 418-list-unspent-benchmark.md
 [t417]: 417-start-to-synced-benchmark.md
 [t419]: 419-address-read-benchmark.md
 [t420]: 420-transaction-read-benchmark.md

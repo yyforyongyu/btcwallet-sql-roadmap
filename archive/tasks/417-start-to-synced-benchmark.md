@@ -90,6 +90,6 @@ kvdb replacement.
 
 [backend-rule]: ../AGENTS.md#scope-rules
 [t331]: ../archive/tasks/331-manager-wallet-lifecycle.md
-[t471]: ../archive/tasks/471-three-backend-list-unspent-benchmark.md
+[t471]: 471-three-backend-list-unspent-benchmark.md
 [t455]: ../archive/tasks/455-exact-wallet-sync-status.md
 [pr1448]: https://github.com/btcsuite/btcwallet/pull/1448

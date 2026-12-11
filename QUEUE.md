@@ -655,8 +655,8 @@ numbered roadmap; old archived task references add no separate completion.
 [t416]: archive/tasks/416-database-benchmark-fixtures.md
 [t417]: tasks/417-start-to-synced-benchmark.md
 [t418]: archive/tasks/418-list-unspent-benchmark.md
-[t419]: tasks/419-address-read-benchmark.md
-[t420]: tasks/420-transaction-read-benchmark.md
+[t419]: archive/tasks/419-address-read-benchmark.md
+[t420]: archive/tasks/420-transaction-read-benchmark.md
 [t421]: archive/tasks/421-sql-passphrase-commit-reconciliation.md
 [t422]: archive/tasks/422-manager-load-cancellation.md
 [t423]: archive/tasks/423-manager-chain-source-cutover.md
@@ -707,7 +707,7 @@ numbered roadmap; old archived task references add no separate completion.
 [t468]: archive/tasks/468-activate-no-chain-sync-account-creation.md
 [t469]: archive/tasks/469-sign-psbt-with-effective-keys.md
 [t470]: archive/tasks/470-lnd-wallet-port.md
-[t471]: tasks/471-three-backend-list-unspent-benchmark.md
+[t471]: archive/tasks/471-three-backend-list-unspent-benchmark.md
 [t472]: tasks/472-multi-wallet-rescan-isolation-scenario.md
 [t473]: tasks/473-extract-legacy-address-script-state.md
 [t474]: archive/tasks/474-authored-change-watch.md
