@@ -1,8 +1,8 @@
 # Task delivery phases
 
 The numbered roadmap contains **177 tasks**: **29 open**, **122 done**,
-**24 superseded**, and **2 deferred**. With **242 ad hoc tasks**, that is
-**419 tracked tasks** and **364 completed** overall.
+**24 superseded**, and **2 deferred**. With **247 ad hoc tasks**, that is
+**424 tracked tasks** and **369 completed** overall.
 
 Task files own scope and dependencies; [ACTIVE.md](ACTIVE.md) owns claims and
 PRs. Tables show open dependencies only. See [AGENTS.md](AGENTS.md) for task
@@ -183,7 +183,7 @@ delivery grouping. These tasks have no current delivery phase.
 
 ## Done · 122
 
-**364 completed: 122 numbered tasks and 242 ad hoc PRs.** Each closing PR counts
+**369 completed: 122 numbered tasks and 247 ad hoc PRs.** Each closing PR counts
 once. Ad hoc entries have no task file or retrospective phase; they record
 additional delivered work, not progress against a numbered phase gate.
 
@@ -570,8 +570,13 @@ numbered roadmap; old archived task references add no separate completion.
 | [#1626](https://github.com/btcsuite/btcwallet/pull/1626) | kvdb: reject unmined spends of confirmed-spent wallet outputs | Roasbeef | 2026-12-11 |
 | [#1629](https://github.com/btcsuite/btcwallet/pull/1629) | wallet: retry sync after a block event buffer overflow instead of stopping | Roasbeef | 2026-12-11 |
 | [#1630](https://github.com/btcsuite/btcwallet/pull/1630) | kvdb: read legacy zero imported fingerprints as known | Roasbeef | 2026-12-11 |
+| [#1631](https://github.com/btcsuite/btcwallet/pull/1631) | wallet: fail unmined txs whose inputs the backend reports spent | Roasbeef | 2026-12-12 |
 | [#1634](https://github.com/btcsuite/btcwallet/pull/1634) | kvdb: report the root fingerprint for seed-derived child addresses | Roasbeef | 2026-12-11 |
 | [#1638](https://github.com/btcsuite/btcwallet/pull/1638) | wallet: watch authored change on kvdb wallets | Roasbeef | 2026-12-11 |
+| [#1640](https://github.com/btcsuite/btcwallet/pull/1640) | kvdb: gate output leases with a point lookup | Roasbeef | 2026-12-12 |
+| [#1641](https://github.com/btcsuite/btcwallet/pull/1641) | multi: speed up kvdb CreateTransaction and FundPsbt for explicit coin lists | Roasbeef | 2026-12-12 |
+| [#1655](https://github.com/btcsuite/btcwallet/pull/1655) | db: delete unanchored foreign txns (D1) and walk watch eligibility once (stacked on #1632) | Roasbeef | 2026-12-12 |
+| [#1658](https://github.com/btcsuite/btcwallet/pull/1658) | wallet: restart sync on chain state change without backoff | Roasbeef | 2026-12-12 |
 
 [t329]: tasks/329-atomic-wallet-account-creation.md
 [t330]: archive/tasks/330-duplicate-wallet-create.md
