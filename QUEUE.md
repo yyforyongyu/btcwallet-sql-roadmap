@@ -1,8 +1,8 @@
 # Task delivery phases
 
 The numbered roadmap contains **177 tasks**: **29 open**, **122 done**,
-**24 superseded**, and **2 deferred**. With **247 ad hoc tasks**, that is
-**424 tracked tasks** and **369 completed** overall.
+**24 superseded**, and **2 deferred**. With **249 ad hoc tasks**, that is
+**426 tracked tasks** and **371 completed** overall.
 
 Task files own scope and dependencies; [ACTIVE.md](ACTIVE.md) owns claims and
 PRs. Tables show open dependencies only. See [AGENTS.md](AGENTS.md) for task
@@ -183,7 +183,7 @@ delivery grouping. These tasks have no current delivery phase.
 
 ## Done · 122
 
-**369 completed: 122 numbered tasks and 247 ad hoc PRs.** Each closing PR counts
+**371 completed: 122 numbered tasks and 249 ad hoc PRs.** Each closing PR counts
 once. Ad hoc entries have no task file or retrospective phase; they record
 additional delivered work, not progress against a numbered phase gate.
 
@@ -577,6 +577,8 @@ numbered roadmap; old archived task references add no separate completion.
 | [#1641](https://github.com/btcsuite/btcwallet/pull/1641) | multi: speed up kvdb CreateTransaction and FundPsbt for explicit coin lists | Roasbeef | 2026-12-12 |
 | [#1655](https://github.com/btcsuite/btcwallet/pull/1655) | db: delete unanchored foreign txns (D1) and walk watch eligibility once (stacked on #1632) | Roasbeef | 2026-12-12 |
 | [#1658](https://github.com/btcsuite/btcwallet/pull/1658) | wallet: restart sync on chain state change without backoff | Roasbeef | 2026-12-12 |
+| [#1659](https://github.com/btcsuite/btcwallet/pull/1659) | multi: close the kvdb ListTxns gap to v0.18.1 | Roasbeef | 2026-12-12 |
+| [#1660](https://github.com/btcsuite/btcwallet/pull/1660) | wallet: bound the blocks held in memory during catch-up | Roasbeef | 2026-12-12 |
 
 [t329]: tasks/329-atomic-wallet-account-creation.md
 [t330]: archive/tasks/330-duplicate-wallet-create.md
