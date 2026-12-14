@@ -12,8 +12,8 @@ The aggregate lifecycle assumes that one Manager owns the Store and chain work
 for a database. Two Manager instances in one process can otherwise both Start,
 publish Wallets, consume chain work, and close shared durable state without a
 common owner. Callers are currently responsible for running one Manager per
-database. This optional Hardening task adds misuse protection; it does not
-gate fan-out or lnd integration. Cross-process leadership remains separate.
+database. This optional hardening task adds in-process misuse protection;
+cross-process leadership remains separate.
 
 ## Details
 

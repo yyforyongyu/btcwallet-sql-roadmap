@@ -10,7 +10,7 @@ Dependencies: **None**.
 
 PR [#1400][pr1400] (Task 347) introduced `authorizeSignRecords` to verify
 existing partial signatures before `PsbtManager.SignPsbt` trusts or signs an
-input. On maintained `sql-wallet`, its `multisigKeys` helper still decodes only
+input. On `master`, its `multisigKeys` helper still decodes only
 small-integer opcodes `OP_1`..`OP_16`. Because `StandardVerifyFlags` permits
 P2WSH multisig scripts with up to `txscript.MaxPubKeysPerMultiSig = 20` public
 keys, valid 17-of-20 and other 17–20-key P2WSH inputs carrying valid existing

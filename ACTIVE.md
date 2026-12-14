@@ -5,50 +5,44 @@ them here. Dependencies set merge order; stacked PRs are encouraged.
 
 ## Active Tasks
 
-All open tasks in Phases 1, 2A, 2B, and 4 appear here, including stacked work
-with open dependencies.
+All open Phase 4 tasks—every open numbered task in the roadmap—appear here,
+including stacked work with open dependencies.
 
 <!-- The Task headers end in non-breaking spaces so GitHub keeps "Task NNN"
 on one line in narrow layouts. Keep them when editing a header. -->
 
 | Task             | Description | Type | Phase / track | Claimant | PR |
 | --- | --- | --- | --- | --- | --- |
-| [Task 497][t497] | Measure Broadcast performance | Benchmark | 2B | YY | — |
-| [Task 498][t498] | Measure NewAddress and AllocateNextKey performance | Benchmark | 2B | YY | — |
-| [Task 499][t499] | Measure UTXO lease lifecycle performance | Benchmark | 2B | YY | — |
-| [Task 500][t500] | Measure CreateTransaction and FundPsbt performance | Benchmark | 2B | YY | — |
-| [Task 501][t501] | Measure Signer and SignPsbt performance | Benchmark | 2B | YY | — |
-| [Task 502][t502] | Measure LabelTx and DeleteUnconfirmedTx performance | Benchmark | 2B | YY | — |
-| [Task 503][t503] | Measure ScriptForOutput performance | Benchmark | 2B | YY | — |
-| [Task 504][t504] | Measure NewAccount and ImportAccount performance | Benchmark | 2B | YY | — |
+| [Task 329][t329] | Commit SQL wallet genesis atomically | Bug fix | 4 | Abdullahi | [#1605][pr1605] |
+| [Task 335][t335] | Validate an immutable bbolt wallet source | Migration | 4 | — | — |
+| [Task 358][t358] | Make Manager creation cancellable | Gap fix | 4 | Abdullahi | [#1607][pr1607] |
+| [Task 373][t373] | Extract legacy wallet, account, and secret state | Migration | 4 | — | — |
+| [Task 374][t374] | Extract legacy transaction and sync state | Migration | 4 | — | — |
+| [Task 375][t375] | Import one legacy snapshot into SQLite | Migration | 4 | — | — |
+| [Task 376][t376] | Convert a legacy wallet through Manager.Create | Migration | 4 | — | — |
 | [Task 397][t397] | Define semantic-account recovery targets | Design | 4 | — | — |
-| [Task 398][t398] | Accept semantic account recovery targets | Gap fix | 4 | — | — |
+| [Task 398][t398] | Validate semantic account recovery targets synchronously | Gap fix | 4 | — | — |
 | [Task 411][t411] | Refuse stored unconfirmed children of terminal parents at SQL activation | Bug fix | 4 | — | — |
 | [Task 426][t426] | Validate persisted transaction output aggregates | Bug fix | 4 | — | — |
 | [Task 457][t457] | Fence process-local Managers | Feature | 4 | — | — |
+| [Task 473][t473] | Extract legacy address and script state | Migration | 4 | — | — |
+| [Task 476][t476] | Read legacy SQL walletdb sources | Migration | 4 | — | — |
+| [Task 477][t477] | Import a legacy snapshot into PostgreSQL | Migration | 4 | — | — |
+| [Task 485][t485] | Convert legacy SQL wallets through Manager | Migration | 4 | — | — |
 | [Task 493][t493] | Distinguish unknown transaction fees from known zero fees | Feature | 4 | — | — |
 | [Task 494][t494] | Decode P2WSH multisig counts up to 20 in PSBT auth | Bug fix | 4 | — | — |
 | [Task 495][t495] | Design safe GC for retained failed transactions | Design | 4 | — | — |
 | [Task 496][t496] | Design wallet ChainNotifier and ChainReader contract | Design | 4 | YY | — |
+| [Task 497][t497] | Measure Broadcast performance | Benchmark | 4 | YY | [#1609][pr1609] |
+| [Task 498][t498] | Measure NewAddress and AllocateNextKey performance | Benchmark | 4 | YY | [#1609][pr1609] |
+| [Task 499][t499] | Measure LeaseOutput and ReleaseOutput performance | Benchmark | 4 | YY | [#1609][pr1609] |
+| [Task 500][t500] | Measure CreateTransaction and FundPsbt performance | Benchmark | 4 | YY | [#1609][pr1609] |
+| [Task 501][t501] | Measure Signer and SignPsbt performance | Benchmark | 4 | YY | — |
+| [Task 502][t502] | Measure LabelTx and DeleteUnconfirmedTx performance | Benchmark | 4 | YY | [#1609][pr1609] |
+| [Task 503][t503] | Measure ScriptForOutput performance | Benchmark | 4 | YY | — |
+| [Task 504][t504] | Measure NewAccount and ImportAccount performance | Benchmark | 4 | YY | [#1609][pr1609] |
 | [Task 505][t505] | Remove imported watch-only accounts | Feature | 4 | — | — |
-
-## Remaining Later-Phase Tasks
-
-All open Phase 3 tasks appear here, including parked claims.
-
-| Task             | Description | Type | Phase / track | Claimant | PR |
-| --- | --- | --- | --- | --- | --- |
-| [Task 329][t329] | Commit SQL wallet genesis atomically | Bug fix | 3 | Abdullahi | [#1605][pr1605] |
-| [Task 335][t335] | Validate an immutable bbolt wallet source | Migration | 3 | — | — |
-| [Task 358][t358] | Make Manager creation cancellable | Gap fix | 3 | Abdullahi | [#1607][pr1607] |
-| [Task 373][t373] | Extract legacy wallet, account, and secret state | Migration | 3 | — | — |
-| [Task 374][t374] | Extract legacy transaction and sync state | Migration | 3 | — | — |
-| [Task 375][t375] | Import one legacy snapshot into SQLite | Migration | 3 | — | — |
-| [Task 376][t376] | Convert a legacy wallet through Manager.Create | Migration | 3 | — | — |
-| [Task 473][t473] | Extract legacy address and script state | Migration | 3 | — | — |
-| [Task 476][t476] | Read legacy SQL walletdb sources | Migration | 3 | — | — |
-| [Task 477][t477] | Import a legacy snapshot into PostgreSQL | Migration | 3 | — | — |
-| [Task 485][t485] | Convert legacy SQL wallets through Manager | Migration | 3 | — | — |
+| [Task 506][t506] | Measure ListLeasedOutputs performance | Benchmark | 4 | YY | — |
 
 [t329]: tasks/329-atomic-wallet-account-creation.md
 [t335]: tasks/335-kvdb-to-sql-migration.md
@@ -79,7 +73,8 @@ All open Phase 3 tasks appear here, including parked claims.
 [t503]: tasks/503-script-for-output-benchmark.md
 [t504]: tasks/504-account-creation-import-benchmark.md
 [t505]: tasks/505-remove-imported-watch-only-accounts.md
+[t506]: tasks/506-list-leased-outputs-benchmark.md
 
-[pr1552]: https://github.com/btcsuite/btcwallet/pull/1552
 [pr1605]: https://github.com/btcsuite/btcwallet/pull/1605
 [pr1607]: https://github.com/btcsuite/btcwallet/pull/1607
+[pr1609]: https://github.com/btcsuite/btcwallet/pull/1609

@@ -1,6 +1,6 @@
 # Open task catalog
 
-The next free task number is **506**.
+The next free task number is **507**.
 
 This is a link-only catalog. Each task file owns its scope and dependencies,
 [QUEUE.md](../QUEUE.md) owns delivery phases, and
@@ -26,8 +26,8 @@ They do not consume task numbers or require task files.
 
 - [Task 397](397-semantic-recovery-targets-adr.md): define semantic-account
   recovery targets.
-- [Task 398](398-semantic-account-recovery-targets.md): accept semantic account
-  recovery targets.
+- [Task 398](398-semantic-account-recovery-targets.md): validate semantic
+  account recovery targets synchronously.
 - [Task 505](505-remove-imported-watch-only-accounts.md): remove imported
   watch-only accounts.
 
@@ -110,8 +110,8 @@ reporting or new reporting framework is required.
 - [Task 497](497-broadcast-benchmark.md): measure Broadcast performance.
 - [Task 498](498-address-allocation-benchmark.md): measure NewAddress and
   AllocateNextKey performance.
-- [Task 499](499-utxo-lease-benchmark.md): measure UTXO lease lifecycle
-  performance.
+- [Task 499](499-utxo-lease-benchmark.md): measure LeaseOutput and
+  ReleaseOutput performance.
 - [Task 500](500-tx-authoring-psbt-funding-benchmark.md): measure
   CreateTransaction and FundPsbt performance.
 - [Task 501](501-vault-signer-psbt-signing-benchmark.md): measure Signer and
@@ -122,5 +122,7 @@ reporting or new reporting framework is required.
   performance.
 - [Task 504](504-account-creation-import-benchmark.md): measure NewAccount and
   ImportAccount performance.
+- [Task 506](506-list-leased-outputs-benchmark.md): measure ListLeasedOutputs
+  performance.
 
 [pr1448]: https://github.com/btcsuite/btcwallet/pull/1448
