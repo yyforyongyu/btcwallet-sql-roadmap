@@ -10,14 +10,16 @@ Dependencies: **None**.
 
 Native SQL wallets (`Wallet.Database() == nil`) combined with per-wallet async
 chain event delivery (merged [#1541][pr1541], [#1543][pr1543], and
-[#1555][pr1555]) exposed a block-lag race on [lnd #82][lnd82]: `lnd`'s
-`BlockbeatDispatcher` wakes `UtxoSweeper` at height `H` before `btcwallet`
-commits `H`, missing newly confirmed UTXOs while `lnd` also calls
-`chain.Interface` directly for block epochs, spend/confirmation watches, and
-chain reads. Existing `TxSubscriber` (ADR 0016) uses drop-oldest bounded queues
-and omits empty block epochs, while local vs live-tip polling snapshots alone
-force callers to poll `SyncedTo` and split wallet state across two uncoordinated
-chain streams.
+[#1555][pr1555]) exposed a block-lag race during the `lnd` port
+([yyforyongyu/lnd #82][lnd82], merged into `lnd` `master` via
+[lnd #11717][lnd11717]–[#11719][lnd11719]): `lnd`'s `BlockbeatDispatcher` wakes
+`UtxoSweeper` at height `H` before `btcwallet` commits `H`, missing newly
+confirmed UTXOs unless callers coordinate tip sync manually, while `lnd` also
+calls `chain.Interface` directly for block epochs, spend/confirmation watches,
+and chain reads. Existing `TxSubscriber` (ADR 0016) uses drop-oldest bounded
+queues and omits empty block epochs, while local vs live-tip polling snapshots
+alone force callers to poll `SyncedTo` and split wallet state across two
+uncoordinated chain streams.
 
 ## Details
 
@@ -58,11 +60,12 @@ backfill isolation, reorg state transitions, and atomic implementation split.
 
 ## Verification
 
-Cross-check the ADR against `lnd#82`'s `chain.Interface` and `chainntnfs`
-call sites, `wallet/tx_subscriber.go`, `wallet/wallet_syncer.go`, and
-`chain/interface.go` to prove every `lnd` notification and read requirement is
-covered across `btcd`, `bitcoind`, and `neutrino` and all three storage
-backends with no direct `chain.Interface` escape hatch.
+Cross-check the ADR against `lnd` `master`'s `chain.Interface` and `chainntnfs`
+call sites (landed via [lnd #11717][lnd11717]–[#11719][lnd11719]),
+`wallet/tx_subscriber.go`, `wallet/wallet_syncer.go`, and `chain/interface.go`
+to prove every `lnd` notification and read requirement is covered across `btcd`,
+`bitcoind`, and `neutrino` and all three storage backends with no direct
+`chain.Interface` escape hatch.
 
 ## Definition of done
 
@@ -75,3 +78,5 @@ cutover plan with no production code included.
 [pr1543]: https://github.com/btcsuite/btcwallet/pull/1543
 [pr1555]: https://github.com/btcsuite/btcwallet/pull/1555
 [lnd82]: https://github.com/yyforyongyu/lnd/pull/82
+[lnd11717]: https://github.com/lightningnetwork/lnd/pull/11717
+[lnd11719]: https://github.com/lightningnetwork/lnd/pull/11719
