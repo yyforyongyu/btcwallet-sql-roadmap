@@ -1,8 +1,8 @@
 # Task delivery phases
 
 The numbered roadmap contains **178 tasks**: **30 open**, **122 done**,
-**24 superseded**, and **2 deferred**. With **250 ad hoc tasks**, that is
-**428 tracked tasks** and **372 completed** overall.
+**24 superseded**, and **2 deferred**. With **252 ad hoc tasks**, that is
+**430 tracked tasks** and **374 completed** overall.
 
 Task files own scope and dependencies; [ACTIVE.md](ACTIVE.md) owns claims and
 PRs. Tables show open dependencies only. See [AGENTS.md](AGENTS.md) for task
@@ -162,7 +162,7 @@ delivery grouping. These tasks have no current delivery phase.
 
 ## Done · 122
 
-**372 completed: 122 numbered tasks and 250 ad hoc PRs.** Each closing PR counts
+**374 completed: 122 numbered tasks and 252 ad hoc PRs.** Each closing PR counts
 once. Ad hoc entries have no task file or retrospective phase; they record
 additional delivered work, not progress against a numbered phase gate.
 
@@ -560,6 +560,8 @@ numbered roadmap; old archived task references add no separate completion.
 | [#1658](https://github.com/btcsuite/btcwallet/pull/1658) | wallet: restart sync on chain state change without backoff | Roasbeef | 2026-12-12 |
 | [#1659](https://github.com/btcsuite/btcwallet/pull/1659) | multi: close the kvdb ListTxns gap to v0.18.1 | Roasbeef | 2026-12-12 |
 | [#1660](https://github.com/btcsuite/btcwallet/pull/1660) | wallet: bound the blocks held in memory during catch-up | Roasbeef | 2026-12-12 |
+| [#1661](https://github.com/btcsuite/btcwallet/pull/1661) | multi: follow-up fixes for PRs #1659 and #1660 | yyforyongyu | 2026-12-14 |
+| [#1662](https://github.com/btcsuite/btcwallet/pull/1662) | multi: address #1655 post-merge anchor and watch cleanup | yyforyongyu | 2026-12-14 |
 
 [t329]: tasks/329-atomic-wallet-account-creation.md
 [t330]: archive/tasks/330-duplicate-wallet-create.md
