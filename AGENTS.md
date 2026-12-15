@@ -63,10 +63,13 @@ task per PR and merge the stack bottom-up; a dependent PR must not merge before
 all of its hard dependencies. Stacking needs no special approval and does not
 require the prerequisite contract to be frozen.
 
-Refresh ACTIVE's `Active Tasks` table whenever a claim, task phase, or task
-status changes. Include every open numbered task exactly once. Preserve
-claimants and PRs, and sort by QUEUE phase/track then task number. Keep section
-descriptions to one sentence. QUEUE and the task files own dependency details.
+Refresh ACTIVE's `Active Tasks` tables (`Bug and Gap Fixes`, `Migration`, and
+`Benchmarks`, with features and supporting design contracts grouped under
+`Bug and Gap Fixes`) whenever a claim, task phase, or task status changes.
+Include every open numbered task exactly once. Preserve claimants, PRs, and
+each task's primary type, and sort by task number within each table. Keep
+section descriptions to one sentence. QUEUE and the task files own dependency
+details.
 
 ## Task types and priority
 

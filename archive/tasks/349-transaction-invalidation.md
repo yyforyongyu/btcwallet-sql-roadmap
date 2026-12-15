@@ -55,4 +55,4 @@ public exposure, publisher behavior, or generic journal is included.
 [t339]: 339-transaction-visibility.md
 [t409]: 409-transaction-input-graph.md
 [t410]: 410-transaction-graph-admission.md
-[t411]: ../../tasks/411-terminal-parent-rejection.md
+[t411]: 411-terminal-parent-rejection.md

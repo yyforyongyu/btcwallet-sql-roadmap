@@ -6,6 +6,13 @@ Type: **Feature**.
 
 Dependencies: **[Task 331][t331]**.
 
+## Supersession decision
+
+Superseded on 2026-12-15 without a replacement: the optional process-local
+guard does not protect against cross-process database access and depends on
+incomplete path and DSN normalization. Callers retain ownership of running one
+Manager per database; this adds no completion credit.
+
 ## Rationale
 
 The aggregate lifecycle assumes that one Manager owns the Store and chain work
@@ -76,4 +83,4 @@ private representation and synchronization are implementation choices.
 - The PR makes no cross-process, distributed-leadership, advisory-lock, or
   filesystem-fencing claim.
 
-[t331]: ../archive/tasks/331-manager-wallet-lifecycle.md
+[t331]: 331-manager-wallet-lifecycle.md

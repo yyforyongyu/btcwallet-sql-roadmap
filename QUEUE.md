@@ -1,7 +1,7 @@
 # Task delivery phases
 
-The numbered roadmap contains **178 tasks**: **29 open**, **123 done**,
-**24 superseded**, and **2 deferred**. With **255 ad hoc tasks**, that is
+The numbered roadmap contains **178 tasks**: **26 open**, **123 done**,
+**27 superseded**, and **2 deferred**. With **255 ad hoc tasks**, that is
 **433 tracked tasks** and **378 completed** overall.
 
 Task files own scope and dependencies; [ACTIVE.md](ACTIVE.md) owns claims and
@@ -62,7 +62,7 @@ remaining post-merge delivery sits in the final phase.
 | Task | Status | Component | Type | Outcome | Open dependencies |
 | --- | --- | --- | --- | --- | --- |
 
-## Phase 4 — post-merge hardening, benchmarks, and migration · 29 open
+## Phase 4 — post-merge hardening, benchmarks, and migration · 26 open
 
 All remaining open tasks on `master`: post-merge hardening fixes, features, and
 design contracts; remaining SQL write, signing, and lease-listing benchmarks
@@ -74,16 +74,13 @@ types, scopes, dependencies, and evidence requirements are unchanged.
 | Task | Status | Component | Type | Outcome | Open dependencies |
 | --- | --- | --- | --- | --- | --- |
 | [Task 335][t335] | open | Bbolt migration source snapshot | Migration | Validate an immutable bbolt wallet source | — |
-| [Task 358][t358] | open | Manager.Create | Gap fix | Make Manager creation cancellable | 329 |
+| [Task 358][t358] | open | Manager.Create | Gap fix | Make Manager creation cancellable | — |
 | [Task 373][t373] | open | Legacy migration wallet, account, and secret extraction | Migration | Extract legacy wallet, account, and secret state | 335 |
 | [Task 374][t374] | open | Legacy migration transaction and sync extraction | Migration | Extract legacy transaction and sync state | 473 |
 | [Task 375][t375] | open | SQLite migration importer | Migration | Import one legacy snapshot into SQLite | 374 |
 | [Task 376][t376] | open | Manager.Create legacy conversion mode | Migration | Convert a legacy wallet through Manager.Create | 358, 375 |
-| [Task 397][t397] | open | ADR 0004 targeted-recovery contract | Design | Define semantic-account recovery targets | — |
-| [Task 398][t398] | open | Controller and Syncer recovery account selection | Gap fix | Validate semantic account recovery targets synchronously | 397 |
-| [Task 411][t411] | open | Wallet-owned SQL transaction ingestion | Bug fix | Refuse stored unconfirmed children of terminal parents at SQL activation | — |
-| [Task 426][t426] | open | Manager Wallet publication and SQL TxStore amount validation | Bug fix | Validate persisted transaction output aggregates | — |
-| [Task 457][t457] | open | Manager Start and process-local database ownership | Feature | Enforce one process-local Manager per database | — |
+| [Task 398][t398] | open | Controller and Syncer recovery account selection | Gap fix | Validate semantic account recovery targets synchronously | — |
+| [Task 426][t426] | open | SQL TxStore output amount validation | Bug fix | Validate SQL tx output amounts on ingestion | — |
 | [Task 473][t473] | open | Legacy migration address and script extraction | Migration | Extract legacy address and script state | 373 |
 | [Task 476][t476] | open | Legacy migration source adapter | Migration | Read legacy SQL walletdb sources | 374 |
 | [Task 477][t477] | open | PostgreSQL migration importer | Migration | Import a legacy snapshot into PostgreSQL | 374 |
@@ -127,7 +124,7 @@ done or superseded; reactivation preserves the original task number.
 | [Task 352][t352] | Bug fix | Contain uncertain kvdb passphrase rotation | Explicit approval for a future-cycle kvdb passphrase-containment effort |
 | [Task 353][t353] | Migration | Retire kvdb from the modern wallet API | No earlier than N+2; verified migration, consumer cutover, and explicit retirement approval |
 
-## Superseded · 24
+## Superseded · 27
 
 Former phases record the historical map at supersession, not the current
 delivery grouping. These tasks have no current delivery phase.
@@ -158,6 +155,9 @@ delivery grouping. These tasks have no current delivery phase.
 | [Task 486][t486] | 1 | SQLite and PostgreSQL schema initialization | Migration | Consolidate initial SQL schema before master merge | Accepted decision preserves separate SQL files and the existing loader; schema changes stay with Tasks 391, 478, 480, and 481; fresh creation and unchanged reopen remain pre-merge checks |
 | [Task 338][t338] | 2A | Controller | Bug fix | Latch accepted passphrase results | Accepted caller-cancelable observation replaces unconditional waiting; [Task 488][t488] owns input buffers and [Task 489][t489] owns shutdown context; [PR #1421][pr1421] closed unmerged |
 | [Task 424][t424] | 2A | ADR 0006 transaction and UTXO integrity contract | Design | Define transaction and UTXO integrity ownership | Accepted decision eliminates the standalone ADR; ordering evidence and correction stay in [Task 410][t410], with isolation policy in [Task 454][t454]; PR #1343 closed unmerged |
+| [Task 397][t397] | 4 | ADR 0004 targeted-recovery contract | Design | Define semantic-account recovery targets | Accepted decision eliminates the standalone Design gate after PR #1603, ADR 0005, and ADR 0019; [Task 398][t398] owns synchronous admission and folds in the brief ADR 0004 update |
+| [Task 411][t411] | 4 | Wallet-owned SQL transaction ingestion | Bug fix | Refuse stored unconfirmed children of terminal parents at SQL activation | Accepted decision eliminates the startup scan because PR #1512 and [Task 410][t410] merged before `v0.19.0` shipped native SQL; no pre-#1512 production SQL wallets exist |
+| [Task 457][t457] | 4 | Manager Start and process-local database ownership | Feature | Enforce one process-local Manager per database | Accepted decision drops the optional process-local guard (does not cover cross-process access and depends on incomplete path/DSN normalization); no replacement |
 
 ## Done · 123
 
@@ -634,7 +634,7 @@ numbered roadmap; old archived task references add no separate completion.
 [t394]: archive/tasks/394-key-only-transaction-ownership.md
 [t395]: archive/tasks/395-key-only-locator-allocation.md
 [t396]: archive/tasks/396-oldest-unused-address.md
-[t397]: tasks/397-semantic-recovery-targets-adr.md
+[t397]: archive/tasks/397-semantic-recovery-targets-adr.md
 [t398]: tasks/398-semantic-account-recovery-targets.md
 [t399]: archive/tasks/399-zero-lookahead-persisted-targets.md
 [t400]: archive/tasks/400-live-watch-semantics-adr.md
@@ -648,7 +648,7 @@ numbered roadmap; old archived task references add no separate completion.
 [t408]: archive/tasks/408-direct-transaction-change-watch.md
 [t409]: archive/tasks/409-transaction-input-graph.md
 [t410]: archive/tasks/410-transaction-graph-admission.md
-[t411]: tasks/411-terminal-parent-rejection.md
+[t411]: archive/tasks/411-terminal-parent-rejection.md
 [t412]: archive/tasks/412-transaction-invalidation.md
 [t413]: archive/tasks/413-utxo-spend-identity.md
 [t414]: archive/tasks/414-utxo-amount-bounds.md
@@ -694,7 +694,7 @@ numbered roadmap; old archived task references add no separate completion.
 [t454]: archive/tasks/454-postgres-transaction-isolation.md
 [t455]: archive/tasks/455-exact-wallet-sync-status.md
 [t456]: archive/tasks/456-manager-runtime-configuration.md
-[t457]: tasks/457-process-local-manager-lease.md
+[t457]: archive/tasks/457-process-local-manager-lease.md
 [t458]: archive/tasks/458-manager-operation-admission.md
 [t459]: archive/tasks/459-manager-startup-wallet-assembly.md
 [t460]: archive/tasks/460-sequential-account-invalid-children.md

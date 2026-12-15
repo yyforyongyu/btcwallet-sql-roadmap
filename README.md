@@ -67,7 +67,8 @@ through [lnd #11717](https://github.com/lightningnetwork/lnd/pull/11717),
 
 All remaining open tasks—benchmarks, legacy-to-native SQL migration, bug and
 gap fixes, features, and design contracts—are consolidated in Phase 4, and
-every open numbered task appears in `ACTIVE.md`'s `Active Tasks` table.
+every open numbered task appears in `ACTIVE.md` under `Active Tasks` (grouped
+into `Bug and Gap Fixes`, `Migration`, and `Benchmarks`).
 Relevant fixes and passing behavioral evidence continue to gate enabling each
 affected runtime path. Modern kvdb stays supported for the current and next
 release; Task 353's retirement is deferred. [QUEUE.md](QUEUE.md) owns placement

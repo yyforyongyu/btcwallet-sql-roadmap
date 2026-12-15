@@ -6,6 +6,15 @@ Type: **Design**.
 
 Dependencies: **[Task 341][t341], [Task 387][t387], and [Task 400][t400]**.
 
+## Supersession decision
+
+Superseded on 2026-12-15: [PR #1603][pr1603], `ADR 0005`, and `ADR 0019`
+already established the `AccountSelector` contract and async targeted rescan
+architecture, eliminating the standalone Design gate. [Task 398][t398] owns
+synchronous pre-scan target admission and folds the brief `ADR 0004`
+documentation update directly into its implementation PR; this adds no
+completion credit.
+
 ## Rationale
 
 Merged [PR #1603][pr1603] switched `Controller.Rescan` to `[]AccountSelector`
@@ -60,8 +69,9 @@ Accepted `ADR 0004` text specifies synchronous `AccountSelector` targeted-rescan
 admission aligned with [#1603][pr1603], `ADR 0005`, and `ADR 0019`, with no
 production implementation changes included.
 
-[t341]: ../archive/tasks/341-public-role-contract.md
-[t387]: ../archive/tasks/387-account-creation-identity-adr.md
-[t400]: ../archive/tasks/400-live-watch-semantics-adr.md
+[t341]: 341-public-role-contract.md
+[t387]: 387-account-creation-identity-adr.md
+[t398]: ../../tasks/398-semantic-account-recovery-targets.md
+[t400]: 400-live-watch-semantics-adr.md
 [pr1372]: https://github.com/btcsuite/btcwallet/pull/1372
 [pr1603]: https://github.com/btcsuite/btcwallet/pull/1603

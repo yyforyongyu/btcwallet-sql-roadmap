@@ -196,6 +196,6 @@ prescribing a mutex, channel, SQL lock, or generic event framework.
 [t372]: 372-multi-wallet-rollback.md
 [t423]: 423-manager-chain-source-cutover.md
 [t456]: 456-manager-runtime-configuration.md
-[t457]: ../../tasks/457-process-local-manager-lease.md
+[t457]: 457-process-local-manager-lease.md
 [t458]: 458-manager-operation-admission.md
 [t459]: 459-manager-startup-wallet-assembly.md

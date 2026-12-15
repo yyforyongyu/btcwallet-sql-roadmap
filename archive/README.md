@@ -19,6 +19,19 @@ specifications.
   decision. Reactivate Task 353 rather than allocating a replacement number.
 
 ## History
+- [Task 397](tasks/397-semantic-recovery-targets-adr.md) was superseded on
+  2026-12-15: PR #1603, ADR 0005, and ADR 0019 already established the
+  `AccountSelector` and async rescan model, eliminating the standalone Design
+  gate. [Task 398](../tasks/398-semantic-account-recovery-targets.md) owns
+  synchronous target admission and folds in the brief ADR 0004 update.
+- [Task 411](tasks/411-terminal-parent-rejection.md) was superseded on
+  2026-12-15 without a replacement: PR #1512 and
+  [Task 410](tasks/410-transaction-graph-admission.md) merged before `v0.19.0`
+  shipped native SQL, so no pre-#1512 production SQL wallets exist.
+- [Task 457](tasks/457-process-local-manager-lease.md) was superseded on
+  2026-12-15 without a replacement: the optional process-local guard does not
+  protect cross-process database access and relies on incomplete path/DSN
+  normalization.
 - [Task 329](tasks/329-atomic-wallet-account-creation.md) completed on 2026-12-15.
 - [Task 460](tasks/460-sequential-account-invalid-children.md) completed on 2026-12-04.
 - [Task 417](tasks/417-start-to-synced-benchmark.md) completed on 2026-12-06.
