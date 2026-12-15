@@ -1,8 +1,8 @@
 # Task delivery phases
 
 The numbered roadmap contains **178 tasks**: **26 open**, **123 done**,
-**27 superseded**, and **2 deferred**. With **256 ad hoc tasks**, that is
-**434 tracked tasks** and **379 completed** overall.
+**27 superseded**, and **2 deferred**. With **257 ad hoc tasks**, that is
+**435 tracked tasks** and **380 completed** overall.
 
 Task files own scope and dependencies; [ACTIVE.md](ACTIVE.md) owns claims and
 PRs. Tables show open dependencies only. See [AGENTS.md](AGENTS.md) for task
@@ -161,7 +161,7 @@ delivery grouping. These tasks have no current delivery phase.
 
 ## Done · 123
 
-**379 completed: 123 numbered tasks and 256 ad hoc PRs.** Each closing PR counts
+**380 completed: 123 numbered tasks and 257 ad hoc PRs.** Each closing PR counts
 once. Ad hoc entries have no task file or retrospective phase; they record
 additional delivered work, not progress against a numbered phase gate.
 
@@ -559,6 +559,7 @@ numbered roadmap; old archived task references add no separate completion.
 | [#1641](https://github.com/btcsuite/btcwallet/pull/1641) | multi: speed up kvdb CreateTransaction and FundPsbt for explicit coin lists | Roasbeef | 2026-12-12 |
 | [#1642](https://github.com/btcsuite/btcwallet/pull/1642) | wallet+itest: emit PSBT master fingerprints in BIP 32 byte order | GustavoStingelin | 2026-12-14 |
 | [#1655](https://github.com/btcsuite/btcwallet/pull/1655) | db: delete unanchored foreign txns (D1) and walk watch eligibility once (stacked on #1632) | Roasbeef | 2026-12-12 |
+| [#1656](https://github.com/btcsuite/btcwallet/pull/1656) | multi: catch competitors of foreign P2TR inputs during filter catch-up | Roasbeef | 2026-12-15 |
 | [#1658](https://github.com/btcsuite/btcwallet/pull/1658) | wallet: restart sync on chain state change without backoff | Roasbeef | 2026-12-12 |
 | [#1659](https://github.com/btcsuite/btcwallet/pull/1659) | multi: close the kvdb ListTxns gap to v0.18.1 | Roasbeef | 2026-12-12 |
 | [#1660](https://github.com/btcsuite/btcwallet/pull/1660) | wallet: bound the blocks held in memory during catch-up | Roasbeef | 2026-12-12 |
