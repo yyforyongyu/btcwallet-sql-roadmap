@@ -15,8 +15,6 @@ They do not consume task numbers or require task files.
 
 ## Creation, Manager, and storage
 
-- [Task 329](329-atomic-wallet-account-creation.md): commit SQL wallet genesis
-  atomically.
 - [Task 358](358-contextual-manager-operations.md): make Manager creation
   cancellable.
 - [Task 457](457-process-local-manager-lease.md): enforce one process-local

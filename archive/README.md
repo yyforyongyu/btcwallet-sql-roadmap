@@ -19,6 +19,7 @@ specifications.
   decision. Reactivate Task 353 rather than allocating a replacement number.
 
 ## History
+- [Task 329](tasks/329-atomic-wallet-account-creation.md) completed on 2026-12-15.
 - [Task 460](tasks/460-sequential-account-invalid-children.md) completed on 2026-12-04.
 - [Task 417](tasks/417-start-to-synced-benchmark.md) completed on 2026-12-06.
 - [Task 472](tasks/472-multi-wallet-rescan-isolation-scenario.md) completed on 2026-12-04.

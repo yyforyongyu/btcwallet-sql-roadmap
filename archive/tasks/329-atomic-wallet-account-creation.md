@@ -53,9 +53,9 @@ create request promised.
 - Keep modern-kvdb creation parity outside this SQL genesis task. Preserve its
   maintained behavior; deferred [Task 353][t353] does not authorize its removal.
 - Keep enhanced key-identity validation in
-  [Task 365](../archive/tasks/365-validate-wallet-genesis-keys.md) and
+  [Task 365](365-validate-wallet-genesis-keys.md) and
   secret-lifetime hardening in
-  [Task 367](../archive/tasks/367-bound-sql-genesis-secrets.md).
+  [Task 367](367-bound-sql-genesis-secrets.md).
 - Lost commit confirmation must not publish a Wallet, trigger an automatic
   retry, or imply rollback. Task 358 owns the shared indeterminate-error
   mapping; add no genesis-plan readback or reconciliation.
@@ -108,16 +108,16 @@ Manager for runtime assembly and cache publication after the tx succeeds.
 - The PR contains no modern-kvdb, manifest, replay, generic-lock, or unrelated
   public API work.
 
-[t330]: ../archive/tasks/330-duplicate-wallet-create.md
-[t332]: ../archive/tasks/332-watch-only-script-policy.md
-[t337]: ../archive/tasks/337-imported-xpub-derivation.md
-[t343]: ../archive/tasks/343-exact-account-creation.md
-[t345]: ../archive/tasks/345-durable-watch-registration.md
-[t353]: ../archive/tasks/353-retire-modern-kvdb-backend.md
-[t358]: 358-contextual-manager-operations.md
-[t390]: ../archive/tasks/390-custom-scope-account-creation.md
-[t391]: ../archive/tasks/391-path-bound-watch-only-xpub-accounts.md
-[t468]: ../archive/tasks/468-activate-no-chain-sync-account-creation.md
-[t481]: ../archive/tasks/481-persist-imported-account-address-schema.md
+[t330]: 330-duplicate-wallet-create.md
+[t332]: 332-watch-only-script-policy.md
+[t337]: 337-imported-xpub-derivation.md
+[t343]: 343-exact-account-creation.md
+[t345]: 345-durable-watch-registration.md
+[t353]: 353-retire-modern-kvdb-backend.md
+[t358]: ../../tasks/358-contextual-manager-operations.md
+[t390]: 390-custom-scope-account-creation.md
+[t391]: 391-path-bound-watch-only-xpub-accounts.md
+[t468]: 468-activate-no-chain-sync-account-creation.md
+[t481]: 481-persist-imported-account-address-schema.md
 [pr1603]: https://github.com/btcsuite/btcwallet/pull/1603
 [pr1610]: https://github.com/btcsuite/btcwallet/pull/1610

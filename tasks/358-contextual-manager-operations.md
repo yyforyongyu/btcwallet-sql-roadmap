@@ -74,7 +74,7 @@ with terminal Manager shutdown without exposing a partial or uncertain Wallet.
 It does not absorb atomic genesis, reconciliation, secret-hardening, or generic
 operation machinery.
 
-[t329]: 329-atomic-wallet-account-creation.md
+[t329]: ../archive/tasks/329-atomic-wallet-account-creation.md
 [t331]: ../archive/tasks/331-manager-wallet-lifecycle.md
 [t367]: ../archive/tasks/367-bound-sql-genesis-secrets.md
 [t456]: ../archive/tasks/456-manager-runtime-configuration.md

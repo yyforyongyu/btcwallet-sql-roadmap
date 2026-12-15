@@ -88,7 +88,7 @@ terminal cleanup before returning the fixed error.
 - The PR contains no definite-failure transaction rewrite, duplicate policy,
   or public contextual API.
 
-[t329]: ../../tasks/329-atomic-wallet-account-creation.md
+[t329]: 329-atomic-wallet-account-creation.md
 [t330]: 330-duplicate-wallet-create.md
 [t331]: 331-manager-wallet-lifecycle.md
 [t358]: ../../tasks/358-contextual-manager-operations.md

@@ -13,7 +13,6 @@ on one line in narrow layouts. Keep them when editing a header. -->
 
 | Task             | Description | Type | Phase / track | Claimant | PR |
 | --- | --- | --- | --- | --- | --- |
-| [Task 329][t329] | Commit SQL wallet genesis atomically | Bug fix | 4 | Abdullahi | [#1605][pr1605] |
 | [Task 335][t335] | Validate an immutable bbolt wallet source | Migration | 4 | — | — |
 | [Task 358][t358] | Make Manager creation cancellable | Gap fix | 4 | Abdullahi | [#1607][pr1607] |
 | [Task 373][t373] | Extract legacy wallet, account, and secret state | Migration | 4 | — | — |
@@ -44,7 +43,6 @@ on one line in narrow layouts. Keep them when editing a header. -->
 | [Task 505][t505] | Remove imported watch-only accounts | Feature | 4 | — | — |
 | [Task 506][t506] | Measure ListLeasedOutputs performance | Benchmark | 4 | YY | — |
 
-[t329]: tasks/329-atomic-wallet-account-creation.md
 [t335]: tasks/335-kvdb-to-sql-migration.md
 [t358]: tasks/358-contextual-manager-operations.md
 [t373]: tasks/373-extract-legacy-account-address-state.md
@@ -75,6 +73,5 @@ on one line in narrow layouts. Keep them when editing a header. -->
 [t505]: tasks/505-remove-imported-watch-only-accounts.md
 [t506]: tasks/506-list-leased-outputs-benchmark.md
 
-[pr1605]: https://github.com/btcsuite/btcwallet/pull/1605
 [pr1607]: https://github.com/btcsuite/btcwallet/pull/1607
 [pr1609]: https://github.com/btcsuite/btcwallet/pull/1609

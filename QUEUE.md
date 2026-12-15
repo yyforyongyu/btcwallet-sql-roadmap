@@ -1,8 +1,8 @@
 # Task delivery phases
 
-The numbered roadmap contains **178 tasks**: **30 open**, **122 done**,
+The numbered roadmap contains **178 tasks**: **29 open**, **123 done**,
 **24 superseded**, and **2 deferred**. With **254 ad hoc tasks**, that is
-**432 tracked tasks** and **376 completed** overall.
+**432 tracked tasks** and **377 completed** overall.
 
 Task files own scope and dependencies; [ACTIVE.md](ACTIVE.md) owns claims and
 PRs. Tables show open dependencies only. See [AGENTS.md](AGENTS.md) for task
@@ -62,7 +62,7 @@ remaining post-merge delivery sits in the final phase.
 | Task | Status | Component | Type | Outcome | Open dependencies |
 | --- | --- | --- | --- | --- | --- |
 
-## Phase 4 — post-merge hardening, benchmarks, and migration · 30 open
+## Phase 4 — post-merge hardening, benchmarks, and migration · 29 open
 
 All remaining open tasks on `master`: post-merge hardening fixes, features, and
 design contracts; remaining SQL write, signing, and lease-listing benchmarks
@@ -73,7 +73,6 @@ types, scopes, dependencies, and evidence requirements are unchanged.
 
 | Task | Status | Component | Type | Outcome | Open dependencies |
 | --- | --- | --- | --- | --- | --- |
-| [Task 329][t329] | open | Manager SQL genesis and SQL Store | Bug fix | Commit SQL wallet genesis atomically | — |
 | [Task 335][t335] | open | Bbolt migration source snapshot | Migration | Validate an immutable bbolt wallet source | — |
 | [Task 358][t358] | open | Manager.Create | Gap fix | Make Manager creation cancellable | 329 |
 | [Task 373][t373] | open | Legacy migration wallet, account, and secret extraction | Migration | Extract legacy wallet, account, and secret state | 335 |
@@ -160,9 +159,9 @@ delivery grouping. These tasks have no current delivery phase.
 | [Task 338][t338] | 2A | Controller | Bug fix | Latch accepted passphrase results | Accepted caller-cancelable observation replaces unconditional waiting; [Task 488][t488] owns input buffers and [Task 489][t489] owns shutdown context; [PR #1421][pr1421] closed unmerged |
 | [Task 424][t424] | 2A | ADR 0006 transaction and UTXO integrity contract | Design | Define transaction and UTXO integrity ownership | Accepted decision eliminates the standalone ADR; ordering evidence and correction stay in [Task 410][t410], with isolation policy in [Task 454][t454]; PR #1343 closed unmerged |
 
-## Done · 122
+## Done · 123
 
-**376 completed: 122 numbered tasks and 254 ad hoc PRs.** Each closing PR counts
+**377 completed: 123 numbered tasks and 254 ad hoc PRs.** Each closing PR counts
 once. Ad hoc entries have no task file or retrospective phase; they record
 additional delivered work, not progress against a numbered phase gate.
 
@@ -174,6 +173,7 @@ passing compile checks and remaining runtime/merge limitations.
 
 | Task | Phase | Component | Type | Outcome | Closing PR |
 | --- | ---: | --- | --- | --- | --- |
+| [Task 329][t329] | 4 | Manager SQL genesis and SQL Store | Bug fix | Commit SQL wallet genesis atomically | [#1605][pr1605] |
 | [Task 330][t330] | 2A | Manager | Bug fix | Reject duplicate wallet creation | [#1415][pr1415] |
 | [Task 331][t331] | 1 | Manager lifecycle, public API cutover, and Store ownership | Bug fix | Make Manager the sole lifecycle authority | [#1328][pr1328] |
 | [Task 332][t332] | 1 | Manager, AccountManager, and AddressManager | Gap fix | Define watch-only and script-import policy | [#1320][pr1320] |
@@ -565,7 +565,7 @@ numbered roadmap; old archived task references add no separate completion.
 | [#1661](https://github.com/btcsuite/btcwallet/pull/1661) | multi: follow-up fixes for PRs #1659 and #1660 | yyforyongyu | 2026-12-14 |
 | [#1662](https://github.com/btcsuite/btcwallet/pull/1662) | multi: address #1655 post-merge anchor and watch cleanup | yyforyongyu | 2026-12-14 |
 
-[t329]: tasks/329-atomic-wallet-account-creation.md
+[t329]: archive/tasks/329-atomic-wallet-account-creation.md
 [t330]: archive/tasks/330-duplicate-wallet-create.md
 [t331]: archive/tasks/331-manager-wallet-lifecycle.md
 [t332]: archive/tasks/332-watch-only-script-policy.md
@@ -874,3 +874,4 @@ numbered roadmap; old archived task references add no separate completion.
 [pr1568]: https://github.com/btcsuite/btcwallet/pull/1568
 [pr1455]: https://github.com/btcsuite/btcwallet/pull/1455
 [pr1579]: https://github.com/btcsuite/btcwallet/pull/1579
+[pr1605]: https://github.com/btcsuite/btcwallet/pull/1605
