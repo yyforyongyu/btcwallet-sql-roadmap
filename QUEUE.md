@@ -1,8 +1,8 @@
 # Task delivery phases
 
 The numbered roadmap contains **178 tasks**: **30 open**, **122 done**,
-**24 superseded**, and **2 deferred**. With **252 ad hoc tasks**, that is
-**430 tracked tasks** and **374 completed** overall.
+**24 superseded**, and **2 deferred**. With **253 ad hoc tasks**, that is
+**431 tracked tasks** and **375 completed** overall.
 
 Task files own scope and dependencies; [ACTIVE.md](ACTIVE.md) owns claims and
 PRs. Tables show open dependencies only. See [AGENTS.md](AGENTS.md) for task
@@ -162,7 +162,7 @@ delivery grouping. These tasks have no current delivery phase.
 
 ## Done · 122
 
-**374 completed: 122 numbered tasks and 252 ad hoc PRs.** Each closing PR counts
+**375 completed: 122 numbered tasks and 253 ad hoc PRs.** Each closing PR counts
 once. Ad hoc entries have no task file or retrospective phase; they record
 additional delivered work, not progress against a numbered phase gate.
 
@@ -482,6 +482,7 @@ numbered roadmap; old archived task references add no separate completion.
 | [#1534](https://github.com/btcsuite/btcwallet/pull/1534) | chain: give consumers independent event streams | yyforyongyu | 2026-11-26 |
 | [#1536](https://github.com/btcsuite/btcwallet/pull/1536) | chain: scope transaction watches to a subscription | yyforyongyu | 2026-11-26 |
 | [#1538](https://github.com/btcsuite/btcwallet/pull/1538) | wallet: derive public keys in the key vault | GustavoStingelin | 2026-11-27 |
+| [#1539](https://github.com/btcsuite/btcwallet/pull/1539) | chain: replay btcd stream watches on reconnect | yyforyongyu | 2026-12-15 |
 | [#1541](https://github.com/btcsuite/btcwallet/pull/1541) | chain: prepare scoped-only event clients | yyforyongyu | 2026-11-30 |
 | [#1542](https://github.com/btcsuite/btcwallet/pull/1542) | multi: fix Go 1.27.3 golangci-lint failures on sql-wallet | yyforyongyu | 2026-11-27 |
 | [#1543](https://github.com/btcsuite/btcwallet/pull/1543) | wallet: switch Wallets to per-Wallet SubscribeChainEvents | yyforyongyu | 2026-11-30 |
