@@ -17,13 +17,9 @@ They do not consume task numbers or require task files.
 
 - [Task 358](358-contextual-manager-operations.md): make Manager creation
   cancellable.
-- [Task 457](457-process-local-manager-lease.md): enforce one process-local
-  Manager per database.
 
 ## Accounts, addresses, and recovery
 
-- [Task 397](397-semantic-recovery-targets-adr.md): define semantic-account
-  recovery targets.
 - [Task 398](398-semantic-account-recovery-targets.md): validate semantic
   account recovery targets synchronously.
 - [Task 505](505-remove-imported-watch-only-accounts.md): remove imported
@@ -36,10 +32,8 @@ They do not consume task numbers or require task files.
 
 ## Transactions, UTXOs, and PSBTs
 
-- [Task 411](411-terminal-parent-rejection.md): refuse stored unconfirmed
-  children of terminal parents at SQL activation.
-- [Task 426](426-sql-transaction-output-aggregates.md): validate persisted
-  transaction output aggregates.
+- [Task 426](426-sql-transaction-output-aggregates.md): validate SQL tx output
+  amounts on ingestion.
 - [Task 493](493-distinguish-unknown-transaction-fees.md): distinguish unknown
   transaction fees from known zero fees.
 - [Task 494](494-psbt-auth-decode-multisig-up-to-20.md): decode P2WSH multisig

@@ -6,6 +6,14 @@ Type: **Bug fix**.
 
 Dependencies: **[Task 339][t339] and [Task 410][t410]**.
 
+## Supersession decision
+
+Superseded on 2026-12-15 without a replacement: [PR #1512][pr1512] and
+[Task 410][t410] merged before `v0.19.0` shipped native SQL storage, so no
+production SQL wallet exists in a pre-`#1512` state requiring a startup scan
+for stored active unconfirmed children of terminal parents. This adds no
+completion credit.
+
 ## Rationale
 
 [PR #1512][pr1512] rejects new unconfirmed children of known terminal
@@ -63,8 +71,8 @@ SQLite and PostgreSQL reopen valid confirmed history and refuse
 inconsistent unconfirmed history with actionable diagnostics before
 Wallet activation. Delivered ingestion and mutation ordering remain covered.
 
-[t339]: ../archive/tasks/339-transaction-visibility.md
-[t410]: ../archive/tasks/410-transaction-graph-admission.md
+[t339]: 339-transaction-visibility.md
+[t410]: 410-transaction-graph-admission.md
 [pr1512]: https://github.com/btcsuite/btcwallet/pull/1512
 [validate]: https://github.com/btcsuite/btcwallet/blob/70f5629b6f5a75b29582eac9251c804d61bd7b20/wallet/internal/db/txstore_common.go#L1197
 [regression]: https://github.com/btcsuite/btcwallet/blob/70f5629b6f5a75b29582eac9251c804d61bd7b20/wallet/internal/db/itest/txstore_utxostore_test.go#L456

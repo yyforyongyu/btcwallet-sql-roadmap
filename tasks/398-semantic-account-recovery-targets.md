@@ -4,8 +4,8 @@ Component: **Controller and Syncer recovery account selection**.
 
 Type: **Gap fix**.
 
-Dependencies: **[Task 341][t341], [Task 345][t345], [Task 397][t397],
-[Task 399][t399], and [Task 452][t452]**.
+Dependencies: **[Task 341][t341], [Task 345][t345], [Task 399][t399], and
+[Task 452][t452]**.
 
 ## Rationale
 
@@ -51,6 +51,11 @@ keyless branches in target selection silently accept raw-import aliases
 - Update maintained `Controller.Rescan` unit and integration tests where
   assertions observe synchronous target-admission errors; add no new recovery
   API or durable rescan job machinery.
+- Fold the brief `ADR 0004` documentation update from superseded
+  [Task 397][t397] into the same PR so `ADR 0004` records synchronous
+  `AccountSelector` admission (derived, imported XPub, deduplication,
+  `NoChainSync` rejection, and raw-import exclusion) aligned with
+  [#1603][pr1603], `ADR 0005`, and `ADR 0019`.
 
 ## Suggested fix
 
@@ -77,15 +82,15 @@ operates on pre-admitted accounts while keeping wallet-wide persisted watches.
 ## Definition of done
 
 `Controller.Rescan` validates and deduplicates `[]AccountSelector` targets
-synchronously across SQLite, PostgreSQL, and maintained kvdb per Task 397's
-amended `ADR 0004`, returning `ErrAccountNotFound` across all three backends and
+synchronously across SQLite, PostgreSQL, and maintained kvdb, returning
+`ErrAccountNotFound` across all three backends and
 `wallet.ErrNoChainSyncRecoveryTarget` on SQLite and PostgreSQL at call time
 while preserving `ADR 0005` wallet-wide persisted watches and `ADR 0019` async
-scan execution.
+scan execution, with `ADR 0004` updated to match.
 
 [t341]: ../archive/tasks/341-public-role-contract.md
 [t345]: ../archive/tasks/345-durable-watch-registration.md
-[t397]: 397-semantic-recovery-targets-adr.md
+[t397]: ../archive/tasks/397-semantic-recovery-targets-adr.md
 [t399]: ../archive/tasks/399-zero-lookahead-persisted-targets.md
 [t452]: ../archive/tasks/452-key-only-recovery-derivation.md
 [pr1372]: https://github.com/btcsuite/btcwallet/pull/1372

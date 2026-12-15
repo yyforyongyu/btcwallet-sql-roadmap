@@ -5,33 +5,49 @@ them here. Dependencies set merge order; stacked PRs are encouraged.
 
 ## Active Tasks
 
-All open Phase 4 tasks—every open numbered task in the roadmap—appear here,
-including stacked work with open dependencies.
+All open Phase 4 tasks—every open numbered task in the roadmap—appear across
+the three tables below, including stacked work with open dependencies.
 
 <!-- The Task headers end in non-breaking spaces so GitHub keeps "Task NNN"
 on one line in narrow layouts. Keep them when editing a header. -->
 
+### Bug and Gap Fixes
+
+Bug fixes, gap fixes, features, and supporting design contracts.
+
 | Task             | Description | Type | Phase / track | Claimant | PR |
 | --- | --- | --- | --- | --- | --- |
-| [Task 335][t335] | Validate an immutable bbolt wallet source | Migration | 4 | — | — |
 | [Task 358][t358] | Make Manager creation cancellable | Gap fix | 4 | Abdullahi | [#1607][pr1607] |
-| [Task 373][t373] | Extract legacy wallet, account, and secret state | Migration | 4 | — | — |
-| [Task 374][t374] | Extract legacy transaction and sync state | Migration | 4 | — | — |
-| [Task 375][t375] | Import one legacy snapshot into SQLite | Migration | 4 | — | — |
-| [Task 376][t376] | Convert a legacy wallet through Manager.Create | Migration | 4 | — | — |
-| [Task 397][t397] | Define semantic-account recovery targets | Design | 4 | — | — |
 | [Task 398][t398] | Validate semantic account recovery targets synchronously | Gap fix | 4 | — | — |
-| [Task 411][t411] | Refuse stored unconfirmed children of terminal parents at SQL activation | Bug fix | 4 | — | — |
-| [Task 426][t426] | Validate persisted transaction output aggregates | Bug fix | 4 | — | — |
-| [Task 457][t457] | Fence process-local Managers | Feature | 4 | — | — |
-| [Task 473][t473] | Extract legacy address and script state | Migration | 4 | — | — |
-| [Task 476][t476] | Read legacy SQL walletdb sources | Migration | 4 | — | — |
-| [Task 477][t477] | Import a legacy snapshot into PostgreSQL | Migration | 4 | — | — |
-| [Task 485][t485] | Convert legacy SQL wallets through Manager | Migration | 4 | — | — |
+| [Task 426][t426] | Validate SQL tx output amounts on ingestion | Bug fix | 4 | — | — |
 | [Task 493][t493] | Distinguish unknown transaction fees from known zero fees | Feature | 4 | — | — |
 | [Task 494][t494] | Decode P2WSH multisig counts up to 20 in PSBT auth | Bug fix | 4 | — | — |
 | [Task 495][t495] | Design safe GC for retained failed transactions | Design | 4 | — | — |
 | [Task 496][t496] | Design wallet ChainNotifier and ChainReader contract | Design | 4 | YY | — |
+| [Task 505][t505] | Remove imported watch-only accounts | Feature | 4 | — | — |
+
+### Migration
+
+Legacy bbolt and SQL walletdb to native SQL migration work.
+
+| Task             | Description | Type | Phase / track | Claimant | PR |
+| --- | --- | --- | --- | --- | --- |
+| [Task 335][t335] | Validate an immutable bbolt wallet source | Migration | 4 | — | — |
+| [Task 373][t373] | Extract legacy wallet, account, and secret state | Migration | 4 | — | — |
+| [Task 374][t374] | Extract legacy transaction and sync state | Migration | 4 | — | — |
+| [Task 375][t375] | Import one legacy snapshot into SQLite | Migration | 4 | — | — |
+| [Task 376][t376] | Convert a legacy wallet through Manager.Create | Migration | 4 | — | — |
+| [Task 473][t473] | Extract legacy address and script state | Migration | 4 | — | — |
+| [Task 476][t476] | Read legacy SQL walletdb sources | Migration | 4 | — | — |
+| [Task 477][t477] | Import a legacy snapshot into PostgreSQL | Migration | 4 | — | — |
+| [Task 485][t485] | Convert legacy SQL wallets through Manager | Migration | 4 | — | — |
+
+### Benchmarks
+
+SQLite and PostgreSQL performance benchmarks against kvdb baselines.
+
+| Task             | Description | Type | Phase / track | Claimant | PR |
+| --- | --- | --- | --- | --- | --- |
 | [Task 497][t497] | Measure Broadcast performance | Benchmark | 4 | YY | [#1609][pr1609] |
 | [Task 498][t498] | Measure NewAddress and AllocateNextKey performance | Benchmark | 4 | YY | [#1609][pr1609] |
 | [Task 499][t499] | Measure LeaseOutput and ReleaseOutput performance | Benchmark | 4 | YY | [#1609][pr1609] |
@@ -40,7 +56,6 @@ on one line in narrow layouts. Keep them when editing a header. -->
 | [Task 502][t502] | Measure LabelTx and DeleteUnconfirmedTx performance | Benchmark | 4 | YY | [#1609][pr1609] |
 | [Task 503][t503] | Measure ScriptForOutput performance | Benchmark | 4 | YY | — |
 | [Task 504][t504] | Measure NewAccount and ImportAccount performance | Benchmark | 4 | YY | [#1609][pr1609] |
-| [Task 505][t505] | Remove imported watch-only accounts | Feature | 4 | — | — |
 | [Task 506][t506] | Measure ListLeasedOutputs performance | Benchmark | 4 | YY | — |
 
 [t335]: tasks/335-kvdb-to-sql-migration.md
@@ -49,11 +64,8 @@ on one line in narrow layouts. Keep them when editing a header. -->
 [t374]: tasks/374-extract-legacy-transaction-sync-state.md
 [t375]: tasks/375-import-legacy-snapshot-sqlite.md
 [t376]: tasks/376-orchestrate-legacy-conversion.md
-[t397]: tasks/397-semantic-recovery-targets-adr.md
 [t398]: tasks/398-semantic-account-recovery-targets.md
-[t411]: tasks/411-terminal-parent-rejection.md
 [t426]: tasks/426-sql-transaction-output-aggregates.md
-[t457]: tasks/457-process-local-manager-lease.md
 [t473]: tasks/473-extract-legacy-address-script-state.md
 [t476]: tasks/476-read-legacy-sql-walletdb-source.md
 [t477]: tasks/477-import-legacy-snapshot-postgres.md
