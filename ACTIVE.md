@@ -18,8 +18,8 @@ Bug fixes, gap fixes, features, and supporting design contracts.
 | Task             | Description | Type | Phase / track | Claimant | PR |
 | --- | --- | --- | --- | --- | --- |
 | [Task 358][t358] | Make Manager creation cancellable | Gap fix | 4 | Abdullahi | [#1607][pr1607] |
-| [Task 398][t398] | Validate semantic account recovery targets synchronously | Gap fix | 4 | Abdullahi | — |
-| [Task 426][t426] | Validate SQL tx output amounts on ingestion | Bug fix | 4 | Abdullahi | — |
+| [Task 398][t398] | Validate semantic account recovery targets synchronously | Gap fix | 4 | Abdullahi | [#1671][pr1671] |
+| [Task 426][t426] | Validate SQL tx output amounts on ingestion | Bug fix | 4 | Abdullahi | [#1670][pr1670] |
 | [Task 493][t493] | Distinguish unknown transaction fees from known zero fees | Feature | 4 | — | — |
 | [Task 494][t494] | Decode P2WSH multisig counts up to 20 in PSBT auth | Bug fix | 4 | — | — |
 | [Task 495][t495] | Design safe GC for retained failed transactions | Design | 4 | — | — |
@@ -87,3 +87,5 @@ SQLite and PostgreSQL performance benchmarks against kvdb baselines.
 
 [pr1607]: https://github.com/btcsuite/btcwallet/pull/1607
 [pr1609]: https://github.com/btcsuite/btcwallet/pull/1609
+[pr1671]: https://github.com/btcsuite/btcwallet/pull/1671
+[pr1670]: https://github.com/btcsuite/btcwallet/pull/1670
